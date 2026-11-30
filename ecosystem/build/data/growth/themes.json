@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated": "2026-11-25",
+  "generated": "2026-11-30",
   "generator": "https://github.com/haxtheweb/praw/blob/main/ecosystem/build/build_growth.py",
   "source": {
-   "webcomponents": "86f695077af6b0461776552f13a06351a889748a"
+   "webcomponents": "da2f21eae5009448ac3dcfb996d3abb130c2cc77"
   },
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "about": "Every HAXcms theme built on the shared theme core (HAXCMSLitElementTheme): when its file appeared, the class it extends ('core' or a family base), and its own code size (bytes and gzipped).",
@@ -19,8 +19,8 @@
    "appeared": "2026-11-17",
    "gz": 4326,
    "classes": [
-    "HomageColumnTheme",
-    "HomageSidebarTheme"
+    "HomageSidebarTheme",
+    "HomageColumnTheme"
    ]
   }
  },
@@ -32,8 +32,8 @@
    "base": "core",
    "family": "outline-player",
    "appeared": "2018-10-23",
-   "bytes": 19126,
-   "gz": 4869
+   "bytes": 19269,
+   "gz": 4937
   },
   {
    "tag": "simple-blog",
@@ -42,8 +42,8 @@
    "base": "core",
    "family": "simple-blog",
    "appeared": "2018-10-23",
-   "bytes": 11118,
-   "gz": 3540
+   "bytes": 11348,
+   "gz": 3605
   },
   {
    "tag": "learn-two-theme",
@@ -52,8 +52,8 @@
    "base": "core",
    "family": "learn-two-theme",
    "appeared": "2019-03-10",
-   "bytes": 21165,
-   "gz": 4523
+   "bytes": 21302,
+   "gz": 4538
   },
   {
    "tag": "haxcms-basic-theme",
@@ -102,8 +102,8 @@
    "base": "core",
    "family": "clean-one",
    "appeared": "2020-06-29",
-   "bytes": 40974,
-   "gz": 9269
+   "bytes": 41499,
+   "gz": 9384
   },
   {
    "tag": "clean-two",
@@ -112,8 +112,8 @@
    "base": "core",
    "family": "clean-two",
    "appeared": "2020-07-06",
-   "bytes": 34585,
-   "gz": 6980
+   "bytes": 37324,
+   "gz": 7677
   },
   {
    "tag": "haxcms-blank-theme",
@@ -152,8 +152,8 @@
    "base": "core",
    "family": "terrible-themes",
    "appeared": "2023-05-16",
-   "bytes": 8446,
-   "gz": 2519
+   "bytes": 8886,
+   "gz": 2656
   },
   {
    "tag": "terrible-outlet-themes",
@@ -162,8 +162,8 @@
    "base": "core",
    "family": "terrible-themes",
    "appeared": "2023-05-16",
-   "bytes": 7429,
-   "gz": 2304
+   "bytes": 7535,
+   "gz": 2316
   },
   {
    "tag": "terrible-productionz-themes",
@@ -172,8 +172,8 @@
    "base": "core",
    "family": "terrible-themes",
    "appeared": "2023-05-16",
-   "bytes": 13517,
-   "gz": 3342
+   "bytes": 14069,
+   "gz": 3503
   },
   {
    "tag": "terrible-resume-themes",
@@ -182,8 +182,8 @@
    "base": "core",
    "family": "terrible-themes",
    "appeared": "2023-05-16",
-   "bytes": 8780,
-   "gz": 2311
+   "bytes": 8871,
+   "gz": 2326
   },
   {
    "tag": "terrible-themes",
@@ -192,8 +192,8 @@
    "base": "core",
    "family": "terrible-themes",
    "appeared": "2023-05-16",
-   "bytes": 17028,
-   "gz": 3807
+   "bytes": 17162,
+   "gz": 3858
   },
   {
    "tag": "polaris-theme",
@@ -222,8 +222,8 @@
    "base": "core",
    "family": "training-theme",
    "appeared": "2023-12-04",
-   "bytes": 27588,
-   "gz": 5832
+   "bytes": 27763,
+   "gz": 5853
   },
   {
    "tag": "polaris-invent-theme",
@@ -232,8 +232,8 @@
    "base": "core",
    "family": "polaris-theme",
    "appeared": "2024-01-19",
-   "bytes": 30240,
-   "gz": 7059
+   "bytes": 30318,
+   "gz": 7095
   },
   {
    "tag": "ddd-brochure-theme",
@@ -312,8 +312,8 @@
    "base": "core",
    "family": "glossy-portfolio-theme",
    "appeared": "2025-05-21",
-   "bytes": 8549,
-   "gz": 2759
+   "bytes": 8642,
+   "gz": 2772
   },
   {
    "tag": "spacebook-theme",
@@ -352,8 +352,8 @@
    "base": "core",
    "family": "link-card-theme",
    "appeared": "2026-05-26",
-   "bytes": 22557,
-   "gz": 5291
+   "bytes": 22721,
+   "gz": 5373
   },
   {
    "tag": "twenty-six-theme",
@@ -412,8 +412,8 @@
    "base": "core",
    "family": "carbon-theme",
    "appeared": "2026-11-12",
-   "bytes": 18079,
-   "gz": 4320
+   "bytes": 18011,
+   "gz": 4305
   },
   {
    "tag": "ecosystem-theme",
@@ -422,8 +422,8 @@
    "base": "core",
    "family": "ecosystem-theme",
    "appeared": "2026-11-12",
-   "bytes": 28829,
-   "gz": 7335
+   "bytes": 32554,
+   "gz": 8414
   },
   {
    "tag": "material-theme",
@@ -442,8 +442,8 @@
    "base": "core",
    "family": "shadcn-theme",
    "appeared": "2026-11-12",
-   "bytes": 16460,
-   "gz": 3940
+   "bytes": 16580,
+   "gz": 3960
   },
   {
    "tag": "spectrum-theme",
@@ -492,8 +492,8 @@
    "base": "core",
    "family": "fluent-theme",
    "appeared": "2026-11-16",
-   "bytes": 18507,
-   "gz": 4403
+   "bytes": 18430,
+   "gz": 4388
   },
   {
    "tag": "primer-theme",
@@ -502,8 +502,8 @@
    "base": "core",
    "family": "primer-theme",
    "appeared": "2026-11-16",
-   "bytes": 17634,
-   "gz": 4289
+   "bytes": 17565,
+   "gz": 4275
   },
   {
    "tag": "writing-theme",
@@ -692,8 +692,8 @@
    "base": "core",
    "family": "hax-marketing-theme",
    "appeared": "2026-11-18",
-   "bytes": 44387,
-   "gz": 9243
+   "bytes": 47295,
+   "gz": 10112
   },
   {
    "tag": "wysiwyg96-theme",
@@ -702,8 +702,8 @@
    "base": "core",
    "family": "wysiwyg96-theme",
    "appeared": "2026-11-18",
-   "bytes": 40953,
-   "gz": 8350
+   "bytes": 41101,
+   "gz": 8380
   },
   {
    "tag": "night-draft-theme",

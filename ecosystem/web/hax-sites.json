@@ -4,7 +4,7 @@
   "parent": "main",
   "noTimeline": true,
   "sizeBy": "pages",
-  "about": "Snapshot of hax.psu.edu: 302 sites, 368 users, 17,100 pages. Courses are deduplicated by course code (largest copy counts) and grouped by college; blogs, tests and general sites are left out.",
+  "about": "Snapshot of hax.psu.edu: 308 sites, 368 users, 17,298 pages. Courses are deduplicated by course code (largest copy counts) and grouped by college; blogs, tests and general sites are left out.",
   "kindLabels": {
    "rel": "what hax.psu.edu hosts",
    "org": "courses by college"
@@ -13,7 +13,7 @@
  "nodes": {
   "haxpsu": {
    "always": true,
-   "pages": 17100
+   "pages": 17298
   },
   "c_aa_121": {
    "desc": "520 pages on hax.psu.edu.",
@@ -332,10 +332,10 @@
   {
    "id": "sites",
    "label": "What runs on hax.psu.edu",
-   "message": "A snapshot of hax.psu.edu: 302 sites, 368 users and 17,100 pages. Courses are shown once per course code, sized by pages.",
+   "message": "A snapshot of hax.psu.edu: 308 sites, 368 users and 17,298 pages. Courses are shown once per course code, sized by pages.",
    "scenes": [
     {
-     "caption": "hax.psu.edu: 302 sites, 368 users, 17,100 pages.",
+     "caption": "hax.psu.edu: 308 sites, 368 users, 17,298 pages.",
      "nodes": [
       "haxpsu"
      ]

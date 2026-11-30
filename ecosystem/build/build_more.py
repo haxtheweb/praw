@@ -163,7 +163,7 @@ lines = ["%% Penn State sub-web: the colleges, units, people and services where 
          '  subgraph hub ["Penn State"]', '    psu["psu"]', "  end", '  subgraph units ["Colleges and units"]']
 for u in UNITS: lines.append(f'    {u}["{u}"]')
 lines += ["  end", '  subgraph work ["What runs and happens here"]']
-for w in WORK: lines.append(f'    {w}["{w}"]' if w != "sites_hub" else '    sites_hub["302 sites on hax.psu.edu"]')
+for w in WORK: lines.append(f'    {w}["{w}"]' if w != "sites_hub" else '    sites_hub["308 sites on hax.psu.edu"]')
 lines += ["  end", '  subgraph ppl ["People"]']
 for p in PEOPLE: lines.append(f'    {p}(("{p}"))')
 lines += ["  end", ""]

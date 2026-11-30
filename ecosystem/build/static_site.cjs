@@ -61,7 +61,8 @@ function leftovers(s) {
   await s.rebuildManagedFiles();
   await s.updateAlternateFormats();
   fs.copyFileSync(path.join(site, "ghpages.html"), path.join(site, "index.html"));
-  const pages = await renderStaticPages(s, { domain: "https://hax.cloud/" });
+  // hax.cloud ships its own build/ (site.sh), so the pages load from "./" with no CDN check
+  const pages = await renderStaticPages(s, { domain: "https://hax.cloud/", cdn: "./" });
   for (const page of pages) {
     const out = path.join(site, page.path);
     // renderStaticPages only returns plain relative paths inside the site; check anyway before writing

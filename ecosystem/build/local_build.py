@@ -7,7 +7,8 @@ page they go to ./build/ instead, so the whole site loads from one origin. The p
 HAXCMSContext="published", HAXcms's context for a site that is only read: "php" makes HAXcms ask the
 server for a backend (a request that can only fail here). The boilerplate's ghpages.html says "published"
 itself now; an older one that still says "php" is rewritten. Fails, rather than publishing a site that
-silently loads half from somewhere else, when the page has neither context or no CDN entry, or build/
+silently loads half from somewhere else, when the page has neither context or no import map entry
+(the CDN's, rewritten, or ./build/ when the renderer already decided it), or build/
 lacks what the site needs: the HAXcms core, the autoloader, the theme and the network bar. The pages the
 HAX CLI's site:build-static rendered (<slug>/index.html, marked data-haxcms-static-route) get the same
 changes as index.html.
@@ -17,6 +18,18 @@ import sys
 
 CDN = '"@haxtheweb/": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/"'
 LOCAL = '"@haxtheweb/": "./build/es6/node_modules/@haxtheweb/"'
+# a shell whose build/ check the renderer already decided as "./" (static_site.cjs passes cdn "./"):
+# its import map already points at ./build/ and there is nothing to rewrite
+DECIDED = '"@haxtheweb/":"./build/es6/node_modules/@haxtheweb/"'
+
+
+def local_map(html):
+    """the page's import map, pointed at ./build/; None when it has neither form exactly once"""
+    if html.count(CDN) == 1 and DECIDED not in html:
+        return html.replace(CDN, LOCAL)
+    if html.count(DECIDED) == 1 and CDN not in html:
+        return html
+    return None
 PHP = 'globalThis.HAXCMSContext="php";'
 PUBLISHED = 'globalThis.HAXCMSContext="published";'
 NEEDED = [
@@ -41,13 +54,14 @@ def main(out):
     page = os.path.join(out, "index.html")
     with open(page, encoding="utf-8") as f:
         html = f.read()
-    if html.count(CDN) != 1:
-        sys.exit("index.html changed: expected one custom/ import map entry for the CDN")
+    mapped = local_map(html)
+    if mapped is None:
+        sys.exit("index.html changed: expected one custom/ import map entry (the CDN's or ./build/)")
     # exactly one context statement, either already "published" or the older "php"
     if html.count(PHP) + html.count(PUBLISHED) != 1:
         sys.exit("index.html changed: expected one %s (or the older %s)" % (PUBLISHED, PHP))
     with open(page, "w", encoding="utf-8") as f:
-        f.write(html.replace(CDN, LOCAL).replace(PHP, PUBLISHED))
+        f.write(mapped.replace(PHP, PUBLISHED))
     # the pages site:build-static rendered (one folder per page, each the same shell as index.html)
     rendered = 0
     for folder, dirs, files in os.walk(out):
@@ -62,10 +76,11 @@ def main(out):
             text = f.read()
         if "data-haxcms-static-route" not in text:
             continue
-        if text.count(CDN) != 1 or text.count(PHP) + text.count(PUBLISHED) != 1:
+        mapped = local_map(text)
+        if mapped is None or text.count(PHP) + text.count(PUBLISHED) != 1:
             sys.exit("%s changed: expected the same import map and context as index.html" % path)
         with open(path, "w", encoding="utf-8") as f:
-            f.write(text.replace(CDN, LOCAL).replace(PHP, PUBLISHED))
+            f.write(mapped.replace(PHP, PUBLISHED))
         rendered += 1
     print("local build: build/ checked, custom/ imports point at ./build/, context is published"
           " (index.html and %d rendered pages)" % rendered)

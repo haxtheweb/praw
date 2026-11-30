@@ -24,6 +24,7 @@ GUARDS = [
  (r"blocks under the design system|contrast design systems", "Every HAX block keeps WCAG AA contrast in light and dark under every bridged design system. Known failures are baselined."),
  (r"baseline only shrinks", "A pull request can remove known failures from a check's baseline, never add them."),
  (r"self-test", "The check proves it can fail: a planted fault has to be caught before the real run counts."),
+ (r"instructional blocks draw the ddd block", "Every instructional block draws the DDD block frame, itself or through its base class; inline helpers and listed exceptions draw none."),
  (r"palette roles", "Each palette's own pairings (links on the page surface, text on each palette color) keep contrast, and data-palette really switches the palette (all seven colors resolve, no two palettes alike), in every palette, scheme and design system."),
  (r"dark motion", "Changed elements respond to dark mode and run no animation when reduced motion is asked for."),
  (r"hax ui admin contract", "Admin surfaces stay in the HAX UI layer: admin font scale, the shared dialog frame, simple-fields fields, no browser dialogs."),

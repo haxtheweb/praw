@@ -385,7 +385,12 @@
     "ddd",
     "haxcms",
     "components"
-   ]
+   ],
+   "enforced_by": [
+    "q_instructional_blocks_draw_the_ddd_block",
+    "q_hax_ui_admin_contract"
+   ],
+   "how": "Written as RULES.md 18fc70f0 (DDD Layers); enforced as that rule is."
   },
   "candidate:correct_colors": {
    "pillars": [
@@ -970,6 +975,22 @@
     "q_skills_ship_evals"
    ],
    "how": "Partly. praw's rule-checks workflow (scripts/rule-checks.py skill-evals) fails the pull request when a skill eval lacks expected_output or baseline_behavior, or a skill that changes substantially ships no evals. Trimming content that matches the baseline is review."
+  },
+  "18fc70f0-2d20-4d0b-9b16-1fffc3f12c17": {
+   "pillars": [
+    "accessible",
+    "efficient"
+   ],
+   "touches": [
+    "ddd",
+    "haxcms",
+    "components"
+   ],
+   "enforced_by": [
+    "q_instructional_blocks_draw_the_ddd_block",
+    "q_hax_ui_admin_contract"
+   ],
+   "how": "Partly. webcomponents' rule-checks workflow (scripts/rule-checks.mjs ddd-block) fails the pull request when an element tagged Instructional that is not inlineOnly does not draw the DDD block frame (DDDBlock.js), itself or through a base class; BLOCK_EXEMPT lists the exceptions with their reason. The HAX UI admin contract covers admin surfaces. That reader-facing content uses the content scale is review."
   }
  },
  "candidates": [
@@ -1011,7 +1032,8 @@
    "id": "ddd_layers",
    "title": "DDD layers: content scale, HAX UI admin style, instructional element blueprint",
    "group": "DDD layers",
-   "text": "Each surface uses its DDD layer: content scale for what readers see, the denser HAX UI style for admin surfaces, and the instructional element blueprint for activities."
+   "text": "Each surface uses its DDD layer: content scale for what readers see, the denser HAX UI style for admin surfaces, and the instructional element blueprint for activities.",
+   "written": "18fc70f0"
   },
   {
    "id": "correct_colors",

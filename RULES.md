@@ -120,6 +120,11 @@ Every rule has one of four scopes:
 - **Scope**: `design-system`
 - **Content**: Admin surfaces (anything only a signed-in editor sees whose job is to change settings or data: site admin and its sections, outline-designer, revisions, reports, system admin, and editor chrome as it is updated) use HAX UI, the admin layer of DDD, not DDD's content scale. Spread `HaxUiAdminTokens` and `HaxUiAdminPrimitives` from `@haxtheweb/hax-body/lib/hax-ui-styles.js` and style with `--hax-ui-*` only (14px text, 32px rows, one accent; every value maps to a DDD primitive). Site and system admin sections render inside the one admin dialog and never draw their own titlebar or Save button: the shell's action bar stages saves, lights Save when there are changes and asks before leaving with unsaved changes. Authored content, themes and anything a visitor sees stay on DDD. Missing values go into `HaxUiAdminTokens` (mapped to DDD) before use; proposed tokens are documentation until adopted. Guide: `elements/d-d-d/design-system/source/hax-ui-admin.md` in haxtheweb/webcomponents; audit with `hax-pattern-library-audit` (`contract-admin-*`). outline-designer is the reference implementation.
 
+### DDD Layers: Content, HAX UI, and the DDD Block
+- **Rule ID**: `18fc70f0-2d20-4d0b-9b16-1fffc3f12c17`
+- **Scope**: `design-system`
+- **Content**: Each surface uses its DDD layer. What readers see uses DDD's content scale; admin surfaces use HAX UI (rule `1992902d`); instructional activities draw the DDD block. An element whose HAX schema tags it `Instructional` and that stands as a block (not `inlineOnly`) draws the DDD block frame: `DDDBlockStyles` (and `renderDDDBlockHeader` for a header) from `@haxtheweb/d-d-d/lib/DDDBlock.js` with `class="ddd-block"` on its root, itself or through a base class it extends (`QuestionElement` gives every question type the frame), so every quiz, player and activity looks and reads the same. Inline helpers (footnotes, terms, math) set `inlineOnly` and draw no frame. An element that is part of a framed block, or a control placed inside other blocks, is listed in `BLOCK_EXEMPT` in webcomponents' `scripts/rule-checks.mjs` with the reason.
+
 ### HAXcms Prototypes Are Built On The Real System
 - **Rule ID**: `ccca6768-05e0-4d4d-b3a1-4b9895531558`
 - **Scope**: `design-system`

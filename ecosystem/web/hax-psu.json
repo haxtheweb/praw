@@ -24,7 +24,7 @@
    }
   },
   "sites_hub": {
-   "desc": "Snapshot of hax.psu.edu: 302 sites, 368 users, 17,100 pages. Courses are deduplicated by course code (largest copy counts) and grouped by college; blogs, tests and general sites are left out. Open the hax.psu.edu web for every college and course.",
+   "desc": "Snapshot of hax.psu.edu: 308 sites, 368 users, 17,298 pages. Courses are deduplicated by course code (largest copy counts) and grouped by college; blogs, tests and general sites are left out. Open the hax.psu.edu web for every college and course.",
    "kind": "work"
   }
  },

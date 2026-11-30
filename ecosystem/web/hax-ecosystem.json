@@ -241,7 +241,7 @@
    "status": "deployed"
   },
   "haxpsu": {
-   "desc": "Penn State's HAXcms service, run on HAXiam behind Penn State login: 302 sites, 368 users and 17,100 pages. \"Free, open source, forever, transformative, unleashing creativity in a sustainable way.\" Open its web for courses by college.",
+   "desc": "Penn State's HAXcms service, run on HAXiam behind Penn State login: 308 sites, 368 users and 17,298 pages. \"Free, open source, forever, transformative, unleashing creativity in a sustainable way.\" Open its web for courses by college.",
    "source": {
     "label": "hax.psu.edu",
     "url": "https://hax.psu.edu"

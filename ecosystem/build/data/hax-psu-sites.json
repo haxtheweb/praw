@@ -1,9 +1,9 @@
 {
 "about": "hax.psu.edu snapshot: the course sites this web draws (slug and page count, owners removed), how many other sites there are, and totals.",
 "overall": {
-"site_count": 302,
+"site_count": 308,
 "user_count": 368,
-"total_pages": 17100
+"total_pages": 17298
 },
 "sites": [
 [

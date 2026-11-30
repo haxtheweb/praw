@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated": "2026-11-25",
+  "generated": "2026-11-30",
   "generator": "https://github.com/haxtheweb/praw/blob/main/ecosystem/build/build_growth.py",
   "source": {
-   "webcomponents": "86f695077af6b0461776552f13a06351a889748a"
+   "webcomponents": "da2f21eae5009448ac3dcfb996d3abb130c2cc77"
   },
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "about": "Every element package in webcomponents: when its package.json appeared, its main file's gzipped size (gz), whether it builds on DDD, the packages it imports (statically or dynamically), how many packages import it (usedBy) and how many themes load any of its files (themes); load is the gzipped size of everything its main file loads (static imports, third-party code left out) and adds is the part of that outside the shared core (payload.json), what it costs a visitor on a site that already has the core. History starts in September 2018, when the existing elements were moved into this repository.",
@@ -41,8 +41,8 @@
     "user-action"
    ],
    "usedBy": 5,
-   "load": 99788,
-   "adds": 13484,
+   "load": 101091,
+   "adds": 22708,
    "themes": 34
   },
   {
@@ -65,14 +65,14 @@
    "package": "@haxtheweb/a11y-details",
    "main": "elements/a11y-details/a11y-details.js",
    "appeared": "2020-05-21",
-   "gz": 4203,
+   "gz": 4250,
    "ddd": true,
    "dependsOn": [
     "i18n-manager"
    ],
    "usedBy": 1,
-   "load": 13602,
-   "adds": 4203,
+   "load": 13649,
+   "adds": 4250,
    "themes": 0
   },
   {
@@ -86,8 +86,8 @@
     "a11y-details"
    ],
    "usedBy": 1,
-   "load": 16870,
-   "adds": 7471,
+   "load": 16917,
+   "adds": 7518,
    "themes": 0
   },
   {
@@ -102,7 +102,7 @@
     "i18n-manager"
    ],
    "usedBy": 0,
-   "load": 76311,
+   "load": 77493,
    "adds": 5703,
    "themes": 0
   },
@@ -122,8 +122,8 @@
     "simple-tooltip"
    ],
    "usedBy": 1,
-   "load": 37900,
-   "adds": 22060,
+   "load": 38021,
+   "adds": 22181,
    "themes": 0
   },
   {
@@ -131,7 +131,7 @@
    "package": "@haxtheweb/a11y-media-player",
    "main": "elements/a11y-media-player/a11y-media-player.js",
    "appeared": "2018-10-23",
-   "gz": 39431,
+   "gz": 39506,
    "ddd": true,
    "dependsOn": [
     "absolute-position-behavior",
@@ -151,8 +151,8 @@
     "utils"
    ],
    "usedBy": 1,
-   "load": 225110,
-   "adds": 111616,
+   "load": 226625,
+   "adds": 120996,
    "themes": 0
   },
   {
@@ -185,8 +185,8 @@
     "simple-tooltip"
    ],
    "usedBy": 4,
-   "load": 37550,
-   "adds": 17263,
+   "load": 37671,
+   "adds": 17384,
    "themes": 0
   },
   {
@@ -216,7 +216,7 @@
     "simple-icon"
    ],
    "usedBy": 3,
-   "load": 81394,
+   "load": 82576,
    "adds": 7420,
    "themes": 1
   },
@@ -250,7 +250,7 @@
     "schema-behaviors"
    ],
    "usedBy": 0,
-   "load": 76460,
+   "load": 77642,
    "adds": 5852,
    "themes": 0
   },
@@ -259,12 +259,12 @@
    "package": "@haxtheweb/air-horn",
    "main": "elements/air-horn/air-horn.js",
    "appeared": "2019-06-26",
-   "gz": 2378,
+   "gz": 2467,
    "ddd": false,
    "dependsOn": [],
    "usedBy": 0,
-   "load": 2378,
-   "adds": 2378,
+   "load": 2467,
+   "adds": 2467,
    "themes": 0
   },
   {
@@ -285,7 +285,7 @@
    "package": "@haxtheweb/app-hax",
    "main": "elements/app-hax/app-hax.js",
    "appeared": "2022-03-23",
-   "gz": 23856,
+   "gz": 23434,
    "ddd": true,
    "dependsOn": [
     "code-editor",
@@ -320,8 +320,8 @@
     "wc-autoload"
    ],
    "usedBy": 1,
-   "load": 495444,
-   "adds": 368129,
+   "load": 499686,
+   "adds": 371133,
    "themes": 0
   },
   {
@@ -338,8 +338,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 101876,
-   "adds": 18799,
+   "load": 103058,
+   "adds": 27902,
    "themes": 0
   },
   {
@@ -353,8 +353,8 @@
     "video-player"
    ],
    "usedBy": 2,
-   "load": 249480,
-   "adds": 133067,
+   "load": 250995,
+   "adds": 142447,
    "themes": 0
   },
   {
@@ -369,7 +369,7 @@
     "i18n-manager"
    ],
    "usedBy": 1,
-   "load": 73366,
+   "load": 74548,
    "adds": 2758,
    "themes": 0
   },
@@ -385,7 +385,7 @@
     "i18n-manager"
    ],
    "usedBy": 0,
-   "load": 74308,
+   "load": 75490,
    "adds": 3700,
    "themes": 0
   },
@@ -435,8 +435,8 @@
     "wysiwyg-hax"
    ],
    "usedBy": 0,
-   "load": 1064540,
-   "adds": 925714,
+   "load": 1072174,
+   "adds": 938788,
    "themes": 0
   },
   {
@@ -468,7 +468,7 @@
     "simple-modal"
    ],
    "usedBy": 0,
-   "load": 106197,
+   "load": 107379,
    "adds": 28996,
    "themes": 0
   },
@@ -487,8 +487,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 274754,
-   "adds": 72147,
+   "load": 253128,
+   "adds": 65901,
    "themes": 5
   },
   {
@@ -509,8 +509,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 313136,
-   "adds": 110192,
+   "load": 291938,
+   "adds": 104374,
    "themes": 1
   },
   {
@@ -527,8 +527,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 105556,
-   "adds": 22479,
+   "load": 106738,
+   "adds": 31582,
    "themes": 0
   },
   {
@@ -547,8 +547,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 99698,
-   "adds": 16621,
+   "load": 100880,
+   "adds": 25724,
    "themes": 0
   },
   {
@@ -556,7 +556,7 @@
    "package": "@haxtheweb/carbon-theme",
    "main": "elements/carbon-theme/carbon-theme.js",
    "appeared": "2026-11-12",
-   "gz": 4320,
+   "gz": 4305,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -565,8 +565,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 268454,
-   "adds": 65847,
+   "load": 246813,
+   "adds": 59586,
    "themes": 1
   },
   {
@@ -582,7 +582,7 @@
     "schema-behaviors"
    ],
    "usedBy": 0,
-   "load": 81379,
+   "load": 82561,
    "adds": 10771,
    "themes": 0
   },
@@ -600,8 +600,8 @@
     "scroll-button"
    ],
    "usedBy": 0,
-   "load": 271834,
-   "adds": 69227,
+   "load": 249963,
+   "adds": 62736,
    "themes": 1
   },
   {
@@ -609,15 +609,15 @@
    "package": "@haxtheweb/chartist-render",
    "main": "elements/chartist-render/chartist-render.js",
    "appeared": "2018-10-23",
-   "gz": 8896,
+   "gz": 8969,
    "ddd": false,
    "dependsOn": [
     "es-global-bridge",
     "utils"
    ],
    "usedBy": 1,
-   "load": 57960,
-   "adds": 40663,
+   "load": 58238,
+   "adds": 40885,
    "themes": 0
   },
   {
@@ -636,7 +636,7 @@
     "utils"
    ],
    "usedBy": 3,
-   "load": 87142,
+   "load": 88324,
    "adds": 13168,
    "themes": 0
   },
@@ -645,7 +645,7 @@
    "package": "@haxtheweb/clean-one",
    "main": "elements/clean-one/clean-one.js",
    "appeared": "2020-06-29",
-   "gz": 9269,
+   "gz": 9384,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -656,8 +656,8 @@
     "user-scaffold"
    ],
    "usedBy": 0,
-   "load": 269543,
-   "adds": 66936,
+   "load": 283930,
+   "adds": 96703,
    "themes": 1
   },
   {
@@ -677,8 +677,8 @@
     "user-scaffold"
    ],
    "usedBy": 0,
-   "load": 228381,
-   "adds": 27169,
+   "load": 213146,
+   "adds": 27340,
    "themes": 1
   },
   {
@@ -686,7 +686,7 @@
    "package": "@haxtheweb/clean-two",
    "main": "elements/clean-two/clean-two.js",
    "appeared": "2020-07-06",
-   "gz": 6980,
+   "gz": 7677,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -695,8 +695,8 @@
     "simple-icon"
    ],
    "usedBy": 1,
-   "load": 288463,
-   "adds": 85856,
+   "load": 303432,
+   "adds": 116205,
    "themes": 4
   },
   {
@@ -712,8 +712,8 @@
     "utils"
    ],
    "usedBy": 2,
-   "load": 876169,
-   "adds": 739357,
+   "load": 883155,
+   "adds": 751783,
    "themes": 0
   },
   {
@@ -721,7 +721,7 @@
    "package": "@haxtheweb/code-editor",
    "main": "elements/code-editor/code-editor.js",
    "appeared": "2018-10-23",
-   "gz": 5627,
+   "gz": 5930,
    "ddd": true,
    "dependsOn": [
     "i18n-manager",
@@ -729,8 +729,8 @@
     "utils"
    ],
    "usedBy": 5,
-   "load": 27654,
-   "adds": 11418,
+   "load": 36122,
+   "adds": 11721,
    "themes": 0
   },
   {
@@ -738,7 +738,7 @@
    "package": "@haxtheweb/code-sample",
    "main": "elements/code-sample/code-sample.js",
    "appeared": "2019-02-10",
-   "gz": 6699,
+   "gz": 7071,
    "ddd": true,
    "dependsOn": [
     "code-editor",
@@ -747,8 +747,8 @@
     "simple-icon"
    ],
    "usedBy": 2,
-   "load": 47375,
-   "adds": 31535,
+   "load": 47747,
+   "adds": 31907,
    "themes": 1
   },
   {
@@ -767,7 +767,7 @@
     "utils"
    ],
    "usedBy": 3,
-   "load": 65197,
+   "load": 66379,
    "adds": 999,
    "themes": 2
   },
@@ -784,8 +784,8 @@
     "utils"
    ],
    "usedBy": 2,
-   "load": 22568,
-   "adds": 7622,
+   "load": 22715,
+   "adds": 7713,
    "themes": 0
   },
   {
@@ -837,8 +837,8 @@
     "multiple-choice"
    ],
    "usedBy": 0,
-   "load": 186489,
-   "adds": 97196,
+   "load": 187873,
+   "adds": 106501,
    "themes": 0
   },
   {
@@ -856,7 +856,7 @@
     "simple-icon"
    ],
    "usedBy": 1,
-   "load": 85275,
+   "load": 86457,
    "adds": 11301,
    "themes": 0
   },
@@ -865,7 +865,7 @@
    "package": "@haxtheweb/d-d-d",
    "main": "elements/d-d-d/d-d-d.js",
    "appeared": "2024-01-08",
-   "gz": 1925,
+   "gz": 2338,
    "ddd": true,
    "dependsOn": [
     "hax-iconset",
@@ -877,7 +877,7 @@
     "simple-tooltip"
    ],
    "usedBy": 141,
-   "load": 61209,
+   "load": 62391,
    "adds": 0,
    "themes": 69
   },
@@ -932,8 +932,8 @@
     "vocab-term"
    ],
    "usedBy": 0,
-   "load": 725065,
-   "adds": 602596,
+   "load": 729281,
+   "adds": 614589,
    "themes": 0
   },
   {
@@ -948,7 +948,7 @@
     "i18n-manager"
    ],
    "usedBy": 2,
-   "load": 74959,
+   "load": 76141,
    "adds": 4351,
    "themes": 1
   },
@@ -970,7 +970,7 @@
    "package": "@haxtheweb/demo-snippet",
    "main": "elements/demo-snippet/demo-snippet.js",
    "appeared": "2025-10-16",
-   "gz": 3589,
+   "gz": 3658,
    "ddd": true,
    "dependsOn": [
     "code-sample",
@@ -978,8 +978,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 124044,
-   "adds": 35124,
+   "load": 125723,
+   "adds": 35565,
    "themes": 0
   },
   {
@@ -1033,8 +1033,8 @@
     "video-player"
    ],
    "usedBy": 0,
-   "load": 144937,
-   "adds": 57032,
+   "load": 146324,
+   "adds": 57181,
    "themes": 0
   },
   {
@@ -1050,7 +1050,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 72509,
+   "load": 73691,
    "adds": 1901,
    "themes": 0
   },
@@ -1068,22 +1068,40 @@
    "themes": 0
   },
   {
+   "name": "ecosystem-growth",
+   "package": "@haxtheweb/ecosystem-growth",
+   "main": "elements/ecosystem-growth/ecosystem-growth.js",
+   "appeared": "2026-11-25",
+   "gz": 19408,
+   "ddd": true,
+   "dependsOn": [
+    "d-d-d",
+    "i18n-manager",
+    "simple-icon"
+   ],
+   "usedBy": 0,
+   "load": 99597,
+   "adds": 24441,
+   "themes": 0
+  },
+  {
    "name": "ecosystem-theme",
    "package": "@haxtheweb/ecosystem-theme",
    "main": "elements/ecosystem-theme/ecosystem-theme.js",
    "appeared": "2026-11-12",
-   "gz": 7335,
+   "gz": 8414,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
     "ecosystem-web",
     "hax-network-bar",
     "haxcms-elements",
+    "simple-icon",
     "utils"
    ],
    "usedBy": 0,
-   "load": 356436,
-   "adds": 153829,
+   "load": 349320,
+   "adds": 162093,
    "themes": 1
   },
   {
@@ -1091,7 +1109,7 @@
    "package": "@haxtheweb/ecosystem-web",
    "main": "elements/ecosystem-web/ecosystem-web.js",
    "appeared": "2026-11-12",
-   "gz": 29638,
+   "gz": 30521,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -1100,8 +1118,8 @@
     "simple-icon"
    ],
    "usedBy": 1,
-   "load": 120784,
-   "adds": 46810,
+   "load": 123257,
+   "adds": 48101,
    "themes": 1
   },
   {
@@ -1126,8 +1144,8 @@
     "utils"
    ],
    "usedBy": 7,
-   "load": 336653,
-   "adds": 231184,
+   "load": 338673,
+   "adds": 231966,
    "themes": 69
   },
   {
@@ -1144,7 +1162,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 32293,
+   "load": 32254,
    "adds": 2545,
    "themes": 0
   },
@@ -1153,15 +1171,15 @@
    "package": "@haxtheweb/enhanced-text",
    "main": "elements/enhanced-text/enhanced-text.js",
    "appeared": "2022-06-21",
-   "gz": 3917,
+   "gz": 3895,
    "ddd": false,
    "dependsOn": [
     "utils",
     "vocab-term"
    ],
    "usedBy": 0,
-   "load": 51600,
-   "adds": 34303,
+   "load": 51783,
+   "adds": 34430,
    "themes": 0
   },
   {
@@ -1188,7 +1206,7 @@
     "simple-colors"
    ],
    "usedBy": 0,
-   "load": 104762,
+   "load": 104723,
    "adds": 91177,
    "themes": 0
   },
@@ -1204,7 +1222,7 @@
     "i18n-manager"
    ],
    "usedBy": 0,
-   "load": 71484,
+   "load": 72666,
    "adds": 876,
    "themes": 0
   },
@@ -1219,8 +1237,8 @@
     "haxcms-elements"
    ],
    "usedBy": 0,
-   "load": 210905,
-   "adds": 11525,
+   "load": 195572,
+   "adds": 11572,
    "themes": 1
   },
   {
@@ -1234,7 +1252,7 @@
     "d-d-d"
    ],
    "usedBy": 2,
-   "load": 62445,
+   "load": 63627,
    "adds": 1236,
    "themes": 0
   },
@@ -1265,8 +1283,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 181388,
-   "adds": 92095,
+   "load": 182772,
+   "adds": 101400,
    "themes": 0
   },
   {
@@ -1284,11 +1302,12 @@
     "simple-icon",
     "simple-toast",
     "simple-toolbar",
-    "user-action"
+    "user-action",
+    "utils"
    ],
    "usedBy": 1,
-   "load": 118163,
-   "adds": 35086,
+   "load": 119466,
+   "adds": 44310,
    "themes": 0
   },
   {
@@ -1296,7 +1315,7 @@
    "package": "@haxtheweb/fluent-theme",
    "main": "elements/fluent-theme/fluent-theme.js",
    "appeared": "2026-11-16",
-   "gz": 4403,
+   "gz": 4388,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -1305,8 +1324,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 268743,
-   "adds": 66136,
+   "load": 247102,
+   "adds": 59875,
    "themes": 1
   },
   {
@@ -1349,8 +1368,8 @@
     "simple-colors"
    ],
    "usedBy": 2,
-   "load": 16423,
-   "adds": 2838,
+   "load": 16558,
+   "adds": 3012,
    "themes": 1
   },
   {
@@ -1384,7 +1403,7 @@
     "utils"
    ],
    "usedBy": 1,
-   "load": 95620,
+   "load": 96802,
    "adds": 14446,
    "themes": 0
   },
@@ -1393,7 +1412,7 @@
    "package": "@haxtheweb/glossy-portfolio-theme",
    "main": "elements/glossy-portfolio-theme/glossy-portfolio-theme.js",
    "appeared": "2025-05-21",
-   "gz": 2759,
+   "gz": 2772,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -1402,8 +1421,8 @@
     "license-element"
    ],
    "usedBy": 0,
-   "load": 240849,
-   "adds": 42864,
+   "load": 225549,
+   "adds": 42970,
    "themes": 1
   },
   {
@@ -1437,8 +1456,8 @@
     "video-player"
    ],
    "usedBy": 0,
-   "load": 301589,
-   "adds": 191861,
+   "load": 303322,
+   "adds": 201459,
    "themes": 0
   },
   {
@@ -1461,16 +1480,16 @@
    "package": "@haxtheweb/h-a-x",
    "main": "elements/h-a-x/h-a-x.js",
    "appeared": "2018-12-24",
-   "gz": 3449,
-   "ddd": false,
+   "gz": 4667,
+   "ddd": true,
    "dependsOn": [
     "editable-table",
     "hax-body",
     "utils"
    ],
    "usedBy": 3,
-   "load": 872696,
-   "adds": 735884,
+   "load": 879682,
+   "adds": 748310,
    "themes": 0
   },
   {
@@ -1491,7 +1510,7 @@
    ],
    "usedBy": 0,
    "load": 44245,
-   "adds": 19302,
+   "adds": 28405,
    "themes": 0
   },
   {
@@ -1526,8 +1545,8 @@
     "stop-note"
    ],
    "usedBy": 0,
-   "load": 152965,
-   "adds": 75121,
+   "load": 154723,
+   "adds": 75697,
    "themes": 0
   },
   {
@@ -1535,7 +1554,7 @@
    "package": "@haxtheweb/hax-body",
    "main": "elements/hax-body/hax-body.js",
    "appeared": "2018-10-09",
-   "gz": 70433,
+   "gz": 70788,
    "ddd": true,
    "dependsOn": [
     "a11y-collapse",
@@ -1568,8 +1587,8 @@
     "utils"
    ],
    "usedBy": 8,
-   "load": 707466,
-   "adds": 570654,
+   "load": 710772,
+   "adds": 581825,
    "themes": 0
   },
   {
@@ -1583,8 +1602,8 @@
     "simple-fields"
    ],
    "usedBy": 3,
-   "load": 183772,
-   "adds": 91901,
+   "load": 193415,
+   "adds": 92197,
    "themes": 0
   },
   {
@@ -1601,7 +1620,7 @@
     "utils"
    ],
    "usedBy": 13,
-   "load": 81210,
+   "load": 82392,
    "adds": 4839,
    "themes": 69
   },
@@ -1625,12 +1644,12 @@
    "package": "@haxtheweb/hax-logo",
    "main": "elements/hax-logo/hax-logo.js",
    "appeared": "2019-08-13",
-   "gz": 1551,
+   "gz": 1642,
    "ddd": false,
    "dependsOn": [],
    "usedBy": 0,
-   "load": 1551,
-   "adds": 1551,
+   "load": 1642,
+   "adds": 1642,
    "themes": 0
   },
   {
@@ -1638,7 +1657,7 @@
    "package": "@haxtheweb/hax-marketing-theme",
    "main": "elements/hax-marketing-theme/hax-marketing-theme.js",
    "appeared": "2026-11-18",
-   "gz": 9243,
+   "gz": 10112,
    "ddd": true,
    "dependsOn": [
     "count-up",
@@ -1654,8 +1673,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 294500,
-   "adds": 89557,
+   "load": 286183,
+   "adds": 96496,
    "themes": 1
   },
   {
@@ -1663,7 +1682,7 @@
    "package": "@haxtheweb/hax-network-bar",
    "main": "elements/hax-network-bar/hax-network-bar.js",
    "appeared": "2026-11-12",
-   "gz": 18879,
+   "gz": 19650,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -1673,8 +1692,8 @@
     "super-daemon"
    ],
    "usedBy": 4,
-   "load": 123043,
-   "adds": 49069,
+   "load": 126466,
+   "adds": 51310,
    "themes": 2
   },
   {
@@ -1752,8 +1771,8 @@
     "video-player"
    ],
    "usedBy": 47,
-   "load": 1385258,
-   "adds": 1172585,
+   "load": 1390357,
+   "adds": 1179475,
    "themes": 69
   },
   {
@@ -1769,8 +1788,8 @@
     "i18n-manager"
    ],
    "usedBy": 0,
-   "load": 347146,
-   "adds": 144539,
+   "load": 325679,
+   "adds": 138452,
    "themes": 1
   },
   {
@@ -1794,8 +1813,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 230216,
-   "adds": 27609,
+   "load": 214851,
+   "adds": 27624,
    "themes": 1
   },
   {
@@ -1822,8 +1841,8 @@
    "ddd": true,
    "dependsOn": [],
    "usedBy": 2,
-   "load": 4175,
-   "adds": 4175,
+   "load": 4265,
+   "adds": 4265,
    "themes": 0
   },
   {
@@ -1831,14 +1850,14 @@
    "package": "@haxtheweb/html-block",
    "main": "elements/html-block/html-block.js",
    "appeared": "2019-05-23",
-   "gz": 2440,
+   "gz": 2513,
    "ddd": false,
    "dependsOn": [
     "utils"
    ],
    "usedBy": 0,
-   "load": 50123,
-   "adds": 32826,
+   "load": 50401,
+   "adds": 33048,
    "themes": 0
   },
   {
@@ -1849,7 +1868,7 @@
    "gz": 6315,
    "ddd": false,
    "dependsOn": [],
-   "usedBy": 145,
+   "usedBy": 148,
    "load": 6315,
    "adds": 0,
    "themes": 69
@@ -1870,7 +1889,7 @@
     "lrndesign-timeline"
    ],
    "usedBy": 0,
-   "load": 94260,
+   "load": 95442,
    "adds": 20286,
    "themes": 0
   },
@@ -1886,8 +1905,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 181519,
-   "adds": 92226,
+   "load": 182903,
+   "adds": 101531,
    "themes": 0
   },
   {
@@ -1923,7 +1942,7 @@
    ],
    "usedBy": 1,
    "load": 39775,
-   "adds": 14832,
+   "adds": 23935,
    "themes": 0
   },
   {
@@ -1938,8 +1957,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 181193,
-   "adds": 91900,
+   "load": 182577,
+   "adds": 101205,
    "themes": 0
   },
   {
@@ -1947,7 +1966,7 @@
    "package": "@haxtheweb/image-gallery",
    "main": "elements/image-gallery/image-gallery.js",
    "appeared": "2026-06-25",
-   "gz": 7699,
+   "gz": 7890,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -1955,8 +1974,8 @@
     "simple-icon"
    ],
    "usedBy": 3,
-   "load": 84900,
-   "adds": 7699,
+   "load": 86273,
+   "adds": 7890,
    "themes": 0
   },
   {
@@ -2028,7 +2047,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 83721,
+   "load": 84903,
    "adds": 6520,
    "themes": 0
   },
@@ -2037,7 +2056,7 @@
    "package": "@haxtheweb/instructional-cadence",
    "main": "elements/instructional-cadence/instructional-cadence.js",
    "appeared": "2026-11-04",
-   "gz": 5223,
+   "gz": 5309,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -2045,8 +2064,8 @@
     "sheet-music"
    ],
    "usedBy": 1,
-   "load": 82126,
-   "adds": 11518,
+   "load": 83394,
+   "adds": 11604,
    "themes": 0
   },
   {
@@ -2081,8 +2100,8 @@
     "user-scaffold"
    ],
    "usedBy": 0,
-   "load": 252549,
-   "adds": 51337,
+   "load": 237309,
+   "adds": 51503,
    "themes": 3
   },
   {
@@ -2090,14 +2109,14 @@
    "package": "@haxtheweb/json-outline-schema",
    "main": "elements/json-outline-schema/json-outline-schema.js",
    "appeared": "2018-10-23",
-   "gz": 6022,
+   "gz": 6093,
    "ddd": false,
    "dependsOn": [
     "dynamic-import-registry",
     "utils"
    ],
    "usedBy": 2,
-   "load": 6722,
+   "load": 6793,
    "adds": 0,
    "themes": 69
   },
@@ -2119,7 +2138,7 @@
    "package": "@haxtheweb/la-tex",
    "main": "elements/la-tex/la-tex.js",
    "appeared": "2024-09-11",
-   "gz": 4032,
+   "gz": 4103,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -2129,8 +2148,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 33598,
-   "adds": 14132,
+   "load": 33669,
+   "adds": 14203,
    "themes": 0
   },
   {
@@ -2168,7 +2187,7 @@
    "package": "@haxtheweb/learn-two-theme",
    "main": "elements/learn-two-theme/learn-two-theme.js",
    "appeared": "2019-03-10",
-   "gz": 4523,
+   "gz": 4538,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -2177,8 +2196,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 271981,
-   "adds": 69374,
+   "load": 280359,
+   "adds": 93132,
    "themes": 1
   },
   {
@@ -2194,7 +2213,7 @@
     "schema-behaviors"
    ],
    "usedBy": 7,
-   "load": 78803,
+   "load": 79985,
    "adds": 8195,
    "themes": 7
   },
@@ -2203,7 +2222,7 @@
    "package": "@haxtheweb/link-card-theme",
    "main": "elements/link-card-theme/link-card-theme.js",
    "appeared": "2026-05-26",
-   "gz": 5291,
+   "gz": 5373,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -2214,8 +2233,8 @@
     "user-scaffold"
    ],
    "usedBy": 0,
-   "load": 208197,
-   "adds": 5590,
+   "load": 192899,
+   "adds": 5672,
    "themes": 1
   },
   {
@@ -2232,7 +2251,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 75893,
+   "load": 77075,
    "adds": 1919,
    "themes": 0
   },
@@ -2250,7 +2269,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 50780,
+   "load": 50741,
    "adds": 21355,
    "themes": 0
   },
@@ -2317,8 +2336,8 @@
     "i18n-manager"
    ],
    "usedBy": 2,
-   "load": 92712,
-   "adds": 59575,
+   "load": 92990,
+   "adds": 59797,
    "themes": 0
   },
   {
@@ -2326,7 +2345,7 @@
    "package": "@haxtheweb/lrndesign-imagemap",
    "main": "elements/lrndesign-imagemap/lrndesign-imagemap.js",
    "appeared": "2018-10-23",
-   "gz": 7949,
+   "gz": 8201,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -2338,8 +2357,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 99070,
-   "adds": 15993,
+   "load": 100504,
+   "adds": 25348,
    "themes": 0
   },
   {
@@ -2354,7 +2373,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 74397,
+   "load": 75579,
    "adds": 9822,
    "themes": 0
   },
@@ -2374,7 +2393,7 @@
     "utils"
    ],
    "usedBy": 3,
-   "load": 47441,
+   "load": 47402,
    "adds": 15027,
    "themes": 0
   },
@@ -2391,8 +2410,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 65038,
-   "adds": 36279,
+   "load": 65243,
+   "adds": 47890,
    "themes": 0
   },
   {
@@ -2409,8 +2428,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 100009,
-   "adds": 16932,
+   "load": 101191,
+   "adds": 26035,
    "themes": 0
   },
   {
@@ -2434,11 +2453,10 @@
    "package": "@haxtheweb/map-menu",
    "main": "elements/map-menu/map-menu.js",
    "appeared": "2018-10-23",
-   "gz": 6304,
+   "gz": 6050,
    "ddd": false,
    "dependsOn": [
     "a11y-collapse",
-    "d-d-d",
     "i18n-manager",
     "schema-behaviors",
     "simple-icon",
@@ -2446,8 +2464,8 @@
     "utils"
    ],
    "usedBy": 2,
-   "load": 135500,
-   "adds": 49196,
+   "load": 121894,
+   "adds": 43511,
    "themes": 34
   },
   {
@@ -2462,8 +2480,8 @@
     "simple-toolbar"
    ],
    "usedBy": 1,
-   "load": 176140,
-   "adds": 86847,
+   "load": 177524,
+   "adds": 96152,
    "themes": 0
   },
   {
@@ -2478,8 +2496,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 176975,
-   "adds": 87682,
+   "load": 178359,
+   "adds": 96987,
    "themes": 0
   },
   {
@@ -2496,8 +2514,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 270004,
-   "adds": 67397,
+   "load": 248378,
+   "adds": 61151,
    "themes": 1
   },
   {
@@ -2505,15 +2523,15 @@
    "package": "@haxtheweb/md-block",
    "main": "elements/md-block/md-block.js",
    "appeared": "2019-02-27",
-   "gz": 1582,
+   "gz": 1650,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
     "utils"
    ],
    "usedBy": 2,
-   "load": 110474,
-   "adds": 31968,
+   "load": 111929,
+   "adds": 32185,
    "themes": 0
   },
   {
@@ -2536,11 +2554,12 @@
    "package": "@haxtheweb/media-image",
    "main": "elements/media-image/media-image.js",
    "appeared": "2018-10-23",
-   "gz": 5308,
+   "gz": 5701,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
     "figure-label",
+    "i18n-manager",
     "image-inspector",
     "md-block",
     "schema-behaviors",
@@ -2548,8 +2567,8 @@
     "user-action"
    ],
    "usedBy": 3,
-   "load": 107649,
-   "adds": 21345,
+   "load": 109224,
+   "adds": 30841,
    "themes": 0
   },
   {
@@ -2569,8 +2588,8 @@
     "video-player"
    ],
    "usedBy": 2,
-   "load": 287809,
-   "adds": 170069,
+   "load": 289473,
+   "adds": 179598,
    "themes": 0
   },
   {
@@ -2585,7 +2604,7 @@
     "i18n-manager"
    ],
    "usedBy": 1,
-   "load": 73170,
+   "load": 74352,
    "adds": 2562,
    "themes": 0
   },
@@ -2616,8 +2635,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 100464,
-   "adds": 17387,
+   "load": 101646,
+   "adds": 26490,
    "themes": 0
   },
   {
@@ -2635,8 +2654,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 46252,
-   "adds": 11983,
+   "load": 46267,
+   "adds": 12037,
    "themes": 0
   },
   {
@@ -2654,8 +2673,8 @@
     "simple-tooltip"
    ],
    "usedBy": 0,
-   "load": 104627,
-   "adds": 30653,
+   "load": 105930,
+   "adds": 30774,
    "themes": 0
   },
   {
@@ -2663,12 +2682,12 @@
    "package": "@haxtheweb/micro-frontend-registry",
    "main": "elements/micro-frontend-registry/micro-frontend-registry.js",
    "appeared": "2022-05-20",
-   "gz": 4389,
+   "gz": 4361,
    "ddd": false,
    "dependsOn": [],
    "usedBy": 8,
-   "load": 4389,
-   "adds": 4389,
+   "load": 4361,
+   "adds": 4361,
    "themes": 9
   },
   {
@@ -2689,8 +2708,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 121135,
-   "adds": 37345,
+   "load": 122317,
+   "adds": 46448,
    "themes": 0
   },
   {
@@ -2698,14 +2717,14 @@
    "package": "@haxtheweb/moar-sarcasm",
    "main": "elements/moar-sarcasm/moar-sarcasm.js",
    "appeared": "2020-09-11",
-   "gz": 2467,
+   "gz": 2752,
    "ddd": false,
    "dependsOn": [
     "i18n-manager"
    ],
    "usedBy": 0,
-   "load": 11866,
-   "adds": 2467,
+   "load": 12151,
+   "adds": 2752,
    "themes": 0
   },
   {
@@ -2742,8 +2761,8 @@
     "user-action"
    ],
    "usedBy": 14,
-   "load": 172911,
-   "adds": 83618,
+   "load": 174295,
+   "adds": 92923,
    "themes": 0
   },
   {
@@ -2792,7 +2811,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 208469,
+   "load": 193063,
    "adds": 10484,
    "themes": 1
   },
@@ -2808,8 +2827,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 183859,
-   "adds": 94566,
+   "load": 185243,
+   "adds": 103871,
    "themes": 0
   },
   {
@@ -2832,7 +2851,7 @@
    "package": "@haxtheweb/outline-designer",
    "main": "elements/outline-designer/outline-designer.js",
    "appeared": "2018-12-04",
-   "gz": 50764,
+   "gz": 50855,
    "ddd": false,
    "dependsOn": [
     "hax-body",
@@ -2848,8 +2867,8 @@
     "utils"
    ],
    "usedBy": 1,
-   "load": 641546,
-   "adds": 484810,
+   "load": 644652,
+   "adds": 485849,
    "themes": 0
   },
   {
@@ -2857,7 +2876,7 @@
    "package": "@haxtheweb/outline-player",
    "main": "elements/outline-player/outline-player.js",
    "appeared": "2018-10-23",
-   "gz": 4869,
+   "gz": 4937,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -2868,8 +2887,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 213193,
-   "adds": 11981,
+   "load": 198087,
+   "adds": 12281,
    "themes": 1
   },
   {
@@ -2877,7 +2896,7 @@
    "package": "@haxtheweb/page-break",
    "main": "elements/page-break/page-break.js",
    "appeared": "2021-10-07",
-   "gz": 12871,
+   "gz": 12926,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -2892,8 +2911,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 85341,
-   "adds": 18628,
+   "load": 86265,
+   "adds": 18723,
    "themes": 0
   },
   {
@@ -2911,7 +2930,7 @@
     "utils"
    ],
    "usedBy": 2,
-   "load": 69812,
+   "load": 70994,
    "adds": 8603,
    "themes": 17
   },
@@ -2934,8 +2953,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 126818,
-   "adds": 73663,
+   "load": 127073,
+   "adds": 73901,
    "themes": 0
   },
   {
@@ -2952,8 +2971,8 @@
     "simple-tooltip"
    ],
    "usedBy": 1,
-   "load": 90973,
-   "adds": 13772,
+   "load": 92276,
+   "adds": 13893,
    "themes": 0
   },
   {
@@ -2969,8 +2988,8 @@
     "simple-tooltip"
    ],
    "usedBy": 0,
-   "load": 58111,
-   "adds": 34858,
+   "load": 58274,
+   "adds": 35060,
    "themes": 0
   },
   {
@@ -2988,8 +3007,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 225776,
-   "adds": 23169,
+   "load": 210421,
+   "adds": 23194,
    "themes": 12
   },
   {
@@ -3021,8 +3040,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 266255,
-   "adds": 63648,
+   "load": 244629,
+   "adds": 57402,
    "themes": 1
   },
   {
@@ -3054,7 +3073,7 @@
     "schema-behaviors"
    ],
    "usedBy": 3,
-   "load": 65344,
+   "load": 66526,
    "adds": 4135,
    "themes": 0
   },
@@ -3071,7 +3090,7 @@
     "simple-icon"
    ],
    "usedBy": 1,
-   "load": 77961,
+   "load": 79143,
    "adds": 3987,
    "themes": 0
   },
@@ -3090,8 +3109,8 @@
     "utils"
    ],
    "usedBy": 1,
-   "load": 138054,
-   "adds": 43556,
+   "load": 139441,
+   "adds": 43705,
    "themes": 0
   },
   {
@@ -3110,8 +3129,8 @@
     "simple-tooltip"
    ],
    "usedBy": 0,
-   "load": 273974,
-   "adds": 71367,
+   "load": 258508,
+   "adds": 71281,
    "themes": 4
   },
   {
@@ -3161,7 +3180,7 @@
    "package": "@haxtheweb/primer-theme",
    "main": "elements/primer-theme/primer-theme.js",
    "appeared": "2026-11-16",
-   "gz": 4289,
+   "gz": 4275,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -3170,8 +3189,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 268458,
-   "adds": 65851,
+   "load": 246818,
+   "adds": 59591,
    "themes": 1
   },
   {
@@ -3190,8 +3209,8 @@
     "utils"
    ],
    "usedBy": 1,
-   "load": 134689,
-   "adds": 55091,
+   "load": 136073,
+   "adds": 55293,
    "themes": 0
   },
   {
@@ -3206,7 +3225,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 15338,
+   "load": 15299,
    "adds": 1753,
    "themes": 0
   },
@@ -3223,7 +3242,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 70716,
+   "load": 71898,
    "adds": 6141,
    "themes": 0
   },
@@ -3238,8 +3257,8 @@
     "lrndesign-chart"
    ],
    "usedBy": 0,
-   "load": 154726,
-   "adds": 63455,
+   "load": 156186,
+   "adds": 63677,
    "themes": 0
   },
   {
@@ -3286,7 +3305,7 @@
     "i18n-manager"
    ],
    "usedBy": 0,
-   "load": 88697,
+   "load": 89879,
    "adds": 14723,
    "themes": 0
   },
@@ -3315,8 +3334,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 189922,
-   "adds": 100629,
+   "load": 191306,
+   "adds": 109934,
    "themes": 0
   },
   {
@@ -3341,13 +3360,13 @@
    "package": "@haxtheweb/replace-tag",
    "main": "elements/replace-tag/replace-tag.js",
    "appeared": "2021-01-20",
-   "gz": 3595,
+   "gz": 3801,
    "ddd": false,
    "dependsOn": [
     "wc-autoload"
    ],
    "usedBy": 3,
-   "load": 6604,
+   "load": 6810,
    "adds": 0,
    "themes": 69
   },
@@ -3393,7 +3412,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 202323,
+   "load": 186917,
    "adds": 4338,
    "themes": 1
   },
@@ -3408,7 +3427,7 @@
     "simple-colors"
    ],
    "usedBy": 0,
-   "load": 16985,
+   "load": 16946,
    "adds": 3400,
    "themes": 0
   },
@@ -3434,7 +3453,7 @@
    "package": "@haxtheweb/rich-text-editor",
    "main": "elements/rich-text-editor/rich-text-editor.js",
    "appeared": "2019-02-04",
-   "gz": 3178,
+   "gz": 3278,
    "ddd": false,
    "dependsOn": [
     "absolute-position-behavior",
@@ -3452,8 +3471,8 @@
     "utils"
    ],
    "usedBy": 2,
-   "load": 291593,
-   "adds": 189262,
+   "load": 293469,
+   "adds": 189900,
    "themes": 0
   },
   {
@@ -3473,7 +3492,7 @@
     "utils"
    ],
    "usedBy": 7,
-   "load": 30590,
+   "load": 30551,
    "adds": 16292,
    "themes": 2
   },
@@ -3505,7 +3524,7 @@
     "simple-icon"
    ],
    "usedBy": 1,
-   "load": 84225,
+   "load": 85407,
    "adds": 10251,
    "themes": 0
   },
@@ -3541,8 +3560,8 @@
     "user-action"
    ],
    "usedBy": 2,
-   "load": 100896,
-   "adds": 17819,
+   "load": 102078,
+   "adds": 26922,
    "themes": 0
   },
   {
@@ -3560,8 +3579,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 96104,
-   "adds": 13027,
+   "load": 97286,
+   "adds": 22130,
    "themes": 0
   },
   {
@@ -3569,7 +3588,7 @@
    "package": "@haxtheweb/shadcn-theme",
    "main": "elements/shadcn-theme/shadcn-theme.js",
    "appeared": "2026-11-12",
-   "gz": 3940,
+   "gz": 3960,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -3578,8 +3597,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 268272,
-   "adds": 65665,
+   "load": 246666,
+   "adds": 59439,
    "themes": 1
   },
   {
@@ -3587,12 +3606,12 @@
    "package": "@haxtheweb/shadow-style",
    "main": "elements/shadow-style/shadow-style.js",
    "appeared": "2021-02-03",
-   "gz": 2495,
+   "gz": 2552,
    "ddd": false,
    "dependsOn": [],
    "usedBy": 0,
-   "load": 2495,
-   "adds": 2495,
+   "load": 2552,
+   "adds": 2552,
    "themes": 0
   },
   {
@@ -3610,8 +3629,8 @@
     "simple-tooltip"
    ],
    "usedBy": 1,
-   "load": 100848,
-   "adds": 23647,
+   "load": 102151,
+   "adds": 23768,
    "themes": 0
   },
   {
@@ -3638,7 +3657,7 @@
    "package": "@haxtheweb/simple-blog",
    "main": "elements/simple-blog/simple-blog.js",
    "appeared": "2018-10-23",
-   "gz": 3540,
+   "gz": 3605,
    "ddd": true,
    "dependsOn": [
     "anchor-behaviors",
@@ -3652,8 +3671,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 217553,
-   "adds": 16341,
+   "load": 202333,
+   "adds": 16527,
    "themes": 1
   },
   {
@@ -3661,14 +3680,14 @@
    "package": "@haxtheweb/simple-colors",
    "main": "elements/simple-colors/simple-colors.js",
    "appeared": "2018-10-23",
-   "gz": 6868,
-   "ddd": false,
+   "gz": 6832,
+   "ddd": true,
    "dependsOn": [
     "simple-colors-shared-styles",
     "simple-picker"
    ],
    "usedBy": 25,
-   "load": 13585,
+   "load": 13546,
    "adds": 0,
    "themes": 66
   },
@@ -3677,11 +3696,11 @@
    "package": "@haxtheweb/simple-colors-shared-styles",
    "main": "elements/simple-colors-shared-styles/simple-colors-shared-styles.js",
    "appeared": "2019-08-01",
-   "gz": 6717,
+   "gz": 6714,
    "ddd": false,
    "dependsOn": [],
    "usedBy": 2,
-   "load": 6717,
+   "load": 6714,
    "adds": 0,
    "themes": 69
   },
@@ -3698,7 +3717,7 @@
     "utils"
    ],
    "usedBy": 4,
-   "load": 71839,
+   "load": 73021,
    "adds": 7264,
    "themes": 1
   },
@@ -3752,8 +3771,8 @@
     "voice-recorder"
    ],
    "usedBy": 18,
-   "load": 169823,
-   "adds": 77952,
+   "load": 179466,
+   "adds": 78248,
    "themes": 3
   },
   {
@@ -3779,8 +3798,8 @@
    "dependsOn": [
     "simple-colors"
    ],
-   "usedBy": 122,
-   "load": 20269,
+   "usedBy": 124,
+   "load": 20230,
    "adds": 883,
    "themes": 69
   },
@@ -3792,12 +3811,13 @@
    "gz": 2180,
    "ddd": false,
    "dependsOn": [
+    "i18n-manager",
     "simple-icon",
     "simple-picker"
    ],
    "usedBy": 1,
-   "load": 47932,
-   "adds": 26545,
+   "load": 57514,
+   "adds": 26672,
    "themes": 0
   },
   {
@@ -3809,8 +3829,8 @@
    "ddd": false,
    "dependsOn": [],
    "usedBy": 0,
-   "load": 2856,
-   "adds": 2856,
+   "load": 5116,
+   "adds": 5116,
    "themes": 0
   },
   {
@@ -3826,8 +3846,8 @@
     "simple-progress"
    ],
    "usedBy": 0,
-   "load": 59251,
-   "adds": 34407,
+   "load": 59502,
+   "adds": 34609,
    "themes": 0
   },
   {
@@ -3859,7 +3879,7 @@
     "simple-icon"
    ],
    "usedBy": 3,
-   "load": 80155,
+   "load": 81337,
    "adds": 2954,
    "themes": 0
   },
@@ -3876,7 +3896,7 @@
     "utils"
    ],
    "usedBy": 6,
-   "load": 32692,
+   "load": 32748,
    "adds": 11305,
    "themes": 0
   },
@@ -3903,11 +3923,11 @@
    "package": "@haxtheweb/simple-progress",
    "main": "elements/simple-progress/simple-progress.js",
    "appeared": "2020-11-06",
-   "gz": 1591,
+   "gz": 1679,
    "ddd": true,
    "dependsOn": [],
    "usedBy": 3,
-   "load": 1591,
+   "load": 1679,
    "adds": 0,
    "themes": 69
   },
@@ -3922,7 +3942,7 @@
     "d-d-d"
    ],
    "usedBy": 2,
-   "load": 66812,
+   "load": 67994,
    "adds": 5603,
    "themes": 0
   },
@@ -3940,8 +3960,8 @@
     "utils"
    ],
    "usedBy": 1,
-   "load": 77095,
-   "adds": 38896,
+   "load": 77314,
+   "adds": 39098,
    "themes": 0
   },
   {
@@ -3955,7 +3975,7 @@
     "d-d-d"
    ],
    "usedBy": 6,
-   "load": 65615,
+   "load": 66797,
    "adds": 4406,
    "themes": 1
   },
@@ -3975,8 +3995,8 @@
     "utils"
    ],
    "usedBy": 12,
-   "load": 91508,
-   "adds": 26933,
+   "load": 92811,
+   "adds": 27054,
    "themes": 0
   },
   {
@@ -3984,12 +4004,12 @@
    "package": "@haxtheweb/simple-tooltip",
    "main": "elements/simple-tooltip/simple-tooltip.js",
    "appeared": "2020-01-15",
-   "gz": 6515,
+   "gz": 6636,
    "ddd": true,
    "dependsOn": [],
    "usedBy": 26,
-   "load": 6515,
-   "adds": 6515,
+   "load": 6636,
+   "adds": 6636,
    "themes": 44
   },
   {
@@ -4007,8 +4027,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 150232,
-   "adds": 46631,
+   "load": 151619,
+   "adds": 55883,
    "themes": 0
   },
   {
@@ -4024,7 +4044,7 @@
     "simple-icon"
    ],
    "usedBy": 2,
-   "load": 68397,
+   "load": 69579,
    "adds": 3822,
    "themes": 0
   },
@@ -4044,8 +4064,8 @@
     "simple-toolbar"
    ],
    "usedBy": 0,
-   "load": 182527,
-   "adds": 93234,
+   "load": 183911,
+   "adds": 102539,
    "themes": 0
   },
   {
@@ -4061,8 +4081,8 @@
     "i18n-manager"
    ],
    "usedBy": 0,
-   "load": 331526,
-   "adds": 128919,
+   "load": 310020,
+   "adds": 122793,
    "themes": 1
   },
   {
@@ -4079,8 +4099,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 276527,
-   "adds": 73920,
+   "load": 254901,
+   "adds": 67674,
    "themes": 1
   },
   {
@@ -4117,7 +4137,7 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 42223,
+   "load": 42184,
    "adds": 9571,
    "themes": 0
   },
@@ -4133,7 +4153,7 @@
     "i18n-manager"
    ],
    "usedBy": 0,
-   "load": 72605,
+   "load": 73787,
    "adds": 1997,
    "themes": 0
   },
@@ -4142,7 +4162,7 @@
    "package": "@haxtheweb/stop-note",
    "main": "elements/stop-note/stop-note.js",
    "appeared": "2018-10-23",
-   "gz": 4854,
+   "gz": 5430,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -4152,8 +4172,8 @@
     "utils"
    ],
    "usedBy": 3,
-   "load": 90818,
-   "adds": 16844,
+   "load": 92576,
+   "adds": 17420,
    "themes": 0
   },
   {
@@ -4180,8 +4200,8 @@
     "utils"
    ],
    "usedBy": 4,
-   "load": 273608,
-   "adds": 156318,
+   "load": 275780,
+   "adds": 157252,
    "themes": 2
   },
   {
@@ -4214,8 +4234,8 @@
     "multiple-choice"
    ],
    "usedBy": 0,
-   "load": 176897,
-   "adds": 87604,
+   "load": 178281,
+   "adds": 96909,
    "themes": 0
   },
   {
@@ -4232,8 +4252,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 276309,
-   "adds": 73702,
+   "load": 254683,
+   "adds": 67456,
    "themes": 1
   },
   {
@@ -4241,7 +4261,7 @@
    "package": "@haxtheweb/terrible-themes",
    "main": "elements/terrible-themes/terrible-themes.js",
    "appeared": "2023-05-16",
-   "gz": 3807,
+   "gz": 3858,
    "ddd": false,
    "dependsOn": [
     "d-d-d",
@@ -4249,8 +4269,8 @@
     "scroll-button"
    ],
    "usedBy": 0,
-   "load": 234014,
-   "adds": 31407,
+   "load": 218755,
+   "adds": 31528,
    "themes": 5
   },
   {
@@ -4258,7 +4278,7 @@
    "package": "@haxtheweb/training-theme",
    "main": "elements/training-theme/training-theme.js",
    "appeared": "2023-12-04",
-   "gz": 5832,
+   "gz": 5853,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -4266,8 +4286,8 @@
     "utils"
    ],
    "usedBy": 0,
-   "load": 263361,
-   "adds": 60754,
+   "load": 277399,
+   "adds": 90172,
    "themes": 1
   },
   {
@@ -4285,8 +4305,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 219820,
-   "adds": 20440,
+   "load": 204487,
+   "adds": 20487,
    "themes": 1
   },
   {
@@ -4342,12 +4362,12 @@
    "package": "@haxtheweb/undo-manager",
    "main": "elements/undo-manager/undo-manager.js",
    "appeared": "2019-11-29",
-   "gz": 3420,
+   "gz": 3507,
    "ddd": false,
    "dependsOn": [],
    "usedBy": 1,
-   "load": 3420,
-   "adds": 3420,
+   "load": 3507,
+   "adds": 3507,
    "themes": 0
   },
   {
@@ -4355,7 +4375,7 @@
    "package": "@haxtheweb/unity-webgl",
    "main": "elements/unity-webgl/unity-webgl.js",
    "appeared": "2021-02-25",
-   "gz": 3068,
+   "gz": 5916,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -4363,8 +4383,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 25419,
-   "adds": 9579,
+   "load": 28267,
+   "adds": 12427,
    "themes": 0
   },
   {
@@ -4377,8 +4397,8 @@
    "dependsOn": [],
    "usedBy": 26,
    "load": 13990,
-   "adds": 2528,
-   "themes": 69
+   "adds": 13990,
+   "themes": 40
   },
   {
    "name": "user-scaffold",
@@ -4409,8 +4429,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 267366,
-   "adds": 64759,
+   "load": 245740,
+   "adds": 58513,
    "themes": 1
   },
   {
@@ -4418,12 +4438,12 @@
    "package": "@haxtheweb/utils",
    "main": "elements/utils/utils.js",
    "appeared": "2019-11-30",
-   "gz": 14604,
+   "gz": 14689,
    "ddd": false,
    "dependsOn": [],
-   "usedBy": 61,
-   "load": 47683,
-   "adds": 30386,
+   "usedBy": 62,
+   "load": 47888,
+   "adds": 30535,
    "themes": 69
   },
   {
@@ -4442,7 +4462,7 @@
     "person-testimonial"
    ],
    "usedBy": 0,
-   "load": 91748,
+   "load": 92930,
    "adds": 17774,
    "themes": 0
   },
@@ -4461,8 +4481,8 @@
     "retro-tv"
    ],
    "usedBy": 0,
-   "load": 363250,
-   "adds": 160643,
+   "load": 342218,
+   "adds": 154991,
    "themes": 1
   },
   {
@@ -4487,8 +4507,8 @@
     "utils"
    ],
    "usedBy": 7,
-   "load": 248707,
-   "adds": 132294,
+   "load": 250222,
+   "adds": 141674,
    "themes": 0
   },
   {
@@ -4508,7 +4528,7 @@
    ],
    "usedBy": 2,
    "load": 56441,
-   "adds": 23427,
+   "adds": 32530,
    "themes": 0
   },
   {
@@ -4531,14 +4551,14 @@
    "package": "@haxtheweb/wc-autoload",
    "main": "elements/wc-autoload/wc-autoload.js",
    "appeared": "2020-04-03",
-   "gz": 3093,
+   "gz": 3520,
    "ddd": false,
    "dependsOn": [
     "dynamic-import-registry"
    ],
    "usedBy": 3,
-   "load": 4909,
-   "adds": 4909,
+   "load": 5336,
+   "adds": 5336,
    "themes": 0
   },
   {
@@ -4553,7 +4573,7 @@
     "hax-consent-gate"
    ],
    "usedBy": 0,
-   "load": 70303,
+   "load": 71485,
    "adds": 1894,
    "themes": 0
   },
@@ -4571,8 +4591,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 274971,
-   "adds": 72364,
+   "load": 253345,
+   "adds": 66118,
    "themes": 1
   },
   {
@@ -4580,7 +4600,7 @@
    "package": "@haxtheweb/wikipedia-query",
    "main": "elements/wikipedia-query/wikipedia-query.js",
    "appeared": "2018-10-23",
-   "gz": 4572,
+   "gz": 4569,
    "ddd": true,
    "dependsOn": [
     "citation-element",
@@ -4592,8 +4612,8 @@
     "utils"
    ],
    "usedBy": 1,
-   "load": 134134,
-   "adds": 42863,
+   "load": 135518,
+   "adds": 43009,
    "themes": 0
   },
   {
@@ -4625,8 +4645,8 @@
     "user-action"
    ],
    "usedBy": 0,
-   "load": 104870,
-   "adds": 21793,
+   "load": 106052,
+   "adds": 30896,
    "themes": 0
   },
   {
@@ -4642,8 +4662,8 @@
     "i18n-manager"
    ],
    "usedBy": 0,
-   "load": 205298,
-   "adds": 7313,
+   "load": 189907,
+   "adds": 7328,
    "themes": 1
   },
   {
@@ -4658,8 +4678,8 @@
     "hax-body"
    ],
    "usedBy": 1,
-   "load": 878310,
-   "adds": 741498,
+   "load": 885296,
+   "adds": 753924,
    "themes": 0
   },
   {
@@ -4667,7 +4687,7 @@
    "package": "@haxtheweb/wysiwyg96-theme",
    "main": "elements/wysiwyg96-theme/wysiwyg96-theme.js",
    "appeared": "2026-11-18",
-   "gz": 8350,
+   "gz": 8380,
    "ddd": true,
    "dependsOn": [
     "d-d-d",
@@ -4676,8 +4696,8 @@
     "simple-icon"
    ],
    "usedBy": 0,
-   "load": 346236,
-   "adds": 143629,
+   "load": 324799,
+   "adds": 137572,
    "themes": 1
   }
  ]

@@ -37,7 +37,6 @@ EVENTS = [
  ("h_node", "Node.js, the CLI, agents", "e_hax", 2024, "2024 to 2026", "HAXcms on Node.js with the same OpenAPI contract, the CLI, PRAW and the Future Traveler, the MCP.", ["nodejs", "cli", "praw", "traveler", "mcp"], GH + "/haxcms-nodejs"),
  ("h_sixmonths", "Six months in a week", "e_elmsln", 2015, "2015", "A keynote ends with a bash script running for 25 minutes and a question: what is our job when work is automated? \"Last week I did 6 months of work.\" Automation begets automation; AI later amplifies the same process.", ["efficient", "traveler"], PRAW + "talks/README.md"),
  ("h_walkaway", "Walking away", "e_hax", 2019, "2019", "Bryan walks away from more than ten years of Drupal community to build HAX, with six events planned after HAX Camp 2019.", ["haxcamp", "editor"], PRAW + "talks/README.md"),
- ("h_crisis", "Never waste a crisis", "e_hax", 2020, "2020", "The pandemic cancels the events and delays the dream. Then \"never waste a good crisis\": the wild idea starts being adopted.", ["haxpsu", "aa"], PRAW + "talks/README.md"),
  ("h_catastrophic", "Catastrophic success", "e_hax", 2026, "2026", "Catastrophe theory's sudden shift after a long, steady build: AI does six months of work in about three days, students design accessible interfaces as web components, and people understand HAX in seconds.", ["traveler", "haxlab"], PRAW + "talks/README.md"),
  ("h_ist256", "IST 256 begins", "e_teach", 2019, "Fall 2019", "Bryan teaches IST 256 every semester from fall 2019 to spring 2026. Class projects become HAX components and students become contributors.", ["ist256", "ist", "components"], GH + "/../btopro/edtechjoker"),
 ]
@@ -61,7 +60,7 @@ for eid, lab, d in ERAS: lines.append(f"  history -->|has| {eid}")
 for e in EVENTS:
     lines.append(f"  {e[2]} -->|includes| {e[0]}")
     for p in e[6]: lines.append(f"  {e[0]} -->|became| {p}")
-lines += ["  history -->|starts with| family", "  family -->|raised| bryan", "  h_sixmonths -->|is amplified in| h_catastrophic", "  h_walkaway -->|was tested by| h_crisis",
+lines += ["  history -->|starts with| family", "  family -->|raised| bryan", "  h_sixmonths -->|is amplified in| h_catastrophic",
           "  h_elms -->|grew into| h_elmsln", "  h_elmsln -->|was rebuilt as| h_haxcms", "  h_altruism -->|is the pattern in| h_thesis", "  h_notecard -->|needed| h_standard", "  h_standard -->|led to| h_rewrite", "",
           "  %%@ group hub tier=0", "  %%@ group eras tier=1", "  %%@ group events tier=2", "  %%@ group became tier=3",
           "  %%@ node history icon=icons:book color=nittanyNavy motion=beat"]
@@ -84,7 +83,7 @@ tours = [{"id": "history", "label": "Where it came from", "message": "From a wee
     S("Donating effort builds capacity everywhere it lands; the thesis calls this information altruism.", "h_altruism", "h_interviews", "h_modules", "h_thesis"),
     S("ELMS becomes ELMS:LN, a network of small apps.", "h_elmsln", "h_whitepaper", "h_sustaining", "elmsln"),
     S("A note card, a friend pointing at a standard, three weeks off.", "h_notecard", "h_standard", "h_rewrite", "h_stable", "mikepotter", "wcstandard"),
-    S("Walking away to build HAX, then a crisis that became adoption.", "h_walkaway", "h_crisis"),
+    S("Walking away from the Drupal years to build HAX.", "h_walkaway"),
     S("HAXcms, then every site since 2020 still works, then HAX 7 and the classroom as pipeline, HAX 11 and Journey, then Node.js and agents.", "h_haxcms", "h_2020", "h_hax7", "h_2023", "h_journey", "h_node"),
     S("Automation begets automation: six months in a week in 2015, catastrophic success in 2026.", "h_sixmonths", "h_catastrophic"),
     S("And the classroom becomes the pipeline, then a course about the community itself.", "h_ist256", "ist256", "h_oars"),

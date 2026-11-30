@@ -341,19 +341,6 @@
     "source": "https://github.com/haxtheweb/praw/blob/main/talks/README.md"
    }
   },
-  "h_crisis": {
-   "desc": "The pandemic cancels the events and delays the dream. Then \"never waste a good crisis\": the wild idea starts being adopted.",
-   "kind": "event",
-   "year": 2020,
-   "yearLabel": "2020",
-   "source": {
-    "label": "Source",
-    "url": "https://github.com/haxtheweb/praw/blob/main/talks/README.md"
-   },
-   "links": {
-    "source": "https://github.com/haxtheweb/praw/blob/main/talks/README.md"
-   }
-  },
   "h_catastrophic": {
    "desc": "Catastrophe theory's sudden shift after a long, steady build: AI does six months of work in about three days, students design accessible interfaces as web components, and people understand HAX in seconds.",
    "kind": "event",
@@ -559,10 +546,9 @@
      ]
     },
     {
-     "caption": "Walking away to build HAX, then a crisis that became adoption.",
+     "caption": "Walking away from the Drupal years to build HAX.",
      "nodes": [
-      "h_walkaway",
-      "h_crisis"
+      "h_walkaway"
      ]
     },
     {

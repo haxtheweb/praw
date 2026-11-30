@@ -356,7 +356,8 @@ if ECO_THEME:
                                        "actions": [{"label": "Watch HAX grow", "href": "growth#watch", "icon": "icons:trending-up"}]},
                            "footerNote": "Built from PRAW on every push to main.",
                            "footer": [{"label": "Source: praw/ecosystem", "href": "https://github.com/haxtheweb/praw/tree/main/ecosystem"},
-                                      {"label": "Roadmap", "href": "https://github.com/haxtheweb/issues/issues/3310"}]}}
+                                      # the roadmap as the web shows it: the main web's "What's coming" tour
+                                      {"label": "Roadmap", "href": by_id[page_of[("tour", "main", "roadmap")]]["slug"]}]}}
 site = {"id": str(uuid.uuid5(NS, "hax.cloud")), "title": "hax.cloud", "author": "HAXTheWeb", "description": SITE_DESCRIPTION,
         "license": "by-sa",
         "metadata": {"author": {"name": "HAXTheWeb", "socialLink": "https://github.com/haxtheweb"},

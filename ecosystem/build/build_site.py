@@ -16,7 +16,8 @@ Webs and tours have readable slugs (hax.cloud/penn-state/strategic-plan/aa-plan,
 page is at hax.cloud/stories/<address>: the address comes from the tile's key (its web and node id), never from its
 label, so the link holds when the tile is renamed. The path a tile's label used to give it (/ecosystem/<label>)
 still answers, as a page that forwards to the address; it follows the current label, so no former name is kept.
-A tile drawn as a portal in another web is not a second page: links to it go to its page in the web that owns it.
+A tile drawn as a portal in another web has its own page there as well (hidden from the menu), so it can be shared
+in that web's context; that page links to its page in the web that owns it.
 Categories only arrange the outline: a web's slug still comes from the web that opens it, so moving a web to
 another category never changes its address. Hand-written pages live in ecosystem/site/pages/<slug>.html; when one exists its HTML goes above the generated
 content of that page.
@@ -184,7 +185,7 @@ for c in CATS["categories"]:
 for w, _ in order:
     W = WEBS[w]; n = 0
     for nid, t in W["tiles"].items():
-        if is_portal(w, nid): continue
+        if is_portal(w, nid): continue  # portals get their pages below, once every web's own tiles have theirs
         sub = W["meta"].get(nid, {}).get("web")
         if sub and sub in WEBS and opens.get(sub) == (w, nid): page_of[(w, nid)] = page_of[("web", sub)]; continue
         if t["group"] == W["groups"][0]: page_of[(w, nid)] = page_of[("web", w)]; continue  # the hub (first group) is the web's own page
@@ -193,6 +194,26 @@ for w, _ in order:
         page_of[(w, nid)] = add(key, t["label"], page_of[("web", w)], unique("stories/" + address(key)), W["data"]["nodes"].get(nid, {}).get("desc", ""), n)
         legacy[unique(base + "/" + slug(t["label"]))] = page_of[(w, nid)]
         n += 1
+# a tile drawn as a portal in another web gets its own page there too, so every tile anyone selects has a link to
+# share: Arts and Architecture in the hax.psu.edu web (its 38 courses) is a different story from Arts and Architecture
+# in the main web. Its address comes from its own key (tile:<web>:<node id>) like any tile's; it is kept out of the
+# menu (metadata.hideInMenu) so the outline lists each tile once, and its page links to the tile's page in the web that owns it.
+portal_pages = []
+for w, _ in order:
+    W = WEBS[w]; n = 1000
+    for nid, t in W["tiles"].items():
+        if not is_portal(w, nid) or (w, nid) in page_of: continue
+        if t["group"] == W["groups"][0]: page_of[(w, nid)] = page_of[("web", w)]; continue  # a hub drawn as a portal: the web's own page
+        home = portal_home(w, nid)
+        ht = WEBS[home]["tiles"].get(nid) if home in WEBS else None
+        title = (ht or t)["label"]
+        d = W["data"]["nodes"].get(nid, {}).get("desc") or (WEBS[home]["data"]["nodes"].get(nid, {}).get("desc", "") if home in WEBS else "")
+        key = f"tile:{w}:{nid}"
+        page_of[(w, nid)] = add(key, title, page_of[("web", w)], unique("stories/" + address(key)), d, n)
+        portal_pages.append(page_of[(w, nid)])
+        n += 1
+for it in items:
+    if it["id"] in portal_pages: it["metadata"]["hideInMenu"] = True
 # tiles filed elsewhere in the outline (categories.json "tiles")
 for k, to in CATS.get("tiles", {}).items():
     w, _, nid = k.partition(":")
@@ -225,7 +246,7 @@ def resolve(w, nid):
     return None
 def label(w, nid):
     p = page_of.get((w, nid))
-    if p and by_id[p]["_key"].startswith("web:"): return by_id[p]["title"]  # a hub or the tile that opens a web: the web's name
+    if p and (by_id[p]["_key"].startswith("web:") or p in portal_pages): return by_id[p]["title"]  # a hub or the tile that opens a web: the web's name
     home = portal_home(w, nid) if is_portal(w, nid) else w
     t = WEBS.get(home or w, WEBS[w])["tiles"].get(nid) or WEBS[w]["tiles"].get(nid) or {"label": nid}
     return t["label"]
@@ -272,6 +293,10 @@ for w, _ in order:
         c = connects(w, nid)
         if c: b.append("<h2>Connects to</h2>" + c)
         if N.get("links"): b.append("<h2>Links</h2>" + links_html(N["links"]))
+        if p in portal_pages:
+            h = portal_home(w, nid)
+            hp = page_of.get((h, nid))
+            if hp and hp != p: b.append(f'<p><a href="{href(hp)}">{E(by_id[hp]["title"])} in the {E(web_name(h))}</a></p>')
         pages[p] = b
     for t in tours:
         # each step names the tiles it lights up, linked to their pages, so the walk reads without the web

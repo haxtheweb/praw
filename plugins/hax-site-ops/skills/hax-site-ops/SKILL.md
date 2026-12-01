@@ -96,6 +96,26 @@ no `--order`, the page goes after the last of its siblings (highest order + 1, s
 `published`, `tags`, `parent`, `order`, `theme` and `hideInMenu`; `description` is a flag, not a
 node-op.
 
+Images, PDFs and other files go into `files/` through the CLI, never by copying them in: the
+upload records each file in `files/files.json` and runs the upload checks, which a copy skips.
+
+```bash
+hax site site:files-upload --source=./menu.pdf --y --no-i --agent                     # into files/
+hax site site:files-upload --source=./photos --target-path=photos --y --no-i --agent  # a folder, into files/photos/
+hax site site:list-files --format=json --y --no-i                                      # paths and UUIDs
+hax site site:files-delete --file-uuid=<uuid> --y --no-i --agent
+```
+
+Reference an uploaded file in page content by the `path` the upload returns (`files/menu.pdf`,
+`files/photos/a.jpg`). `--target-path` takes plain folder names (letters, digits, `.`, `_`, `-`),
+is made if missing, and can't be under `haxcms-managed/`. A refused file is named with the reason,
+and the command exits 1.
+
+Pages made by `node:add` or `site:items-import` get the sized copies their `ddd-hero` and
+`simple-img` elements ask for, as a saved page does. For pages written any other way (older
+imports, files copied by hand), run `hax site site:rebuild --only images --y --no-i --agent`. It
+keeps what is already there, so it is safe to run again.
+
 `--content` takes a file path, a URL or inline HTML. How the CLI tells them apart, and how to set
 the format (`--content-format`), is in the `hax-site-building` skill
 (https://github.com/haxtheweb/create/blob/main/src/skills/hax-site-building/SKILL.md); follow that rather than guessing.

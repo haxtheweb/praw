@@ -362,7 +362,7 @@
       "type": "skill-md",
       "description": "Turn a screenshot, or a well known Hugo/Jekyll/Astro/Docusaurus theme, into an accessible, dark-mode-ready HAXcms theme extending HAXCMSLitElementTheme. Use for 'build a HAXcms theme', a site-layout image, or 'make a HAX theme like <SSG theme>'; adds a custom site theme or a monorepo package.",
       "url": "hax-theme-builder/SKILL.md",
-      "digest": "sha256:39933f76d2478a32042ee2514701f209875c2c98e031a3f8f14c2ccab24ae32a",
+      "digest": "sha256:61ca50a8f26d6d1d13eb086a82bc706c251e938000799939fe982991aac8e410",
       "files": [
         {
           "path": "evals/evals.json",

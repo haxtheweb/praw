@@ -94,7 +94,6 @@ of the same engine.
 
 ## Guardrails (ecosystem rules)
 
-- No optional chaining (`?.`) — the Polymer parser has issues with it.
 - Use `globalThis` instead of `window` where applicable.
 - No system `pip install` (PEP 668); use the isolated venv only.
 - Do not run the ubiquity script or the monorepo build.

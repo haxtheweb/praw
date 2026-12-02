@@ -133,7 +133,6 @@ All page elements are HAX-capable components (they could have been authored in t
 - Do not create `x/` routes (reserved for internal HAXcms paths).
 - Do not run the monorepo build or the ubiquity script.
 - After publishing to surge, do NOT verify the URL is live (no curl/HTTP check, no opening it).
-- Avoid optional chaining (`?.`) in any generated code (the Polymer parser has issues with it).
 - Use `globalThis` instead of `window` in generated JavaScript.
 
 ## References

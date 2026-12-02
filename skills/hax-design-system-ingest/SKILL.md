@@ -220,7 +220,7 @@ How to check the icons' license and map them by meaning is in
 Follow `hax-theme-builder` for the HAX contract (skip link, `#contentcontainer > #slot > slot`,
 `site-menu`, `site-breadcrumb`, `site-active-title`, `site-menu-button`, `site-region`,
 `HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme))`, JSDoc discovery tags, i18n strings,
-`globalThis`, no optional chaining, explicit `.js` paths for `@haxtheweb/*`). Pick one page from
+`globalThis`, explicit `.js` paths for `@haxtheweb/*`). Pick one page from
 the system's own site (a docs page, a Storybook page template, a dashboard example) as the layout
 reference, read it live rather than from memory, and name it in the PR. The theme should read
 like that page: [`references/demo-sites.md`](references/demo-sites.md) lists the reference used

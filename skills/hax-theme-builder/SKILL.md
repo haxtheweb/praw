@@ -217,7 +217,7 @@ where, and the build/audit results.
    - Any bespoke geometry called out in the screenshot (e.g. a corner notch/chamfer): implement
      with `clip-path` or a pseudo-element on the content container, using DDD radius/spacing
      tokens for the cut dimensions rather than magic numbers where reasonable.
-   - `globalThis`, not `window`; no optional chaining (`?.`); single quotes/no semicolons where
+   - `globalThis`, not `window`; single quotes/no semicolons where
      practical, matching repo JS style.
 6. **Monorepo target only — package metadata.** Model `package.json` on
    `elements/example-haxcms-theme/package.json`: `name: "@haxtheweb/<name>-theme"`,
@@ -259,7 +259,7 @@ where, and the build/audit results.
   `npm run build` (which just runs `cem analyze`) is fine and expected.
 - Never hand-edit `custom-elements.json` or `site.json` for theme registration — the CLI
   writes both.
-- Use `globalThis`, not `window`. Avoid optional chaining (`?.`).
+- Use `globalThis`, not `window`.
 - Prefer `simple-icon-button-lite` for icon buttons; use DDD design tokens for all
   spacing/color/typography/icon-sizing; check dark-mode compliance explicitly (this is a
   standing audit expectation for any HAX component work, not unique to this skill).

@@ -118,7 +118,7 @@ Run it straight through and report once at the end. If a step soft-fails, say so
 - Never hand-edit generated files: `elements/d-d-d/tokens/*.json`, `design-system/dist/`, `references/ddd-tokens.md`, `references/simplecolors-migration.md`, `index.json`. Change the source and regenerate.
 - Never grow the lint baseline to make CI pass.
 - Don't run the top-level monorepo build or the ubiquity script. Use the targeted commands above.
-- Use `globalThis` instead of `window`, and avoid optional chaining (`?.`) in generated element code (Polymer parser).
+- Use `globalThis` instead of `window` in generated element code.
 - DDD stands for **Design, Develop, Deliver**. Headings use `--ddd-font-primary` (Roboto); Roboto Slab is the opt-in secondary font.
 
 ## References

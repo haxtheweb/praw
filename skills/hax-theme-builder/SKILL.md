@@ -212,7 +212,8 @@ where, and the build/audit results.
      `page:title:${item.id}` for a card. The author's name, portrait, email and social
      links are `site:authorName`, `site:authorImage`, `site:authorEmail`, `site:authorSocialLink(2)`;
      the logo `site:logo`, the license `site:license`; a page's image and tags are
-     `page:image:${item.id}` and `page:tags:${item.id}`. Draw an empty value while
+     `page:image:${item.id}` and `page:tags:${item.id}`. Draw an image, icon or logo as
+     `this.inPlaceDraft(address, saved)` so a pick shows before it is saved. Draw an empty value while
      `this.editsInPlace` is true so its "Add ..." prompt shows. Wrap a
      linked title outside its `<a>`; a card that is one big link drops that link while
      `this.editsInPlace` is true (title link plus a cover link, as haxor-slevin's post cards).

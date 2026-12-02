@@ -235,6 +235,7 @@ Structure your entries using the templates below. Keep entries concise and searc
 - Rationale: Avoids build breaks and runtime surprises
 - Links: RULES.md (JavaScript Standards)
 - Candidate: No
+- Superseded: 2026-12-02. The Polymer build was replaced by esbuild (https://github.com/haxtheweb/issues/issues/994), which handles `?.` natively at the release target, so the webcomponents rule was retired.
 
 - Title: Adopting Modern Web Guidance (MWG) 1.0 without letting it override HAX
 - Date: 2026-11-10

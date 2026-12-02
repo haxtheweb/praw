@@ -188,7 +188,6 @@ low quality:
 - **Webcomponents-first** — fix minified/build issues in the webcomponents monorepo source, not in
   built output; the user runs the ubiquity build (the agent must never run ubiquity).
 - **No top-level monorepo build** — do not run a build at the top of the webcomponents monorepo.
-- **No optional chaining** (`?.`) — the Polymer parser breaks on it; avoid in any proposed code.
 - **`globalThis` over `window`** for global-scope JS references.
 - **Reserved routes** — the `x/` prefix is reserved for HAXcms internal paths (`x/search`, `x/tags`).
 - **site.json** — `metadata.site.name` must align with the site folder name; don't change it otherwise.

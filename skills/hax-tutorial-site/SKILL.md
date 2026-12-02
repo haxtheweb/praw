@@ -271,7 +271,6 @@ deep-link. `value` is total seconds (`1:30` → `90`). The converter handles thi
 - Inject the author profile from `references/author-profile.json` into `site.json`
   `metadata.author` (the skeleton ships it empty). Never modify `metadata.site.name`.
   The same profile also feeds the promotional copy.
-- Avoid optional chaining (`?.`) in any generated code (the Polymer parser has issues with it).
 - Use `globalThis` instead of `window` in generated JavaScript.
 
 ## References

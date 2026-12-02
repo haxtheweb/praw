@@ -54,7 +54,7 @@ MetaMask runs the same pattern: in its first five weeks the bot reviewed about 4
 
 | MWG tends to suggest | HAX position |
 | --- | --- |
-| Optional chaining, `window` globals | `?.` banned in webcomponents; use `globalThis` |
+| `window` globals | use `globalThis` |
 | Extensionless or bare imports | HAX's own modules use explicit `.js` paths; third-party bare is fine |
 | `confirm()` / `prompt()` for quick confirmations | HAX UI dialogs only |
 | Strict CSP, upgrade `http:` resources, restrict outbound connections | Authored `http` links and resources stay working |

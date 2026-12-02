@@ -65,7 +65,7 @@
       "type": "skill-md",
       "description": "Author HAX page HTML with valid HAX-capable web components and DDD attributes. Use when writing or editing pages/, choosing input, icon, button or media components, or creating pages via the hax CLI. Keeps content portable and editable in the HAX editor.",
       "url": "hax-content-authoring/SKILL.md",
-      "digest": "sha256:afd29a8081377dc38bf58f6f312ccb63d96a9b2aa5a800df63c2ea207f473a0b"
+      "digest": "sha256:55094fdcc2abddf99e19c7aea31fafc169e4f51c279cb10a642d7f100cef886a"
     },
     {
       "name": "hax-content-chunking-audit",
@@ -96,7 +96,7 @@
       "type": "skill-md",
       "description": "Ingest a third-party design system (PatternFly, Carbon, Spectrum, Material, shadcn, Tailwind, USWDS...) into HAX: license gate, DDD token bridge with coverage and contrast report, DDD-capable design system registration, and a common HAXcms theme in that system's own page shell. Use for 'add <system> to HAX', 'map <system> to DDD', 'make a <system> theme'.",
       "url": "hax-design-system-ingest/SKILL.md",
-      "digest": "sha256:cf43c1bc1d92f4ea3c6b94853591707ede5b9134b5879c6865296d4bc77e8d6f",
+      "digest": "sha256:d2adc099a6603be021e1148c074c772fd181943fb65af7885a7617365ebeafa1",
       "files": [
         {
           "path": "evals/evals.json",
@@ -125,7 +125,7 @@
       "type": "skill-md",
       "description": "Maintain the DDD design system and its derived copies: lint --ddd-* tokens, check contrast, regenerate the DTCG export and skill references, republish the claude.ai design system, open PRs. Use for \"sync the design system\" or \"the token lint is failing\".",
       "url": "hax-design-system-sync/SKILL.md",
-      "digest": "sha256:2a4db0bd9e654ed23cac1be503953f37874089201033fa47b4354cc59be22b0d",
+      "digest": "sha256:f4f55260abe204c91bca72de4cc2cd68e15a51e9492ce5a3a961610254d7fda4",
       "files": [
         {
           "path": "references/publishing.md",
@@ -176,7 +176,7 @@
       "type": "skill-md",
       "description": "Build or audit a HAX instructional element (a learning activity web component) against the instructional element contract: base class, light-DOM content and target ids, settings placement, haxHooks, accessibility, phone width, DDD and dark mode, reduced motion, i18n, xAPI vocabulary through user-action, learner-record restore, docs and tests, plus a required prototype artifact each round that asks open design questions and collects copy-paste feedback from anyone who tries it. Use for \"make a new quiz/activity element\", \"is this element instructionally plumbed\", or a gap audit of existing activities, and when pasting prototype-feedback blocks back in.",
       "url": "hax-instructional-element/SKILL.md",
-      "digest": "sha256:0d9835e257dcce083d1432a6fe0ad3e235b333d400d445f2accd6f6b6a54f70d",
+      "digest": "sha256:b2146d83b3ecf0969ebef7447ba8500a3ea68c8287537667cacb1ed93171f2a7",
       "files": [
         {
           "path": "references/prototype-artifact.md",
@@ -203,7 +203,7 @@
       "type": "skill-md",
       "description": "Research a GitHub issue in the HAX ecosystem, propose a plan, and post it as a \"Plan Created\" comment. Use when given an issue URL to \"research\", \"scope\" or \"write a plan for\"; presents the plan for confirmation before posting.",
       "url": "hax-issue-research/SKILL.md",
-      "digest": "sha256:3c55659f28a815d7b838b0391d0acd3665a13c76374e8570dce0dee8fd8d3c36"
+      "digest": "sha256:03ff0fc8dedfc266ae9dbe4f5bcfc911c697c67e02e302f130717ab4447da696"
     },
     {
       "name": "hax-managed-files",
@@ -362,7 +362,7 @@
       "type": "skill-md",
       "description": "Turn a screenshot, or a well known Hugo/Jekyll/Astro/Docusaurus theme, into an accessible, dark-mode-ready HAXcms theme extending HAXCMSLitElementTheme. Use for 'build a HAXcms theme', a site-layout image, or 'make a HAX theme like <SSG theme>'; adds a custom site theme or a monorepo package.",
       "url": "hax-theme-builder/SKILL.md",
-      "digest": "sha256:6eb54b60ca4852399ef6542ae861f9cea6aa6ab47da1d9ddd613bcc7ba731ed9",
+      "digest": "sha256:39933f76d2478a32042ee2514701f209875c2c98e031a3f8f14c2ccab24ae32a",
       "files": [
         {
           "path": "evals/evals.json",
@@ -383,7 +383,7 @@
       "type": "skill-md",
       "description": "Create a published HAXcms tutorial site from a YouTube video plus a DOCX transcript, then write LinkedIn / X posts and a YouTube SEO description. Use for \"hax tutorial skill\" or \"make a tutorial site from this video\". Bundled skeleton, portable.",
       "url": "hax-tutorial-site/SKILL.md",
-      "digest": "sha256:8e6c8ed77fe7d02e6009591b4adebe6beac62d3562493bf82b5b5f798cf1f451",
+      "digest": "sha256:bcaceb3500ce2a1fcbb7adbe67bd86a20a90739ebefc0ce0cc1d64e2a0571940",
       "files": [
         {
           "path": "evals/evals.json",
@@ -408,7 +408,7 @@
       "type": "skill-md",
       "description": "Design HAX course units by Understanding by Design backward design, producing a UbD unit plan and a HAX site skeleton. Use for \"design a unit on X\" or \"build a course around big ideas\".",
       "url": "hax-ubd-backward-design/SKILL.md",
-      "digest": "sha256:ba501d13246f107c1675ed2240558e0fb0424748528872a1a7c6970a57234dbc",
+      "digest": "sha256:d80e2698580779aa504058e9d1f675ff08c923ff8380e6e03899d16a9437bffb",
       "files": [
         {
           "path": "references/design-standards.md",
@@ -670,7 +670,7 @@
       "type": "skill-md",
       "description": "Run a HEOSAT assessment and publish it as a single-page HAXcms report site on surge with scorecard, evidence and LinkedIn / X copy. Use for \"make a HEOSAT report site\". Companion to heosat.",
       "url": "heosat-report-site/SKILL.md",
-      "digest": "sha256:0b1550d5f396bbc375f902b88edcf7f886ca817c1827d169414ed804aaa9c354",
+      "digest": "sha256:cf38ce8fc8cc8937e40af5f30815e9b419fd1f2f6b7893ed5d17486529d98bd3",
       "files": [
         {
           "path": "references/heosat-report.json",
@@ -756,7 +756,7 @@
       "type": "skill-md",
       "description": "Generate a WebVTT transcript from a YouTube URL with yt-dlp, without downloading the video. Use for 'youtube to vtt', subtitles or captions for a video; auto-provisions yt-dlp in an isolated venv.",
       "url": "youtube-vtt/SKILL.md",
-      "digest": "sha256:e8fc2f24aaeda1987f2320dcd47881537c8b202ac2c071b47b61e7def3fee359"
+      "digest": "sha256:328c37bd87268911182333a0cbfb3a1b1850a954679854b7ad08e099813ad9bf"
     }
   ]
 }

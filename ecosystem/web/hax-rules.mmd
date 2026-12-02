@@ -42,13 +42,14 @@ flowchart TB
     r_ccca6768_05e0_4d4d_b3a1_4b9895531558["HAXcms Prototypes Are Built On The Real System"]
     r_956c54783626475ea901a6["Admin Fields Are simple-fields"]
     r_411423ec_d922_4bd4_8c45_3d8c65b9fbfa["Every Area Has an Icon, a DDD Color and a Motion on Record"]
+    r_336aa15d_fa60_4313_9dad_414f97ba383b["Status Indicators Use the DDD Indicator Contract"]
     r_rvsctsdjae8lrmsjmpo3mk["HAX Schema Capability"]
     r_7cpveferpsf0az8tkqxw0y["Accessibility Audits"]
     r_13a03330_483e_404e_9e48_b0d9f16432d3["Color Vision — Opposing Actions Read Apart Without Color"]
     r_8d0c033b_7c96_4c6e_aafc_7dfff8ad9123["Meaning Channels — Meaning and Consequential Decisions Use All Five"]
+    r_2661bdda_faa0_4c95_9a21_1bb8733966c1["Status Roles — One Meaning per Color and per Line Style"]
     r_34ef39a0_b970_43ba_b68a_251f99d64424["Dark Mode and Reduced Motion"]
     r_cehsaztyfb2vtcwthggnbk["JavaScript Standards — globalThis"]
-    r_njf4syugdn5wr5tevadtgy["JavaScript Standards — No optional chaining"]
     r_410c4334_a186_4356_9584_0796e5d2bc2d["Shadow-Boundary ARIA References"]
     r_eis0l9w9l2jg1cofysmvdt["HAX Content Authoring"]
     r_wqogob824vgw5hecmh08ew["a11y-collapse heading-button"]
@@ -78,6 +79,10 @@ flowchart TB
     r_pccvd8jgmc7zhehtdebzd1["No Traditional Build Prompts"]
     r_cfypzrdqlaj6xsxteavewt["HAXcms Theme Build"]
     r_z61ldoq98dttlrwen7tl9t["HAXcms Site Custom Code — Build On HAXCMSLitElementTheme"]
+    r_cbad7cc2f7a14cabaf4d78["HAXcms Themes Reuse Core Elements, Restyled"]
+    r_4dbbac4e61b94f5ead165f["Playful Themes Still Meet WCAG 2.0 AA"]
+    r_c8d48812b1914c97b978f2["HAXcms Themes Work in Edit Mode on a Phone"]
+    r_09500396469d416a096379["HAXcms Themes Make the Values They Draw Editable In Place"]
     r_pacoyoqw2aiyato3r6asnl["Command Automation"]
     r_edaxma3ziihz86gyx4mosu["Version Control"]
     r_bakmwcmrqrlgdwmunwgvuw["Cross-Repo References — No Local Paths"]
@@ -124,6 +129,7 @@ flowchart TB
     ra_css_template_literals["CSS template literals"]
     ra_browser_support["Browser Support"]
     ra_hax_rules_win_over_outside_guidance["HAX rules win over outside guidance."]
+    ra_an_instructional_element_that_stands_as_a_block_draws_the_ddd_block_frame["An instructional element that stands as a block draws the DDD block frame"]
     ra_every_field_in_admin_chrome_is_a_simple_fields_field["Every field in admin chrome is a `simple-fields-field`"]
     ra_theme_development["Theme Development"]
     ra_file_structure["File Structure"]
@@ -308,6 +314,7 @@ flowchart TB
   rg_design_system_standards -->|includes| r_411423ec_d922_4bd4_8c45_3d8c65b9fbfa
   q_rule_checks -->|enforces| r_411423ec_d922_4bd4_8c45_3d8c65b9fbfa
   q_parse_check -->|enforces| r_411423ec_d922_4bd4_8c45_3d8c65b9fbfa
+  rg_design_system_standards -->|includes| r_336aa15d_fa60_4313_9dad_414f97ba383b
   rg_web_component_development -->|includes| r_rvsctsdjae8lrmsjmpo3mk
   q_haxschema -->|enforces| r_rvsctsdjae8lrmsjmpo3mk
   r_rvsctsdjae8lrmsjmpo3mk ==>|serves| extensible
@@ -331,6 +338,7 @@ flowchart TB
   r_8d0c033b_7c96_4c6e_aafc_7dfff8ad9123 -.->|applies to| meaningchannels
   r_8d0c033b_7c96_4c6e_aafc_7dfff8ad9123 -.->|applies to| ddd
   r_8d0c033b_7c96_4c6e_aafc_7dfff8ad9123 -.->|applies to| components
+  rg_web_component_development -->|includes| r_2661bdda_faa0_4c95_9a21_1bb8733966c1
   rg_web_component_development -->|includes| r_34ef39a0_b970_43ba_b68a_251f99d64424
   q_dark_motion -->|enforces| r_34ef39a0_b970_43ba_b68a_251f99d64424
   r_34ef39a0_b970_43ba_b68a_251f99d64424 ==>|serves| accessible
@@ -340,10 +348,6 @@ flowchart TB
   q_lint -->|enforces| r_cehsaztyfb2vtcwthggnbk
   r_cehsaztyfb2vtcwthggnbk -.->|applies to| components
   r_cehsaztyfb2vtcwthggnbk -.->|is written in| cli
-  rg_web_component_development -->|includes| r_njf4syugdn5wr5tevadtgy
-  q_lint -->|enforces| r_njf4syugdn5wr5tevadtgy
-  r_njf4syugdn5wr5tevadtgy ==>|serves| agnostic
-  r_njf4syugdn5wr5tevadtgy -.->|applies to| components
   rg_web_component_development -->|includes| r_410c4334_a186_4356_9584_0796e5d2bc2d
   q_shadow_boundary_aria_references -->|enforces| r_410c4334_a186_4356_9584_0796e5d2bc2d
   rg_web_component_development -->|includes| r_eis0l9w9l2jg1cofysmvdt
@@ -410,6 +414,10 @@ flowchart TB
   rg_build_development_workflow -->|includes| r_pccvd8jgmc7zhehtdebzd1
   rg_build_development_workflow -->|includes| r_cfypzrdqlaj6xsxteavewt
   rg_build_development_workflow -->|includes| r_z61ldoq98dttlrwen7tl9t
+  rg_build_development_workflow -->|includes| r_cbad7cc2f7a14cabaf4d78
+  rg_build_development_workflow -->|includes| r_4dbbac4e61b94f5ead165f
+  rg_build_development_workflow -->|includes| r_c8d48812b1914c97b978f2
+  rg_build_development_workflow -->|includes| r_09500396469d416a096379
   rg_build_development_workflow -->|includes| r_pacoyoqw2aiyato3r6asnl
   rg_build_development_workflow -->|includes| r_edaxma3ziihz86gyx4mosu
   rg_build_development_workflow -->|includes| r_bakmwcmrqrlgdwmunwgvuw
@@ -545,6 +553,8 @@ flowchart TB
   ra_browser_support -.->|is written in| components
   rg_agents_md_code_style -->|includes| ra_hax_rules_win_over_outside_guidance
   ra_hax_rules_win_over_outside_guidance -.->|is written in| components
+  rg_agents_md_code_style -->|includes| ra_an_instructional_element_that_stands_as_a_block_draws_the_ddd_block_frame
+  ra_an_instructional_element_that_stands_as_a_block_draws_the_ddd_block_frame -.->|is written in| components
   rg_agents_md_code_style -->|includes| ra_every_field_in_admin_chrome_is_a_simple_fields_field
   q_hax_ui_admin_contract -->|enforces| ra_every_field_in_admin_chrome_is_a_simple_fields_field
   ra_every_field_in_admin_chrome_is_a_simple_fields_field -.->|is written in| components
@@ -705,13 +715,14 @@ flowchart TB
   %%@ node r_ccca6768_05e0_4d4d_b3a1_4b9895531558 icon=icons:book color=skyBlue motion=nudge
   %%@ node r_956c54783626475ea901a6 icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node r_411423ec_d922_4bd4_8c45_3d8c65b9fbfa icon=icons:verified-user color=forestGreen motion=nudge
+  %%@ node r_336aa15d_fa60_4313_9dad_414f97ba383b icon=icons:gavel color=limestoneGray motion=nudge
   %%@ node r_rvsctsdjae8lrmsjmpo3mk icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node r_7cpveferpsf0az8tkqxw0y icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node r_13a03330_483e_404e_9e48_b0d9f16432d3 icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node r_8d0c033b_7c96_4c6e_aafc_7dfff8ad9123 icon=icons:verified-user color=forestGreen motion=nudge
+  %%@ node r_2661bdda_faa0_4c95_9a21_1bb8733966c1 icon=icons:gavel color=limestoneGray motion=nudge
   %%@ node r_34ef39a0_b970_43ba_b68a_251f99d64424 icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node r_cehsaztyfb2vtcwthggnbk icon=icons:verified-user color=forestGreen motion=nudge
-  %%@ node r_njf4syugdn5wr5tevadtgy icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node r_410c4334_a186_4356_9584_0796e5d2bc2d icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node r_eis0l9w9l2jg1cofysmvdt icon=icons:book color=skyBlue motion=nudge
   %%@ node r_wqogob824vgw5hecmh08ew icon=icons:verified-user color=forestGreen motion=nudge
@@ -741,6 +752,10 @@ flowchart TB
   %%@ node r_pccvd8jgmc7zhehtdebzd1 icon=icons:book color=skyBlue motion=nudge
   %%@ node r_cfypzrdqlaj6xsxteavewt icon=icons:book color=skyBlue motion=nudge
   %%@ node r_z61ldoq98dttlrwen7tl9t icon=icons:book color=skyBlue motion=nudge
+  %%@ node r_cbad7cc2f7a14cabaf4d78 icon=icons:gavel color=limestoneGray motion=nudge
+  %%@ node r_4dbbac4e61b94f5ead165f icon=icons:gavel color=limestoneGray motion=nudge
+  %%@ node r_c8d48812b1914c97b978f2 icon=icons:gavel color=limestoneGray motion=nudge
+  %%@ node r_09500396469d416a096379 icon=icons:gavel color=limestoneGray motion=nudge
   %%@ node r_pacoyoqw2aiyato3r6asnl icon=icons:book color=skyBlue motion=nudge
   %%@ node r_edaxma3ziihz86gyx4mosu icon=icons:book color=skyBlue motion=nudge
   %%@ node r_bakmwcmrqrlgdwmunwgvuw icon=icons:verified-user color=forestGreen motion=nudge
@@ -785,6 +800,7 @@ flowchart TB
   %%@ node ra_css_template_literals icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node ra_browser_support icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node ra_hax_rules_win_over_outside_guidance icon=icons:book color=skyBlue motion=nudge
+  %%@ node ra_an_instructional_element_that_stands_as_a_block_draws_the_ddd_block_frame icon=icons:gavel color=limestoneGray motion=nudge
   %%@ node ra_every_field_in_admin_chrome_is_a_simple_fields_field icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node ra_theme_development icon=icons:verified-user color=forestGreen motion=nudge
   %%@ node ra_file_structure icon=icons:book color=skyBlue motion=nudge

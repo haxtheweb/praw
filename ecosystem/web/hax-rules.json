@@ -10,7 +10,7 @@
    "gap": "nothing enforces it yet",
    "proposed": "proposed"
   },
-  "about": "Every rule HAX keeps, generated from PRAW's RULES.md (88 rules) and each repo's AGENTS.md (31), plus 7 the plan proposes. Each links up to the pillars it serves, across to the parts it touches and down to the Quality control checks that enforce it. 73 are enforced; 52 are guidance by design, which no check could decide; 1 are gaps, the backlog of what to automate next.",
+  "about": "Every rule HAX keeps, generated from PRAW's RULES.md (93 rules) and each repo's AGENTS.md (32), plus 7 the plan proposes. Each links up to the pillars it serves, across to the parts it touches and down to the Quality control checks that enforce it. 72 are enforced; 52 are guidance by design, which no check could decide; 8 are gaps, the backlog of what to automate next.",
   "kindLabels": {
    "rel": "where a rule comes from and what enforces it",
    "pillar": "pillars a rule serves",
@@ -30,15 +30,15 @@
    "kind": "group"
   },
   "rg_design_system_standards": {
-   "desc": "Design System Standards: 9 rules, 6 enforced by a check.",
+   "desc": "Design System Standards: 10 rules, 6 enforced by a check.",
    "kind": "group"
   },
   "rg_web_component_development": {
-   "desc": "Web Component Development: 19 rules, 13 enforced by a check.",
+   "desc": "Web Component Development: 19 rules, 12 enforced by a check.",
    "kind": "group"
   },
   "rg_build_development_workflow": {
-   "desc": "Build & Development Workflow: 36 rules, 13 enforced by a check.",
+   "desc": "Build & Development Workflow: 40 rules, 13 enforced by a check.",
    "kind": "group"
   },
   "rg_ai_generated_content": {
@@ -54,7 +54,7 @@
    "kind": "group"
   },
   "rg_agents_md_code_style": {
-   "desc": "AGENTS.md: code style: 23 rules, 17 enforced by a check.",
+   "desc": "AGENTS.md: code style: 24 rules, 17 enforced by a check.",
    "kind": "group"
   },
   "rg_agents_md_security": {
@@ -233,6 +233,14 @@
     "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#every-area-has-an-icon-a-ddd-color-and-a-motion-on-record"
    }
   },
+  "r_336aa15d_fa60_4313_9dad_414f97ba383b": {
+   "desc": "Any badge that says how a thing is doing (a page or content check, a connection or service starting, running or offline, a person's presence, an unread or findings count) is the DDD indicator: `renderDDDIndicator()` with `DDDIndicatorTokens` and `DDDIndicatorStyles` from `@haxtheweb/d-d-d/lib/DDDIndicator.js`, never a coloured dot or pill an element draws itself. The icon is the thing and never changes; the badge sits in its corner. Top right is the status of the thing and counts (`fix` circle with !, `check` triangle with !, `clear` circle with a check, `working` arc, `count` 1-9 then 9+); bottom right is a person or a connection, where chat apps put presence, so an avatar can carry both (`online` dot, `busy` bar, `off` hollow ring, `offline` ring with a slash). Every state has its own shape and glyph and whatever shows the badge says the state in words (accessible name, tooltip), so colour is never the only signal. Colours are `--ddd-indicator-*` light-dark pairs taken from the DDD palette that follow the surface behind the badge, not the page: dark chrome sets `color-scheme: dark` and gets the dark fills. Every fill clears 3:1 on its surface and every glyph 4.5:1 on its fill (why light warning is Roar golden with Potential midnight on it, and dark error is Discovery coral). The badge is cut out of the icon by a 2px ring in the surface colour: whatever draws it sets `--ddd-indicator-ring` to its own background. Indicators are separate from `--ddd-status-*`, which say whether an answer is right; never reuse one for the other. When a status gets worse the badge beats once (DDD motion `beat`); getting better is quiet, and nothing moves under reduced motion. Exported in the DTCG tokens as the `indicator` family. First consumers: the HAX editor's page check (haxtheweb/issues#3437) and, to adopt, browser.hax.cloud's starting/running light (`working` while starting, `online` when running). See \"Status indicators\" in `design-system/WARP.md`. In PRAW RULES.md (scope: design-system). Nothing enforces this yet.",
+   "kind": "gap",
+   "status": "gap",
+   "links": {
+    "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#status-indicators-use-the-ddd-indicator-contract"
+   }
+  },
   "r_rvsctsdjae8lrmsjmpo3mk": {
    "desc": "Elements with a haxProperties method are HAX capable, leveraging the HAXSchema standard to interface with the HAX editor. The demoSchema part provides all necessary information to create example elements in HAX. For demos launching in codepen, use demoSchema and HAX helper methods to create valid demos with appropriate tag names, properties, and slotted content for accurate examples. In PRAW RULES.md (scope: webcomponents). Also in webcomponents AGENTS.md. Enforced by haxschema. The HAXSchema check fails a webcomponents pull request when a changed element's haxProperties don't validate or don't match what it declares; known problems are baselined and the baseline only shrinks.",
    "kind": "enforced",
@@ -261,6 +269,14 @@
     "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#meaning-channels--meaning-and-consequential-decisions-use-all-five"
    }
   },
+  "r_2661bdda_faa0_4c95_9a21_1bb8733966c1": {
+   "desc": "A status color or line style means one thing everywhere in HAX, so a person never has to learn that a signal means something else on another screen. Color: red (`--hax-ui-danger`) is for destructive actions and errors only; green (`--hax-ui-success`, `--ddd-status-correct-*`) is correct, saved or done; purple (`--ddd-status-incorrect-*`, `--hax-ui-incorrect`) is incorrect or a mismatch and nothing else, so HAX has no purple \"done\", \"merged\" or \"closed\" state. A finished or ended state that is not a failure uses the success or `muted` tone, never danger or incorrect. GitHub uses purple for merged and closed work; where HAX shows GitHub issue or pull request state (PRAW, the component gallery, onboarding lenses), show it as an icon and word on a neutral pill, not in GitHub's colors. Line style, for answer and form states (`--ddd-status-*-line`): solid is plain or correct, dotted is incorrect, double is an answer the reveal action showed (drawn at `--ddd-status-revealed-width`, as a double line needs 3px), dashed is not available; texture for consequence in admin is the danger hatch. A new state takes a style no other meaning uses, or reuses one only when it means the same thing. This sits under the Meaning Channels rule (`8d0c033b-7c96-4c6e-aafc-7dfff8ad9123`), which says every meaning needs a color and a texture; this rule keeps each of those channels unambiguous. Enforcement: `elements/d-d-d/test/ddd-token-families.test.js` in haxtheweb/webcomponents fails when two status states share a line style, and review covers color use. Tracking: <https://github.com/haxtheweb/issues/issues/3219>. In PRAW RULES.md (scope: webcomponents). Nothing enforces this yet.",
+   "kind": "gap",
+   "status": "gap",
+   "links": {
+    "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#status-roles--one-meaning-per-color-and-per-line-style"
+   }
+  },
   "r_34ef39a0_b970_43ba_b68a_251f99d64424": {
    "desc": "Every element responds to dark mode and respects reduced motion. Colors an element sets change in dark mode: take them from DDD tokens (which have dark values) or switch them with `light-dark()`, `prefers-color-scheme` or `color-scheme`; never hard-code colors that render the same in both schemes. With `prefers-reduced-motion: reduce`, no CSS animation, transition or `element.animate()` longer than 10ms runs on the element or in its shadow root, on load or on hover/focus. The webcomponents `dark-motion` check enforces this for every element a pull request changes; its baseline (`scripts/dark-motion.baseline.json`) only shrinks. Contrast in each scheme is the contrast check's job. In PRAW RULES.md (scope: webcomponents). Enforced by dark-motion. The dark-motion check opens each changed element's demo in light and dark with reduced motion on, and fails the pull request on a new failure.",
    "kind": "enforced",
@@ -273,13 +289,6 @@
    "kind": "enforced",
    "links": {
     "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#javascript-standards--globalthis"
-   }
-  },
-  "r_njf4syugdn5wr5tevadtgy": {
-   "desc": "Do not use the optional chaining syntax (`?.`) because the current toolchain / Polymer parser has issues with this syntax. In PRAW RULES.md (scope: webcomponents). Enforced by ESLint. ESLint no-restricted-syntax (ChainExpression) in webcomponents: an error in CI (the ESLint step of the build workflow) and in yarn precheck before push.",
-   "kind": "enforced",
-   "links": {
-    "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#javascript-standards--no-optional-chaining"
    }
   },
   "r_410c4334_a186_4356_9584_0796e5d2bc2d": {
@@ -358,7 +367,7 @@
    }
   },
   "r_1b8b8a93_0458_41f9_85a4_ba8d16923765": {
-   "desc": "When creating a new component or theme, or working in an existing one, audit it for server-side rendering (SSR) without assuming issues exist. HAXcms server-renders elements with Lit SSR (`@lit-labs/ssr`) plus a small inert DOM shim. `hax audit ssr` (report-only, in the `create` repo) shows how an element fares; run it and read the saved HTML (`--save-html`). The server runs only the constructor, `willUpdate` and `render`; `connectedCallback`, `firstUpdated`, `updated` and `disconnectedCallback` do not run. Safety: (1) Keep the constructor, `willUpdate`, `render` and anything they call free of `document.body`, `document.head`, `localStorage` / `sessionStorage`, `location` and layout measurements. The shim supplies an inert `window`, event listeners, `matchMedia`, observers and query / child / class / style APIs, so those do not throw but find nothing, and `getBoundingClientRect` returns zeros. (2) Put browser-only work, including reading storage and measuring layout, in `connectedCallback`, `firstUpdated` or `updated`. (3) Guard any browser API the server can reach with `globalThis` (`typeof globalThis.document !== 'undefined'`, `globalThis.localStorage && ...`) or a try / catch, never a bare `window` / `document` reference, and do not use `?.`. (4) Add listeners and observers in `connectedCallback` and remove them in `disconnectedCallback`, so they keep working if the element is moved. (5) Keep import-time side effects out of helper modules; an element module defining its own tag is expected. (6) Load browser-only dependencies with dynamic `import()` from client-only lifecycle methods. (7) An element that cannot render on the server (WebGL, audio, real layout) sets `static ssr = false`, optionally with `static ssrSkipReason`, instead of throwing. Enhancement (go beyond not breaking): (8) Make the first render useful without JavaScript: default text, slotted content and attribute defaults should produce meaningful HTML on the server, not an empty shell. `radar-chart` is a good model, its server output holds the SVG, a text description and a data table. (9) The shim's `children` is empty, so data the first render needs must arrive through properties or attributes, not be read from light DOM children after upgrade; if an element keeps authored data in light DOM, make sure the render is still meaningful without it. (10) In templates, use attribute bindings instead of property bindings on native elements: `?checked` / `?disabled` rather than `.checked` / `.disabled` (SSR writes `.checked=${false}` out as `checked=\"false\"`, which browsers read as on until hydration), and `src=${v}` / `href=${v}` (with `ifDefined` when it can be undefined) rather than `.src` / `.href` (SSR does not write a property binding at all, so an `<iframe .src=${url}>` reaches the server HTML with no address). `hax audit ssr` flags both. (11) Put attributes that crawlers or styles need (RDFa `typeof`, state that CSS selects on) in the rendered template, a reflected property or authored content, not in `setAttribute` calls inside `firstUpdated`, which the server never runs. (12) Keep `render()` deterministic (no `Math.random()`, `Date.now()` or generated ids) and use `static styles` rather than runtime-injected styles. (13) If the content lives only in a property or in the shadow render (a video address, a number, images), provide a `progressiveEnhancement` hook in `haxHooks()` that returns fallback light DOM markup (a link, text, an `<img>`) for crawlers, RSS, markdown exports and no-JS readers. HAX runs the hook on save and appends its output after the element's existing light DOM children, so make it save once: either set `saveOptions.wipeSlot: true` when the element has no authored slot content to keep, or mark the fallback (`data-prog-fallback`) and remove it in an `editModeChanged` hook when edit mode starts. Put it in a slot the shadow root does not render (the default slot when only named slots are rendered, or `slot=\"prog-fallback\"`) so it is never drawn beside the real element, escape every value and accept only http(s) or relative URLs. (14) For themes, keep the skip link and named regions in the server-rendered template and do not depend on `document.body` or global state at import time. When the audit finds a gap, fix it if it is in scope of the change; otherwise note it so it can be tracked. Rationale and test cases: KNOWLEDGE.md entry \"SSR audit of checklist, reflective nudge and radar chart\". In PRAW RULES.md (scope: webcomponents). Guidance by design: no check enforces this, and none is planned. Says to audit a component for server-side rendering while working on it; finding what would break SSR takes reading the component.",
+   "desc": "When creating a new component or theme, or working in an existing one, audit it for server-side rendering (SSR) without assuming issues exist. HAXcms server-renders elements with Lit SSR (`@lit-labs/ssr`) plus a small inert DOM shim. `hax audit ssr` (report-only, in the `create` repo) shows how an element fares; run it and read the saved HTML (`--save-html`). The server runs only the constructor, `willUpdate` and `render`; `connectedCallback`, `firstUpdated`, `updated` and `disconnectedCallback` do not run. Safety: (1) Keep the constructor, `willUpdate`, `render` and anything they call free of `document.body`, `document.head`, `localStorage` / `sessionStorage`, `location` and layout measurements. The shim supplies an inert `window`, event listeners, `matchMedia`, observers and query / child / class / style APIs, so those do not throw but find nothing, and `getBoundingClientRect` returns zeros. (2) Put browser-only work, including reading storage and measuring layout, in `connectedCallback`, `firstUpdated` or `updated`. (3) Guard any browser API the server can reach with `globalThis` (`typeof globalThis.document !== 'undefined'`, `globalThis.localStorage && ...`) or a try / catch, never a bare `window` / `document` reference. (4) Add listeners and observers in `connectedCallback` and remove them in `disconnectedCallback`, so they keep working if the element is moved. (5) Keep import-time side effects out of helper modules; an element module defining its own tag is expected. (6) Load browser-only dependencies with dynamic `import()` from client-only lifecycle methods. (7) An element that cannot render on the server (WebGL, audio, real layout) sets `static ssr = false`, optionally with `static ssrSkipReason`, instead of throwing. Enhancement (go beyond not breaking): (8) Make the first render useful without JavaScript: default text, slotted content and attribute defaults should produce meaningful HTML on the server, not an empty shell. `radar-chart` is a good model, its server output holds the SVG, a text description and a data table. (9) The shim's `children` is empty, so data the first render needs must arrive through properties or attributes, not be read from light DOM children after upgrade; if an element keeps authored data in light DOM, make sure the render is still meaningful without it. (10) In templates, use attribute bindings instead of property bindings on native elements: `?checked` / `?disabled` rather than `.checked` / `.disabled` (SSR writes `.checked=${false}` out as `checked=\"false\"`, which browsers read as on until hydration), and `src=${v}` / `href=${v}` (with `ifDefined` when it can be undefined) rather than `.src` / `.href` (SSR does not write a property binding at all, so an `<iframe .src=${url}>` reaches the server HTML with no address). `hax audit ssr` flags both. (11) Put attributes that crawlers or styles need (RDFa `typeof`, state that CSS selects on) in the rendered template, a reflected property or authored content, not in `setAttribute` calls inside `firstUpdated`, which the server never runs. (12) Prefer a deterministic `render()` (no `Math.random()`, `Date.now()` or generated ids), so server and client output match, and use `static styles` rather than runtime-injected styles. Randomness is rare but allowed when it is the feature, such as a random page button or haxtheweb.org's random theme pick. Then prefer making the choice at interaction time (HAXcms's `x/random` route picks on click) or in a client-only lifecycle (`connectedCallback`, `firstUpdated`), so what the server writes stays stable. (13) If the content lives only in a property or in the shadow render (a video address, a number, images), provide a `progressiveEnhancement` hook in `haxHooks()` that returns fallback light DOM markup (a link, text, an `<img>`) for crawlers, RSS, markdown exports and no-JS readers. HAX runs the hook on save and appends its output after the element's existing light DOM children, so make it save once: either set `saveOptions.wipeSlot: true` when the element has no authored slot content to keep, or mark the fallback (`data-prog-fallback`) and remove it in an `editModeChanged` hook when edit mode starts. Put it in a slot the shadow root does not render (the default slot when only named slots are rendered, or `slot=\"prog-fallback\"`) so it is never drawn beside the real element, escape every value and accept only http(s) or relative URLs. (14) For themes, keep the skip link and named regions in the server-rendered template and do not depend on `document.body` or global state at import time. When the audit finds a gap, fix it if it is in scope of the change; otherwise note it so it can be tracked. Rationale and test cases: KNOWLEDGE.md entry \"SSR audit of checklist, reflective nudge and radar chart\". In PRAW RULES.md (scope: webcomponents). Guidance by design: no check enforces this, and none is planned. Says to audit a component for server-side rendering while working on it; finding what would break SSR takes reading the component.",
    "kind": "guidance",
    "status": "guidance",
    "links": {
@@ -502,6 +511,38 @@
     "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#haxcms-site-custom-code--build-on-haxcmslitelementtheme"
    }
   },
+  "r_cbad7cc2f7a14cabaf4d78": {
+   "desc": "A HAXcms theme, bundled or a site's `custom/` theme, generated by a tool or written by hand, builds its chrome from the elements HAXcms already ships. It restyles them for its own look (its own design system) instead of rebuilding them in its own markup. Use `site-title` for the site name and home link, `site-menu` (or `HAXCMSMobileMenu()` / `HAXCMSFlexMenu()` from `HAXCMSMobileMenuMixin`) for navigation, `site-menu-button type=\"prev|next\"` for pagers, `site-breadcrumb` for the trail, `site-active-title` for the page title and `site-region` for content regions. Reach for the others in `@haxtheweb/haxcms-elements/lib/ui-components/` (`site-search`, `site-active-media-banner`, `site-print-button`, `site-modal`) before writing an equivalent. These elements already read the site store, follow edit mode (they go inert and dim while editing), honor page settings such as \"hide page title\", and carry HAX's accessibility and i18n fixes. A hand-built copy loses all of that and drifts. Style them through what they expose: their CSS custom properties (`--site-title-*`, `--site-menu-*` and the `--map-menu-*` it passes down, `--site-menu-button-*`, `--site-breadcrumb-*`), `::part()` (for example `site-title::part(site-name)`), slotted content (`site-menu-button` takes visible text in its `prefix` / `suffix` slots, and that text becomes its accessible name), and light DOM where the element renders there (`site-active-title h1`). Import them with explicit `.js` paths under `@haxtheweb/`. When a look needs markup a core element can't produce (a bulleted 1990s link list that `site-menu` / `map-menu` can't draw), keep the element's engine and draw only the markup. Read the data from the store HAXcms already computed (`store.routerManifest`, which drops unpublished pages, plus `store.activeId`; honor `metadata.hideInMenu`) or from `site-query`, and use core routes for behavior (`x/random` for a random page). Don't re-walk the raw manifest or reimplement routing. This also keeps heavier element stacks off the page when the theme doesn't use them. Build your own markup only for things HAXcms has no element for (a visitor counter, badges, a marquee). Make it follow edit mode the way core does, for example with the `--haxcms-theme-parts-edit-mode-active-*` values. If a core element lacks a styling hook a theme needs, open an issue in https://github.com/haxtheweb/issues to add one rather than forking the element. Previews that cannot load HAX (a generator's static wizard preview) may draw plain-HTML stand-ins, but the theme itself uses the real elements. In PRAW RULES.md (scope: haxcms). Nothing enforces this yet.",
+   "kind": "gap",
+   "status": "gap",
+   "links": {
+    "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#haxcms-themes-reuse-core-elements-restyled"
+   }
+  },
+  "r_4dbbac4e61b94f5ead165f": {
+   "desc": "A theme can look as loud as it likes (1990s homepages, retro TV, games), and it still meets WCAG 2.0 AA. Keep the look and add the mechanism; don't tone the look down to dodge the rule. (1) Anything that moves, scrolls or blinks for more than 5 seconds (marquees, blinking tags, wobbling or shimmering titles, cursor trails, and core motion such as `site-menu-button`'s pulse) stops with a visible, labeled control in the theme's own style (a real checkbox or `aria-pressed` button, not a hover-only pause). Have it start on when `prefers-reduced-motion: reduce` is set and remember the choice. Without script (static copies), stop motion with the media query and a CSS-only control (`:has(input:checked)`). (2) Nothing flashes more than three times a second. (3) Every text and background pair in every palette passes 4.5:1 (3:1 for large text), checked by an automated test over all palettes, not by eye. (4) Decorative glyphs in generated content (bullets, stars, sparkles) carry empty alt text (`content: '★ ' / ''`, with a plain `content` first as fallback) or `aria-hidden`. Novelty numerals (visitor counters, odometers) have one text alternative read as a sentence. (5) Fixed-size novelty boxes (88x31 badges) size text in `rem` and use `min-height` so text zoom doesn't clip. (6) Cursor and hover effects skip touch, use passive listeners and turn off in edit mode. (7) Run axe-core (WCAG 2 A/AA tags) over open shadow roots on every look before calling it done, and fix what it reports. The GeoCities Generator theme (https://github.com/rickmanelius/geocities-haxcms) is the reference. In PRAW RULES.md (scope: haxcms). Nothing enforces this yet.",
+   "kind": "gap",
+   "status": "gap",
+   "links": {
+    "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#playful-themes-still-meet-wcag-20-aa"
+   }
+  },
+  "r_c8d48812b1914c97b978f2": {
+   "desc": "Every HAXcms theme, bundled or a site's `custom/` theme, generated by a tool or written by hand, must stay usable while editing on a 360px wide phone, not just while viewing on a desktop. (1) If the theme makes room for the HAX tray with `:host([edit-mode]){margin:var(--hax-tray-element-align-margin, ...)}`, it must also reset that margin with `:host([edit-mode][tray-status=\"collapsed\"]){margin:0}` and `@media (max-width:800px){:host([edit-mode]){margin:0}}`, the way `polaris-flex-theme` does. The tray is about 350px wide, so without the reset a phone page is squeezed into a sliver about 90px wide. (2) Multi-column layouts collapse to one column at the theme's mobile breakpoint (900px or 800px in sibling themes; a smaller one such as 640px is fine if the layout still fits). Grid tracks use `minmax(0,1fr)` and flex or grid children that hold content get `min-width:0`, so long words and wide HAX elements can't push a column past the viewport. (3) Display type (site titles, page titles, banners) is sized with `clamp()` and wraps with `overflow-wrap:anywhere` instead of overflowing its box. (4) Decoration (backgrounds, flames, tape, badges, cursor effects) never takes layout space from content, and motion effects pause in edit mode. (5) The skip link (`href=\"#contentcontainer\"`) is the first thing in `render()`, and the `contentcontainer` > `slot` > `<slot>` contract stays intact. (6) Check it before calling a theme done: render it with `edit-mode` and the tray variables set at 360px, 412px and 1280px. The page must not scroll sideways (`document.documentElement.scrollWidth` equals the viewport width), the main content column must be nearly the viewport width on phones, and the desktop layout must be unchanged. Generators that make themes (such as the GeoCities Generator) should run this as an automated test over every look they produce. See `hax-theme-builder` and `hax-site-generator`. In PRAW RULES.md (scope: haxcms). Nothing enforces this yet.",
+   "kind": "gap",
+   "status": "gap",
+   "links": {
+    "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#haxcms-themes-work-in-edit-mode-on-a-phone"
+   }
+  },
+  "r_09500396469d416a096379": {
+   "desc": "When a theme draws a site or page value itself (the site title, site description, site icon, banner or logo, the license, the author's name, image, email or social links, or a page's title, description, icon, image or tags, in a hero, header, footer, sidebar or card), it wraps that value in `haxcms-in-place` with the value's address, so a logged-in person can change it where it is drawn. The addresses are a fixed allow-list in `@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSInPlaceFields.js`: `site:title`, `site:description`, `site:icon`, `site:image` (its alt text saves as `site:imageAlt`), `site:logo` (where the platform allows SEO settings, `seoManifest`), `site:authorName`, `site:authorImage`, `site:authorEmail`, `site:authorSocialLink`, `site:authorSocialLink2`, `site:license` (where it allows author settings, `authorManifest`), and `page:title:<id>`, `page:description:<id>`, `page:icon:<id>`, `page:image:<id>`, `page:tags:<id>` for any page, not only the active one. Pass the address of the value actually shown: when a theme falls back from one value to another (the page's image, else the site's; the site title, else the author's name), the address follows what is drawn, and an inherited image is addressed to the page that owns it. Mark the drawn text with `data-in-place-text`: `<haxcms-in-place address=\"site:description\"><span data-in-place-text>${description}</span></haxcms-in-place>`. For an icon, image or a value changed in a panel (the license, email, social links, tags) pass the saved value as `.value` (and `.alt`; tags as their list or comma separated text), and preview a pick by listening for the `haxcms-in-place-draft` event (`{address, value}`, `null` for the saved value again). Wrap a value drawn as a link outside the link, as `site-title` does, never inside it, so no button sits in a link. The core elements already do this (`site-title` for the site title, `site-active-title` for the page title and the page icon beside it, `site-active-media-banner` for the page image and description, `site-active-tags` for the page's tags), so a theme that uses them gets it without writing anything; prefer them to drawing those values by hand. When a value is drawn on top of another (a title over its page's image), wrap each: over the text the text's control is offered, elsewhere the image's; give a full-width image's wrapper the `inset` attribute so its outline is drawn inside it, and `display: block` so it keeps the width. Do not add a theme's own edit buttons, bars or forms for these values: every value has one control (a rounded square pencil, the top bar's primary button, inside the value's top end corner, so the pointer stays on the value on its way to it; an image or icon also opens on a double click, and an image takes an image file dropped on it), one save and one toast, the same in every theme. Give a value room for that pencil: a long one-word title wraps (`overflow-wrap: anywhere`) rather than running off a phone screen. To visitors, on a server-drawn page, in Preview and in edit mode the wrapper is `display: contents` and adds nothing, so the theme's layout and theme-shell numbers do not change. Nothing changes in place while the page is open in HAX (edit mode): the editor owns the page then, and the editor refuses any in-place save it is sent. A value a theme hides when it is empty can still be drawn for logged-in people outside edit mode, so its \"Add …\" prompt shows (journey-theme's \"Add a banner\" band); the base class's `editsInPlace` getter (logged in and not editing) says when. A value drawn inside a link the whole of a card is (a post card), is drawn for that time without the card link around it: the title becomes the link and a cover link under the values keeps the rest of the card working, so no control sits in a link; a page's title in a list of page links (a footer's page grid) is wrapped outside its link the same way. Text drawn inside a picture (an element with `role=\"img\"`, like a TV screen's animated title sequence) is part of that picture, not text to type over: it needs no wrapper when the same value is drawn, wrapped, elsewhere on the page; where the picture is the only place the value is drawn, wrap the picture with the `panel` attribute and pass the text as `.value`, so the pencil opens a text field in a panel (vhs-blog-theme's TV on the shelf). Only addresses on the allow-list do anything; a new field is added to that list and to both backends' fixed operations, never invented in a theme. Import `@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js`. Checked in webcomponents by `scripts/in-place-values-check.mjs` (the in-place-values workflow): every theme in themes.json is opened logged in with marker values, and a value drawn without an available wrapper fails the pull request; a new theme has no baseline entry. In PRAW RULES.md (scope: haxcms). Nothing enforces this yet.",
+   "kind": "gap",
+   "status": "gap",
+   "links": {
+    "rule": "https://github.com/haxtheweb/praw/blob/main/RULES.md#haxcms-themes-make-the-values-they-draw-editable-in-place"
+   }
+  },
   "r_pacoyoqw2aiyato3r6asnl": {
    "desc": "If you have been told to keep running commands without interuption, ensure that when running commands in hax ensure that the `--y` and `--no-i` and `--auto` commands are correctly used in order to ensure that there's no questions asked of the human or launching off into a new window / process. Otherwise a command to display the site when in a prompting exchange could lead for it to open in a new window and get stopped. In PRAW RULES.md (scope: global). Guidance by design: no check enforces this, and none is planned. Says which flags an agent passes so commands run without prompts.",
    "kind": "guidance",
@@ -540,7 +581,7 @@
    }
   },
   "r_f54de8cb_0b65_4f50_98e6_43e8c2ebc4c7": {
-   "desc": "Modern Web Guidance (MWG) and other outside agent guidance are advice; where they conflict with a HAX rule, the HAX rule wins and the PR says which advice was set aside. Known conflicts: no `?.`; `globalThis`; explicit `.js` paths for HAX's own imports; no native `confirm()`/`prompt()`/`alert()`; authored `http` links and resources keep working (no CSP or upgrade that breaks them); site pages stay embeddable (no `frame-ancestors`/`X-Frame-Options`); DDD tokens over raw values; no front-end API change on authorable elements. MWG's security guides (strict CSP, restricted outbound connections) are where these come up most. Browser support follows `4e0800ef-32ff-42dc-83f0-bbb953d97554`. Details and triage table: <https://github.com/haxtheweb/praw/blob/main/webcomponents/MODERN-WEB-GUIDANCE.md>. In PRAW RULES.md (scope: global). Guidance by design: no check enforces this, and none is planned. Says which advice wins when two sources disagree; each conflict it lists has its own rule and check.",
+   "desc": "Modern Web Guidance (MWG) and other outside agent guidance are advice; where they conflict with a HAX rule, the HAX rule wins and the PR says which advice was set aside. Known conflicts: `globalThis`; explicit `.js` paths for HAX's own imports; no native `confirm()`/`prompt()`/`alert()`; authored `http` links and resources keep working (no CSP or upgrade that breaks them); site pages stay embeddable (no `frame-ancestors`/`X-Frame-Options`); DDD tokens over raw values; no front-end API change on authorable elements. MWG's security guides (strict CSP, restricted outbound connections) are where these come up most. Browser support follows `4e0800ef-32ff-42dc-83f0-bbb953d97554`. Details and triage table: <https://github.com/haxtheweb/praw/blob/main/webcomponents/MODERN-WEB-GUIDANCE.md>. In PRAW RULES.md (scope: global). Guidance by design: no check enforces this, and none is planned. Says which advice wins when two sources disagree; each conflict it lists has its own rule and check.",
    "kind": "guidance",
    "status": "guidance",
    "links": {
@@ -786,7 +827,7 @@
    }
   },
   "ra_modern_javascript": {
-   "desc": "Leverage ES2018+ features while maintaining browser compatibility In the AGENTS.md of cli, components. Guidance by design: no check enforces this, and none is planned. Says to use modern JavaScript within browser support; the Browser Support rule and its lint warnings carry the specifics.",
+   "desc": "Use any syntax the build target supports (Chrome 126, Edge 126, Firefox 128, Safari 17.5; see [BROWSER-SUPPORT-MATRIX.md](BROWSER-SUPPORT-MATRIX.md)), including optional chaining (`?.`) and nullish coalescing (`??`). The release build is esbuild, which handles them natively; Baseline still governs built-ins and Web APIs (below) In the AGENTS.md of cli, components. Guidance by design: no check enforces this, and none is planned. Says to use modern JavaScript within browser support; the Browser Support rule and its lint warnings carry the specifics.",
    "kind": "guidance",
    "status": "guidance",
    "links": {
@@ -794,7 +835,7 @@
    }
   },
   "ra_html_sinks": {
-   "desc": "an element never writes its own properties, attributes, data or fetched text as HTML unsanitized. Use `textContent` for text, or run the value through `sanitizeHTMLString` (`@haxtheweb/utils/lib/sanitize.js`) before `innerHTML`, `insertAdjacentHTML`, `unsafeHTML` or a `.innerHTML` binding. ESLint enforces this (`haxtheweb-html/unsanitized-html-sink`, `scripts/eslint-rules/html-sinks.mjs`); hits that predate the rule are recorded in `eslint-suppressions.json`. In the AGENTS.md of components. Enforced by ESLint. ESLint rule haxtheweb-html/unsanitized-html-sink (scripts/eslint-rules/html-sinks.mjs) fails the pull request on a new unsanitized write to innerHTML, insertAdjacentHTML, unsafeHTML or an .innerHTML binding; hits that predate it are recorded in eslint-suppressions.json.",
+   "desc": "an element never writes its own properties, attributes, data or fetched text as HTML unsanitized. Use `textContent` for text, or run the value through `sanitizeHTMLString` (`@haxtheweb/utils/lib/sanitize.js`) before `innerHTML`, `insertAdjacentHTML`, `unsafeHTML` or a `.innerHTML` binding. ESLint enforces this (`haxtheweb-html/unsanitized-html-sink`, `scripts/eslint-rules/html-sinks.mjs`) with no suppressions-file baseline. A sink that is safe for a reason the rule can't see (an inert `<template>` or inert document, the element's own static template, values escaped field by field) gets an inline `// eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- <why it is safe>`; never add this rule to `eslint-suppressions.json`. In the AGENTS.md of components. Enforced by ESLint. ESLint rule haxtheweb-html/unsanitized-html-sink (scripts/eslint-rules/html-sinks.mjs) fails the pull request on a new unsanitized write to innerHTML, insertAdjacentHTML, unsafeHTML or an .innerHTML binding; hits that predate it are recorded in eslint-suppressions.json.",
    "kind": "enforced",
    "links": {
     "rule": "https://github.com/haxtheweb/webcomponents/blob/master/AGENTS.md"
@@ -825,6 +866,14 @@
    "desc": "[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) (MWG) and similar agent guidance are advice. Where they conflict with a rule in this file or in PRAW, follow the HAX rule and say in the PR which advice you set aside. Known conflicts: In the AGENTS.md of components. Guidance by design: no check enforces this, and none is planned. Says which advice wins when two sources disagree; each conflict it lists has its own rule and check.",
    "kind": "guidance",
    "status": "guidance",
+   "links": {
+    "rule": "https://github.com/haxtheweb/webcomponents/blob/master/AGENTS.md"
+   }
+  },
+  "ra_an_instructional_element_that_stands_as_a_block_draws_the_ddd_block_frame": {
+   "desc": "import `DDDBlockStyles` (and `renderDDDBlockHeader` for a header) from `@haxtheweb/d-d-d/lib/DDDBlock.js` and put `class=\"ddd-block\"` on its root, or extend a base class that does (`QuestionElement` in `multiple-choice/lib/` gives every question type the frame). Content scale is for what readers see, HAX UI for admin surfaces, and the DDD block for activities, so every quiz, player and activity looks and reads the same. In the AGENTS.md of components. Nothing enforces this yet.",
+   "kind": "gap",
+   "status": "gap",
    "links": {
     "rule": "https://github.com/haxtheweb/webcomponents/blob/master/AGENTS.md"
    }
@@ -1013,7 +1062,7 @@
    "id": "rules",
    "label": "Rules and what guarantees them",
    "kind": "story",
-   "message": "126 rules: 73 enforced by a check, 52 guidance by design, 1 not yet.",
+   "message": "132 rules: 72 enforced by a check, 52 guidance by design, 8 not yet.",
    "scenes": [
     {
      "caption": "Rules come from PRAW's RULES.md, each repo's AGENTS.md, and the plan's proposals.",
@@ -1034,7 +1083,7 @@
      ]
     },
     {
-     "caption": "73 rules have a check that enforces them.",
+     "caption": "72 rules have a check that enforces them.",
      "nodes": [
       "r_q4d9hl9sfnorlmpt1z2zeb",
       "r_69qeidwqwmafq9ewziwmln",
@@ -1054,7 +1103,6 @@
       "r_8d0c033b_7c96_4c6e_aafc_7dfff8ad9123",
       "r_34ef39a0_b970_43ba_b68a_251f99d64424",
       "r_cehsaztyfb2vtcwthggnbk",
-      "r_njf4syugdn5wr5tevadtgy",
       "r_410c4334_a186_4356_9584_0796e5d2bc2d",
       "r_wqogob824vgw5hecmh08ew",
       "r_40983ddf_40b7_4a5e_a600_8f9fcb58da83",
@@ -1190,7 +1238,6 @@
       "r_13a03330_483e_404e_9e48_b0d9f16432d3",
       "r_8d0c033b_7c96_4c6e_aafc_7dfff8ad9123",
       "r_34ef39a0_b970_43ba_b68a_251f99d64424",
-      "r_njf4syugdn5wr5tevadtgy",
       "r_40983ddf_40b7_4a5e_a600_8f9fcb58da83",
       "r_c3xjsqfbcmoa3cxsoonyxg",
       "r_6150b048_e030_467c_b1f7_2ceaa271f00e",
@@ -1275,8 +1322,16 @@
      ]
     },
     {
-     "caption": "1 rules nothing enforces yet: the backlog of what to automate next.",
-     "nodes": []
+     "caption": "8 rules nothing enforces yet: the backlog of what to automate next.",
+     "nodes": [
+      "r_336aa15d_fa60_4313_9dad_414f97ba383b",
+      "r_2661bdda_faa0_4c95_9a21_1bb8733966c1",
+      "r_cbad7cc2f7a14cabaf4d78",
+      "r_4dbbac4e61b94f5ead165f",
+      "r_c8d48812b1914c97b978f2",
+      "r_09500396469d416a096379",
+      "ra_an_instructional_element_that_stands_as_a_block_draws_the_ddd_block_frame"
+     ]
     },
     {
      "caption": "Proposed rules still waiting: not written down and not enforced yet.",

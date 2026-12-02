@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Compile HAX's front-end build from webcomponents into WORK/, the same build/es6 tree the CDN serves:
-# fetch WC_REPO@WC_REF, install, polymer build, then webcomponents' own package scripts in the order its
-# `ubiquity` script runs them (locales, vendor copies, CSS template minify, terser, wc-autoloader, so
-# wc-registry.json comes from the compiled tree and elements added on master load before the next ubiquity
-# release) and the third-party license file. Running webcomponents' scripts by name, not its gulp tasks,
-# keeps this in step when a step moves between gulp and a script there. This is the build half of
-# `ubiquity` in a throwaway checkout; it never publishes anything. Used by hax.cloud
+# fetch WC_REPO@WC_REF, install, then run the build half of webcomponents' own `ubiquity` script, read from
+# its package.json: every step up to and including wc-autoloader (today: hax-unbundled-build build, locales,
+# vendor copies, CSS template minify, hax-unbundled-build minify, wc-autoloader, so wc-registry.json comes
+# from the compiled tree and elements added on master load before the next ubiquity release), then the
+# third-party license file. Reading the chain rather than copying it here keeps this in step when a step is
+# added, renamed or replaced there (polymer build -> hax-unbundled-build broke the copied list). This is the
+# build half of `ubiquity` in a throwaway checkout; it never publishes anything. Used by hax.cloud
 # (ecosystem/build/site.sh). Needs git, node, yarn (v1), python3.
 #
 #   ecosystem/build/compile-webcomponents.sh WORK
@@ -34,32 +35,26 @@ step "installing $(git rev-parse --short HEAD)"
 # yarn command here. HUSKY=0: no git hooks for a throwaway checkout.
 export YARN_IGNORE_ENGINES=true
 HUSKY=0 yarn install --frozen-lockfile --ignore-engines --non-interactive --network-timeout 600000 --silent
-BIN="$WORK/node_modules/.bin"
-# a webcomponents package script by name; one this ref does not define is skipped (an older WC_REF may
-# not have every step yet). --ignore-engines as at install: yarn v1 checks engines on `run` too, so on any
-# node but 24 (Vercel's project node, say) every script refuses to start.
-run_script() {
-  if node -e 'process.exit(require("./package.json").scripts[process.argv[1]] ? 0 : 1)' "$1"; then
-    yarn --ignore-engines run --silent "$1"
-  else
-    echo "webcomponents: no '$1' script at this ref, skipped"
-  fi
-}
+# webcomponents' own bins (hax-unbundled-build is a tools/* workspace) resolve as they do under `yarn run`
+export PATH="$WORK/node_modules/.bin:$PATH"
 
-step "compiling (polymer build)"
-"$BIN/polymer" build
-run_script copy-locales
-run_script vendor-copy-xterm
-run_script vendor-copy-latex2html5
-run_script vendor-copy-mermaid
-run_script vendor-copy-monaco
-run_script vendor-copy-h5p
-run_script minify-css-templates
-step "minifying (terser)"
-run_script terser
-step "registry"
-# reads the terser output (static get tag(){return"..."}), so it runs after terser, as in ubiquity
-run_script wc-autoloader
+# the build half of `ubiquity`: its `&&` steps up to and including wc-autoloader. Only `yarn run <script>`
+# steps and the repo's own bins run; anything else stops the build rather than running unreviewed shell.
+UBIQUITY_STEPS="$(node -e '
+  const steps = String(require("./package.json").scripts.ubiquity || "").split("&&").map((x) => x.trim()).filter(Boolean)
+  const end = steps.findIndex((x) => /^yarn run wc-autoloader\b/.test(x))
+  if (end < 0) { console.error("webcomponents: no wc-autoloader step in its ubiquity script"); process.exit(1) }
+  console.log(steps.slice(0, end + 1).join("\n"))
+')"
+while IFS= read -r cmd; do
+  case "$cmd" in
+    "yarn run "*) read -ra args <<< "${cmd#yarn run }"; step "${args[*]}"; yarn --ignore-engines run --silent "${args[@]}" ;;
+    *)
+      read -ra args <<< "$cmd"
+      [ -x "$WORK/node_modules/.bin/${args[0]}" ] || { echo "webcomponents: ubiquity step '$cmd' is not a yarn script or a repo bin; not running it" >&2; exit 1; }
+      step "$cmd"; "${args[@]}" ;;
+  esac
+done <<< "$UBIQUITY_STEPS"
 node scripts/copy-dep-licenses.js
 # webcomponents writes build/THIRD_PARTY_LICENSES.md now (THIRD_PARTY_LICENSES before); the sites keep
 # serving it at build/THIRD_PARTY_LICENSES, so either name leaves that file

@@ -209,8 +209,11 @@ where, and the build/audit results.
      a card's title, description or icon), wrap it in `haxcms-in-place` with its address from
      `HAXCMSInPlaceFields.js`:
      `<haxcms-in-place address="site:description"><span data-in-place-text>${description}</span></haxcms-in-place>`,
-     `page:title:${item.id}` for a card. Wrap a linked title outside its `<a>`. Don't draw
-     edit buttons of the theme's own.
+     `page:title:${item.id}` for a card. The author's name and portrait are
+     `site:authorName` / `site:authorImage`; a page's image is `page:image:${item.id}`. Wrap a
+     linked title outside its `<a>`. Don't draw edit buttons of the theme's own. Check it before
+     the PR: in webcomponents, `node scripts/in-place-values-check.mjs --themes <theme-tag>` opens
+     the theme logged in and lists every value it draws without the wrapper (CI runs the same).
    - Any bespoke geometry called out in the screenshot (e.g. a corner notch/chamfer): implement
      with `clip-path` or a pseudo-element on the content container, using DDD radius/spacing
      tokens for the cut dimensions rather than magic numbers where reasonable.

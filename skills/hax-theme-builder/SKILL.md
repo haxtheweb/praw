@@ -214,7 +214,10 @@ where, and the build/audit results.
      the logo `site:logo`, the license `site:license`; a page's image and tags are
      `page:image:${item.id}` and `page:tags:${item.id}`. Draw an empty value while
      `this.editsInPlace` is true so its "Add ..." prompt shows. Wrap a
-     linked title outside its `<a>`. Don't draw edit buttons of the theme's own. Check it before
+     linked title outside its `<a>`; a card that is one big link drops that link while
+     `this.editsInPlace` is true (title link plus a cover link, as haxor-slevin's post cards).
+     A title drawn only inside a picture (`role="img"`, an animated screen) wraps the picture
+     with `panel` and `.value`. Don't draw edit buttons of the theme's own. Check it before
      the PR: in webcomponents, `node scripts/in-place-values-check.mjs --themes <theme-tag>` opens
      the theme logged in and lists every value it draws without the wrapper (CI runs the same).
    - Any bespoke geometry called out in the screenshot (e.g. a corner notch/chamfer): implement

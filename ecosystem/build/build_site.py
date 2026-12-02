@@ -346,7 +346,7 @@ THEME = {"element": "clean-one", "path": "@haxtheweb/clean-one/clean-one.js", "n
 if ECO_THEME:
     THEME = {"element": "ecosystem-theme", "path": "@haxtheweb/ecosystem-theme/ecosystem-theme.js", "name": "Ecosystem",
              "variables": {"ecosystemSrc": "ecosystem-webs.json",
-                           # no "links": HAXTheWeb, Build now and Web components are in the network bar above
+                           # no "links": HAXTheWeb, Make and Web components are in the network bar above
                            # the home page's greeting: before anything else, that it is all one network
                            "welcome": {"title": "Everything in HAX is connected",
                                        "text": "Every part of HAX, every site in the HAX network and everyone who builds it, in one web. "

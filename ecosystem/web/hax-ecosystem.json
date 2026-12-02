@@ -367,7 +367,7 @@
    "status": "living"
   },
   "deploy": {
-   "desc": "Publish targets for HAX sites: surge, Netlify, Vercel, GitHub Pages, GitLab Pages and Codeberg Pages, as static files, from the CLI or straight from HAXcms in the browser.",
+   "desc": "Publish targets for HAX sites: surge, Netlify, Vercel, GitHub Pages, GitLab Pages and Codeberg Pages, as static files, from the CLI or straight from Make, HAXcms in the browser.",
    "status": "released"
   },
   "ai": {
@@ -3746,7 +3746,7 @@
      ]
     },
     {
-     "caption": "Live sites pick it up: hax.psu.edu, HAXcms in the browser and every site published from HAX.",
+     "caption": "Live sites pick it up: hax.psu.edu, Make and every site published from HAX.",
      "nodes": [
       "haxpsu",
       "browser",

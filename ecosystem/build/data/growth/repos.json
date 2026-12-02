@@ -79,7 +79,7 @@
    "key": "haxcms-browser",
    "repo": "haxtheweb/haxcms-browser",
    "kind": "property",
-   "label": "Build now",
+   "label": "Make",
    "url": "https://browser.hax.cloud",
    "color": "futureLime",
    "purpose": "Use HAX right now in this browser tab. Nothing to install.",

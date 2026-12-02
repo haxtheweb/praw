@@ -323,7 +323,8 @@ Bundled interface skills (version-locked to the CLI, shipped via npm in
   compile step. If you use a TS-authored library, import its prebuilt JS dist
   (e.g. `@vaadin/<c>/<c>.js`, `@shoelace-style/shoelace/dist/components/...`).
 - Use `globalThis`, single quotes, ES modules; prefer functional patterns.
-- **No optional chaining (`?.`)** — the Polymer parser has issues with this syntax.
+- Modern syntax is fine: optional chaining (`?.`) and nullish coalescing (`??`)
+  build and ship as written now that the Polymer build is gone.
 - Components extend `DDDSuper`; HAXcms **themes** extend `HAXCMSLitElement`. After
   editing a theme, rebuild to regenerate `custom-elements.json`.
 - Use DDD design tokens (CSS custom properties) for color/spacing/typography

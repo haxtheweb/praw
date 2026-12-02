@@ -228,11 +228,11 @@ Structure your entries using the templates below. Keep entries concise and searc
 
 ## Build & Workflow
 
-- Title: Example – Avoid optional chaining
-- Date: 2025-09-25
-- Context: Polymer parser incompatibilities
-- Guidance: Don’t use `?.`; refactor to safe checks compatible with our tooling
-- Rationale: Avoids build breaks and runtime surprises
+- Title: Example – Optional chaining allowed (Polymer ban retired)
+- Date: 2026-12-02 (replaces the 2025-09-25 ban)
+- Context: The Polymer build is gone; releases build with esbuild
+- Guidance: Optional chaining (`?.`) and nullish coalescing (`??`) are fine across HAX
+- Rationale: The parser that broke on this syntax is no longer in the toolchain
 - Links: RULES.md (JavaScript Standards)
 - Candidate: No
 - Superseded: 2026-12-02. The Polymer build was replaced by esbuild (https://github.com/haxtheweb/issues/issues/994), which handles `?.` natively at the release target, so the webcomponents rule was retired.

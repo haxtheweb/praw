@@ -26,7 +26,7 @@
    }
   },
   "js": {
-   "desc": "Behavior as plain ES2020+ JavaScript; no TypeScript and no optional chaining in the monorepo.",
+   "desc": "Behavior as plain modern JavaScript; no TypeScript in the monorepo.",
    "links": {
     "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
    }

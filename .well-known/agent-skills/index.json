@@ -169,7 +169,7 @@
       "type": "skill-md",
       "description": "Build a new site importer (a platform-to-HAXcms converter such as Quarto, VitePress, GitBook or OpenStax) end to end: Node and PHP converters, dispatcher, OpenAPI spec, API error codes, client service and chooser card, i18n, and tests. Use when asked to add or change an importer, or to support migrating a new format or CMS into HAX.",
       "url": "hax-importer-dev/SKILL.md",
-      "digest": "sha256:339bba2d5a54515796ef58d130cdab4fd9d0191216a04236573310b41c6d0959"
+      "digest": "sha256:e88932a65bf6001be6de892eb9070b98f3ebd3a9dd115140bb8f55e6cb3e1508"
     },
     {
       "name": "hax-instructional-element",

@@ -38,7 +38,7 @@ Scoped rules for HAX web-component development in the `webcomponents` monorepo (
 ## Component structure & standards
 - **DDD integration**: `import "@haxtheweb/d-d-d/d-d-d.js"`; extend `DDD` directly (never `DDD(LitElement)`); with mixins, `DDD` is the base class (`class MyEl extends SomeMixin(DDD) {}`). Use `ddd-` CSS custom properties for spacing, colors, typography. Use DDD icon-sizing variables for icon height/width.
 - **SimpleColors**: legacy; use only where DDD lacks a needed color shade. Prefer DDD.
-- **JS architecture**: pure JavaScript + LitElement, NO TypeScript. Import pre-compiled `/dist/` for any TS-origin libraries. Single quotes, avoid semicolons, ES modules, `globalThis`; optional chaining (`?.`) is fine now that the Polymer build is gone.
+- **JS architecture**: pure JavaScript + LitElement, NO TypeScript. Import pre-compiled `/dist/` for any TS-origin libraries. Single quotes, avoid semicolons, ES modules, `globalThis`; modern syntax such as optional chaining (`?.`) and nullish coalescing (`??`) is fine now that the Polymer build is gone.
 - **File organization**: `elements/component-name/` with `package.json`, component files, demo. `component-name.js` for the main file. Remove legacy SCSS — use CSS-in-JS.
 - **Documentation**: JSDoc all public methods; document CSS custom properties; include a11y/keyboard notes in README. (Use the `hax-webcomponent-documentation-writer` skill to generate/maintain READMEs from `custom-elements.json` + `haxProperties`.)
 

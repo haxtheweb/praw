@@ -317,7 +317,7 @@ setup_warp_config() {
 - Use single quotes and avoid semicolons where possible
 - Use `globalThis` instead of `window` for global references
 - Import from pre-compiled JavaScript distributions for third-party libraries
-- Never use optional chaining syntax (`?.`) due to Polymer parser issues
+- Modern syntax such as optional chaining (`?.`) and nullish coalescing (`??`) is fine now that the Polymer build is gone
 
 ## Design System
 - Use DDD design system located at `elements/d-d-d` for consistency

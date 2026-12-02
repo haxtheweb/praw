@@ -63,7 +63,7 @@
    }
   },
   "q_lint": {
-   "desc": "Code follows the repo's lint rules, such as no optional chaining or browser alert / confirm / prompt dialogs in webcomponents. Fails the pull request when it fails in create, haxcms-nodejs, webcomponents.",
+   "desc": "Code follows the repo's lint rules, such as no browser alert / confirm / prompt dialogs in webcomponents. Fails the pull request when it fails in create, haxcms-nodejs, webcomponents.",
    "kind": "gate",
    "status": "deployed",
    "links": {

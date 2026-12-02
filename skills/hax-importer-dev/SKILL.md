@@ -139,8 +139,7 @@ Nothing is discovered automatically. Miss one of these and the importer is unrea
 ### haxcms-nodejs
 
 1. New converter `src/systemRoutes/v1/routes/imports/convert<Name>ToSite.js`. CommonJS, `async function
-   convert<Name>ToSite(req, res)`, exports the function and `LIMITS`. **No optional chaining** (`?.`)
-   anywhere; the toolchain does not allow it.
+   convert<Name>ToSite(req, res)`, exports the function and `LIMITS`.
 2. Dispatcher `src/systemRoutes/v1/routes/siteImport.js`: `require`, a `case '<platform>'`, and the
    supported-platforms doc comment.
 3. Spec `src/openapi/system-spec.yaml`: a `/system/api/v1/site/import/<platform>` path with
@@ -272,6 +271,6 @@ A real repository is good for finding gaps, and only for that.
 - [ ] The source's license is resolved with the shared list, unrecognized or non-4.0 licenses are reported
       rather than guessed, and `warnings` carries the notices; both backends match.
 - [ ] The `create` CLI lists the importer (`IMPORT_STRUCTURE_MAP`, help text, man page, README, test), and its PR is open.
-- [ ] No optional chaining in Node; no direct network calls; no code from the source executed.
+- [ ] No direct network calls; no code from the source executed.
 - [ ] No third-party content committed or published.
 - [ ] PRs cross-link and reference the issue; nothing merged.

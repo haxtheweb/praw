@@ -209,8 +209,11 @@ where, and the build/audit results.
      a card's title, description or icon), wrap it in `haxcms-in-place` with its address from
      `HAXCMSInPlaceFields.js`:
      `<haxcms-in-place address="site:description"><span data-in-place-text>${description}</span></haxcms-in-place>`,
-     `page:title:${item.id}` for a card. The author's name and portrait are
-     `site:authorName` / `site:authorImage`; a page's image is `page:image:${item.id}`. Wrap a
+     `page:title:${item.id}` for a card. The author's name, portrait, email and social
+     links are `site:authorName`, `site:authorImage`, `site:authorEmail`, `site:authorSocialLink(2)`;
+     the logo `site:logo`, the license `site:license`; a page's image and tags are
+     `page:image:${item.id}` and `page:tags:${item.id}`. Draw an empty value while
+     `this.editsInPlace` is true so its "Add ..." prompt shows. Wrap a
      linked title outside its `<a>`. Don't draw edit buttons of the theme's own. Check it before
      the PR: in webcomponents, `node scripts/in-place-values-check.mjs --themes <theme-tag>` opens
      the theme logged in and lists every value it draws without the wrapper (CI runs the same).

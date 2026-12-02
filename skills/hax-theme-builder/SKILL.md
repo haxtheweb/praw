@@ -202,6 +202,15 @@ where, and the build/audit results.
      `@media (max-width:800px){:host([edit-mode]){margin:0}}`, copied from
      `polaris-flex-theme`. Without them the ~350px tray margin squeezes a phone page into a
      sliver. Decoration and motion never take space from content or run in edit mode.
+   - In-place values (rule `HAXcms Themes Make the Values They Draw Editable In Place` in
+     RULES.md). Use `site-title`, `site-active-title` and `site-active-media-banner` where the
+     design allows: they already let a logged-in person change the value where it is drawn.
+     Wherever the theme draws a site or page value itself (a hero description, a footer title,
+     a card's title, description or icon), wrap it in `haxcms-in-place` with its address from
+     `HAXCMSInPlaceFields.js`:
+     `<haxcms-in-place address="site:description"><span data-in-place-text>${description}</span></haxcms-in-place>`,
+     `page:title:${item.id}` for a card. Wrap a linked title outside its `<a>`. Don't draw
+     edit buttons of the theme's own.
    - Any bespoke geometry called out in the screenshot (e.g. a corner notch/chamfer): implement
      with `clip-path` or a pseudo-element on the content container, using DDD radius/spacing
      tokens for the cut dimensions rather than magic numbers where reasonable.
@@ -269,6 +278,9 @@ where, and the build/audit results.
   the running site. Empty regions in a fresh theme are expected, not a bug.
 - A "fixed-width" layout still needs a mobile fallback — don't skip the responsive breakpoint
   just because the screenshot shows a wide desktop capture.
+- Prettier breaks a `haxcms-in-place` wrapper inside an `h1`, `p` or `div` onto its own lines,
+  so the parent's `textContent` gains whitespace around the value. It renders the same; tests
+  compare `textContent.trim()`.
 - Screenshot font/color inconsistencies may be incidental capture artifacts — confirm with the
   user in the Q&A step before treating every screenshot color as a hard requirement.
 

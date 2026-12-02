@@ -187,7 +187,7 @@ The sites people meet HAX through are one network, and [`network.json`](network.
 | --- | --- | --- | --- | --- |
 | **HAXTheWeb** | [haxtheweb.org](https://haxtheweb.org) | keystoneYellow | Why HAX is for you, and every way to get it. | The front door. It sends people to try, learn and install. |
 | **PRAW** | [hax.cloud](https://hax.cloud) | original87Pink | The brain of the HAX ecosystem: every person, pillar and project, and how they connect. | PRAW, at hax.cloud, drawn as a web. Every other property takes its stories from here. |
-| **Build now** | [browser.hax.cloud](https://browser.hax.cloud) | futureLime | Use HAX right now in this browser tab. Nothing to install. | The platform itself, live. Install HAX is how you take it with you. |
+| **Make** | [browser.hax.cloud](https://browser.hax.cloud) (make.hax.cloud redirects there) | futureLime | Use HAX right now in this browser tab. Nothing to install. | The platform itself, live. Install HAX is how you take it with you. |
 | **Learn** | [learn.hax.cloud](https://learn.hax.cloud) | skyBlue | Tutorials that teach HAX one flow at a time. | Where people go after trying it, as users and as contributors. |
 | **Lab** | [lab.hax.cloud](https://lab.hax.cloud) | creekTeal | HAX Lab: where students and junior developers learn by shipping real HAX work. | Learn teaches HAX. Lab is where people go to build it with us: onboarding, the lab itself, and the people it launched. |
 | **Web components** | [webcomponents.hax.cloud](https://webcomponents.hax.cloud) | inventOrange | Every HAX element, with live demos and walkthroughs. | The parts every HAX site and editor is built from. |
@@ -204,7 +204,7 @@ Every site in the network carries the same bar, [`hax-network-bar`](https://gith
 
 - **The network bar owns** moving between properties, Merlin, Install HAX, Discord, GitHub, your character and the Future Traveler. Each property is its icon in its color; the one you are on opens into its name. The Future Traveler at its right end remixes through every era he has been to: see [`FUTURE-TRAVELER.md`](../FUTURE-TRAVELER.md).
 - **The site owns** everything under the bar: its header, its links and its controls. It does not repeat the network's links or its own name from the bar.
-- **A full platform** (HAXcms in the browser) uses the bar's compact form and puts its own status and functions in it, because the editor under it already has a character, Merlin and the Future Traveler.
+- **A full platform** (Make, HAXcms in the browser) uses the bar's compact form and puts its own status and functions in it, because the editor under it already has a character, Merlin and the Future Traveler.
 - **Install HAX opens in place** on every site, with a tab per way and its quick steps, and links to haxtheweb.org for the full details.
 
 ### Changing it

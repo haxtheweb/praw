@@ -87,7 +87,7 @@ N("magiclink", desc="One-time login links issued from the CLI (hax site site:log
 N("importers", desc="Every way content gets into HAX: whole sites from WordPress, Drupal, Plone, ELMS:LN, Notion, GitBook, VitePress, Quarto, Pressbooks, OpenStax or any HTML site; a site from one Word, PowerPoint, Excel, PDF or HTML file; and documents, media or links dropped into the page you are writing.", source=L("system-spec.yaml", GH + "/haxcms-nodejs/blob/main/src/openapi/system-spec.yaml"), links={"code": GH + "/haxcms-nodejs/tree/main/src/systemRoutes/v1/routes/imports"}, status="released")
 N("flows", desc="Three paths through HAX in order: how a page loads, how a page is added, and how a site is restructured with the outline designer. Open it and press Play.", always=True)
 N("learnhax", desc="Learn HAX: tutorials, reference and onboarding for the HAX ecosystem, at learn.hax.cloud. This web is meant to fold into it.", source=L("learn.hax.cloud", LEARN), links={"site": LEARN, "repo": GH + "/learn"}, status="living")
-N("deploy", desc="Publish targets for HAX sites: surge, Netlify, Vercel, GitHub Pages, GitLab Pages and Codeberg Pages, as static files, from the CLI or straight from HAXcms in the browser.", status="released")
+N("deploy", desc="Publish targets for HAX sites: surge, Netlify, Vercel, GitHub Pages, GitLab Pages and Codeberg Pages, as static files, from the CLI or straight from Make, HAXcms in the browser.", status="released")
 N("ai", desc="AI features inside HAX: Dave Fusco's AI integration from the AI and HAX grant, and Zach Dodson's AI chat agent.", status="in-progress", year=2025, yearNote="AI arrives inside HAX")
 N("agents", desc="Agent skills for HAX, split between PRAW (community and administration) and create (using HAX). With PRAW's context, closed issues per month rose about 90%, then 211%.", source=L("WINS.md: Agents with context", W["agents"]), links={"repo": GH + "/praw"}, status="released")
 N("mcp", desc="An MCP server so agents can work with HAXcms sites. It connects to the Node.js and PHP backends and the CLI; it is not enabled on HAXiam deployments.", source=L("haxtheweb/haxcms-mcp", GH + "/haxcms-mcp"), links={"repo": GH + "/haxcms-mcp"}, release="git:haxtheweb/haxcms-mcp", status="prerelease")
@@ -486,7 +486,7 @@ STORIES += [
    S("Gates and quality checks run on the pull request: tests, lint, accessibility and security. Nothing merges itself; a person reviews it.", "quality", "testing", "rules", "security"),
    S("The ubiquity build compiles every element into one tested set and writes the registry.", "ubiquity", "components", "registry"),
    S("The release goes out to npm, and on to both backends and the CLI.", "npm", "php", "nodejs", "cli"),
-   S("Live sites pick it up: hax.psu.edu, HAXcms in the browser and every site published from HAX.", "haxpsu", "browser", "deploy"),
+   S("Live sites pick it up: hax.psu.edu, Make and every site published from HAX.", "haxpsu", "browser", "deploy"),
  ]},
  {"id": "learner", "label": "Learn in a HAX course", "kind": "story", "message": "For students: what a course built with HAX gives the person taking it.", "scenes": [
    S("You are a student, and a course built with HAX is in front of you.", "human", "course"),

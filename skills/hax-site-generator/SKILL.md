@@ -12,7 +12,7 @@ metadata:
 
 Build a website that asks a few questions, makes a real HAXcms site in the visitor's browser, and
 opens it in HAX for editing with one click. The finished site goes from the generator's tab to
-browser.hax.cloud's tab with `postMessage`. Nothing passes through a server, and nobody downloads
+the tab of Make (HAX in the browser, at browser.hax.cloud) with `postMessage`. Nothing passes through a server, and nobody downloads
 anything first. The first service built this way is the GeoCities Generator
 (https://geocities-generator.net/, https://github.com/rickmanelius/geocities-haxcms). The
 contract is tracked in https://github.com/haxtheweb/issues/issues/3405.

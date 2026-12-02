@@ -1,6 +1,6 @@
 {
  "meta": {
-  "name": "HAXcms in the browser",
+  "name": "Make: HAXcms in the browser",
   "slug": "haxcms-browser",
   "parent": "main",
   "noTimeline": true,
@@ -259,7 +259,7 @@
    "message": "No install, no server: sign in, keep the site somewhere safe, publish it free.",
    "scenes": [
     {
-     "caption": "Open browser.hax.cloud: HAXcms Node.js runs in the tab.",
+     "caption": "Open Make at browser.hax.cloud: HAXcms Node.js runs in the tab.",
      "nodes": [
       "browser",
       "br_worker",

@@ -68,6 +68,34 @@ It also shows the method. He does not invent from nothing. He takes the great id
 | 32-bit | Flat-shaded polygons |
 | Terminal | Green phosphor and a cursor |
 
+## F.U.T.U.R.E., for fun
+
+His name has a backronym, and it remixes. Each letter of F.U.T.U.R.E. is a word you can swap, and every mix still reads as a sentence. It is for promotional videos, slide decks and social posts: a playful way to say why he is the *Future* Traveler. It is not what the name means. He is called the Future Traveler because he went to the future (see "His story"), so do not put the backronym in product copy, docs or the interface.
+
+Ten lines are the golden set. Use these first.
+
+| Name | F.U.T.U.R.E. |
+| --- | --- |
+| The Original | Fearlessly Unpacking Tomorrow's Ultra Rad Eurekas |
+| The Mission | Forever Unlocking Timeless Ubiquitous Remixable Education |
+| The Backpack | Forever Unpacking Time-Traveled Ubiquitous Radiant Eurekas |
+
+One per pillar, to sit beside the pillar's own phrase:
+
+| Pillar | F.U.T.U.R.E. |
+| --- | --- |
+| Accessible | Fondly Uniting Today's Universal Radiant Experiences |
+| Efficient | Fiercely Unpacking Tiny Ultra Rapid Experiences |
+| Extensible | Fearlessly Unlocking Tomorrow's Unfinished Rad Extensions |
+| Free and open | Freely Unlocking Today's Ubiquitous Rad Education |
+| Platform agnostic | Fearlessly Uniting Timeless Ubiquitous Radiant Experiences |
+| Remixable | Fearlessly Upcycling Time-Traveled Unfinished Remixable Eurekas |
+| Sustainable | Forever Upcycling Tiny Ultra Renewable Experiences |
+
+The rule that keeps every mix a sentence: each letter holds one part of speech. **F** is how (an adverb), the first **U** is the doing (a verb ending in -ing), **T** is whose or what kind, the second **U** and **R** describe, and **E** is the things (a plural or mass noun). The word lists are 5, 4, 5, 4, 5 and 4 long, which reads 545454 and makes 8,000 sentences. The Original's "Ultra Rad" is two letters, U and R, not one word.
+
+Play with it in the remixer, which runs real HAX elements and changes its look as you travel through his eras: [haxtheweb/art, `haxtheweb/future-remix`](https://github.com/haxtheweb/art/tree/main/haxtheweb/future-remix).
+
 ## In the interface
 
 The story is not decoration. It is how the parts of HAX are named.

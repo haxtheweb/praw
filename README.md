@@ -19,7 +19,7 @@ This repository contains:
 - **`VOICE.md`** - How HAX sounds: register, metaphors and signature lines for public writing (draft)
 - **`METAPHORS.md`** - Metaphors and refrains for talks and public copy: the blur, the zoom, the grammar, and lines worth repeating
 - **`WHY.md`** - Why the work matters, in Bryan's words
-- **`FUTURE-TRAVELER.md`** - The story of the Future Traveler, HAX's mascot and logo, and why he is drawn in every era
+- **`FUTURE-TRAVELER.md`** - The story of the Future Traveler, HAX's mascot and logo, why he is drawn in every era, and the F.U.T.U.R.E. backronym for promos
 - **`PLEDGES.md`** - The community pledges: accessibility and empowerment, environmental impact, performance is access
 - **`WINS.md`** - Sourced stories that prove the worldview works (draft)
 - **`visuals/`** - Impact visuals (SIIP timeline, issue velocity) with alt text

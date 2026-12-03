@@ -48,7 +48,7 @@ def fetch(key):
         return key, None
 # repos this session's GitHub API can't read: use a local clone's history instead
 LOCAL = {"haxtheweb/hax-schema": "hs", "haxtheweb/json-outline-schema": "josrepo", "haxtheweb/haxcms-mcp": "mcprepo", "haxtheweb/learn": "learnrepo"}
-for r in ["haxtheweb/hax11ty", "haxtheweb/haxiam", "haxtheweb/haxcms-plugin-examples", "elmsln/elmsln", "btopro/edtechjoker"]: LOCAL[r] = "gitlog/" + r.replace("/", "_")
+for r in ["haxtheweb/hax11ty", "haxtheweb/haxiam", "haxtheweb/haxcms-plugins", "elmsln/elmsln", "btopro/edtechjoker"]: LOCAL[r] = "gitlog/" + r.replace("/", "_")
 def local(key):
     r, p = key.split("|", 1); d = LOCAL.get(r)
     if not d or not os.path.isdir(d): return None

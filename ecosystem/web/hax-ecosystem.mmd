@@ -83,6 +83,8 @@ flowchart TB
     jos[("JSON Outline Schema")]
     haxschema[("HAXSchema")]
     appstore[("App Store schema")]
+    waypointspec[("Waypoint spec")]
+    kitspec[("Kit spec")]
     oerschema[("OER Schema")]
     openapi[("OpenAPI")]
     xapi[("xAPI statements")]
@@ -271,6 +273,11 @@ flowchart TB
   contracts -.->|gathers| jos
   contracts -.->|gathers| haxschema
   contracts -.->|gathers| appstore
+  contracts -.->|gathers| waypointspec
+  contracts -.->|gathers| kitspec
+  waypointspec -.->|describes destinations for| deploy
+  waypointspec -.->|says where sites go from| browser
+  kitspec -.->|describes Kits for| dashboard
   contracts -.->|gathers| oerschema
   contracts -.->|gathers| openapi
   contracts -.->|gathers| xapi
@@ -806,6 +813,8 @@ flowchart TB
   %%@ node jos icon=hax:outline-designer-indent color=opportunityGreen motion=nudge web=jos
   %%@ node haxschema icon=hax:select-element color=slateGray motion=pop web=haxschema
   %%@ node appstore icon=hax:apps color=pughBlue motion=pop web=appstore
+  %%@ node waypointspec icon=icons:dns color=pughBlue motion=nudge
+  %%@ node kitspec icon=icons:build color=roarGolden motion=pop
   %%@ node oerschema icon=hax:oerschema color=athertonViolet motion=beat web=oerschema
   %%@ node openapi icon=hax:code-json color=forestGreen motion=nudge web=openapi
   %%@ node xapi icon=hax:clipboard-pulse color=roarGolden motion=beat web=xapi

@@ -482,13 +482,13 @@
    "version": "26.8.0"
   },
   "plugins": {
-   "desc": "A plugin architecture in progress: spec and examples in haxcms-plugin-examples, while core keeps the evolving baseline (SEO, accessibility, sitemaps).",
+   "desc": "A plugin architecture in progress: spec and plugins in haxcms-plugins, while core keeps the evolving baseline (SEO, accessibility, sitemaps).",
    "source": {
     "label": "haxtheweb/issues #3176",
     "url": "https://github.com/haxtheweb/issues/issues/3176"
    },
    "links": {
-    "repo": "https://github.com/haxtheweb/haxcms-plugin-examples",
+    "repo": "https://github.com/haxtheweb/haxcms-plugins",
     "issue": "https://github.com/haxtheweb/issues/issues/3176"
    },
    "status": "in-progress"
@@ -664,6 +664,24 @@
     "label": "haxtheweb.org: HAX app store",
     "url": "https://haxtheweb.org"
    }
+  },
+  "waypointspec": {
+   "desc": "The Waypoint spec: JSON schemas for any place a HAX site can go, whether it signs people in, stores a copy (beam) or publishes it live (launch), so anyone can run their own and any HAX can connect to it.",
+   "links": {
+    "repo": "https://github.com/haxtheweb/waypoint-schema",
+    "npm": "https://www.npmjs.com/package/@haxtheweb/waypoint-schema"
+   },
+   "release": "npm:@haxtheweb/waypoint-schema",
+   "status": "in-progress"
+  },
+  "kitspec": {
+   "desc": "The Kit spec: JSON schemas for Kit suppliers, the places that offer Kits to start a site from, and the Open in HAX handoff that brings a built site into HAX.",
+   "links": {
+    "repo": "https://github.com/haxtheweb/kit-schema",
+    "npm": "https://www.npmjs.com/package/@haxtheweb/kit-schema"
+   },
+   "release": "npm:@haxtheweb/kit-schema",
+   "status": "in-progress"
   },
   "oerschema": {
    "desc": "Metadata for open educational resources, kept with the content so it can be found, credited and remixed. Authored by Michael Collins.",

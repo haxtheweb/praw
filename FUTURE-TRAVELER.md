@@ -50,23 +50,36 @@ It also shows the method. He does not invent from nothing. He takes the great id
 ### Where to see it
 
 - **The posters.** HAX's posters tell the story of the seven pillars once per era: steam age, modern marvel, roaring twenties, rainbow, corporate, cyberpunk, early web, the consoles and the World of Tomorrow, one poster to a pillar. They are in [haxtheweb/art](https://github.com/haxtheweb/art/tree/main/haxtheweb/posters).
-- **The network bar.** At the right end of the bar on every HAX site, hover him and he tears through every era he has been to, then comes home to today. Click to remix: he stays in the era you chose. The eras are drawn in [`hax-future-traveler.js`](https://github.com/haxtheweb/webcomponents/blob/master/elements/hax-network-bar/lib/hax-future-traveler.js), one for each poster style, with the World of Tomorrow in every pillar's color. The same icons are kept as files to use anywhere, SVG and PNG, in [haxtheweb/art](https://github.com/haxtheweb/art/tree/main/future-traveler-eras).
+- **The network bar.** At the right end of the bar on every HAX site, hover him today and he remixes the eras a block at a time, then lands back on today with Eureka! lit; hover him in any other era and he plays that era's motion. Click to remix: he stays in the era you chose. The eras are drawn in [`hax-future-traveler.js`](https://github.com/haxtheweb/webcomponents/blob/master/elements/hax-network-bar/lib/hax-future-traveler.js), and each one's full record is in [`hax-future-traveler-registry.js`](https://github.com/haxtheweb/webcomponents/blob/master/elements/hax-network-bar/lib/hax-future-traveler-registry.js). The same icons are kept as files to use anywhere, SVG and PNG, with a PDF write-up, in [haxtheweb/art](https://github.com/haxtheweb/art/tree/main/future-traveler-eras), and every era has its own page to play and hear it on [art.hax.cloud](https://art.hax.cloud/future-traveler-eras).
 - **The 36 variants.** He has been a paper cut, a sticker, a pixel sprite and plenty more, in [haxtheweb/art](https://github.com/haxtheweb/art/tree/main/future-traveler).
 
-| Era | Drawn after |
-| --- | --- |
-| Today | The icon as it ships, `hax:future-traveler` |
-| 1880s steam age | A sepia engraving with brass gears |
-| 1900s modern marvel | Art nouveau in cream, teal and gold |
-| 1920s roaring twenties | Black and gold deco with a sunburst |
-| 1960s world of tomorrow | A travel poster, in the color of any one pillar |
-| 1970s rainbow | One warm arch inside another |
-| 1980s corporate | Built from stripes |
-| 1980s cyberpunk | Nothing but neon |
-| Handheld | Twelve pixels square, four greens |
-| 1990s early web | A rainbow fill and a hard drop shadow |
-| 32-bit | Flat-shaded polygons |
-| Terminal | Green phosphor and a cursor |
+Every era keeps the era contract ([haxtheweb/issues#3462](https://github.com/haxtheweb/issues/issues/3462); the rule in `RULES.md`): it names the pillar it stands on and its leap in how people share ideas, its callbacks are things people gathered around, and it has its own sounds, goggles tint and cheat code. From cave walls to the future we build:
+
+| Era | Pillar | Leap | What it says |
+| --- | --- | --- | --- |
+| [Cave walls](https://art.hax.cloud/era-cave) | Sustainable | Record | The first idea that outlived its maker. |
+| [Egypt](https://art.hax.cloud/era-egypt) | Platform agnostic | Carry | Ideas that travel. |
+| [Phoenicia](https://art.hax.cloud/era-phoenicia) | Accessible | Standardize | Letters anyone can learn. |
+| [Rome](https://art.hax.cloud/era-rome) | Ubiquity | Connect | All roads carry ideas. |
+| [Scholars and scribes](https://art.hax.cloud/era-scribes) | Free and open | Preserve | Save it, translate it, pass it on. |
+| [Printing press](https://art.hax.cloud/era-press) | Efficient | Copy | Set it once, share it with everyone. |
+| [Renaissance](https://art.hax.cloud/era-renaissance) | Remixable | Imagine | Sketch it before it's possible. |
+| [1880s steam age](https://art.hax.cloud/era-steam) | Extensible | Mechanize | Build it from parts. |
+| [1900s modern marvel](https://art.hax.cloud/era-nouveau) | Ubiquity | Connect | Ideas at the speed of a wire. |
+| [1920s roaring twenties](https://art.hax.cloud/era-deco) | Accessible | Broadcast | One voice, every living room. |
+| [1940s home front](https://art.hax.cloud/era-wartime) | Sustainable | Compute | We saw the worst of us and chose to rebuild together. |
+| [1960s world of tomorrow](https://art.hax.cloud/era-tomorrow) | All | Broadcast | The whole world watched at once. |
+| [1970s rainbow](https://art.hax.cloud/era-rainbow) | Remixable | Express | Everybody on the floor. |
+| [1980s home computer](https://art.hax.cloud/era-stripes) | Free and open | Personalize | Built in a garage. |
+| [1980s cyberpunk](https://art.hax.cloud/era-neon) | Ubiquity | Imagine | We imagined the network before we built it. |
+| [Handheld, four greens](https://art.hax.cloud/era-handheld) | Platform agnostic | Carry | Take it with you. Link up with a friend. |
+| [1990s Gen X](https://art.hax.cloud/era-genx) | Remixable | Express | Some things are worth saving. |
+| [1990s early web](https://art.hax.cloud/era-web) | Free and open | Network | Everyone gets a page. |
+| [32-bit polygons](https://art.hax.cloud/era-polygon) | Extensible | Connect | Four controllers, one couch. |
+| [1999 terminal](https://art.hax.cloud/era-terminal) | Free and open | Imagine | See the code behind the world. |
+| [2000s web cartoon](https://art.hax.cloud/era-flash) | Efficient | Personalize | One person, one cartoon, the whole internet. |
+| [Today](https://art.hax.cloud/era-now) | All | Network | Dream it, remix it, have it, share it. |
+| [The future we build](https://art.hax.cloud/era-future) | All | Co-construct | We will build a better tomorrow. |
 
 ## F.U.T.U.R.E., for fun
 
@@ -113,6 +126,6 @@ The story is not decoration. It is how the parts of HAX are named.
 - **Short form is the goggles.** When there is no room for all of him, draw the two lenses. Do not use a lightbulb alone to stand for HAX: a bulb by itself means "tip" everywhere else.
 - **He sits top right.** In every HAX interface he is in the top right corner. He represents HAX there.
 - **Playful, never snarky.** He is fun, a bit silly, and on a mission to bring the rest of us along.
-- **A new era is welcome.** Draw him the way a time or a movement would have, goggles and lamp included. Add it to the eras file and to the art repo, and say which era it is.
+- **A new era is welcome.** Draw him the way a time or a movement would have, goggles and lamp included, and give it what the era contract asks: a pillar, a leap, where people gathered, its sounds and a cheat code. Add it in code first (see the era contract rule in `RULES.md`), then export it to the art repo.
 
 *WE ARE… HAXTheWeb.*

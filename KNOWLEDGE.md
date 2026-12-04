@@ -50,6 +50,15 @@ Structure your entries using the templates below. Keep entries concise and searc
 - Candidate: No
 - Decision: kept as a guide, not a rule (2026-10-20)
 
+- Title: Remembered settings: one registry, one shape
+- Date: 2026-12-04
+- Context: haxtheweb/issues#3454 moved every per-browser HAX setting (about 35, from dark mode to goggles panel positions) out of element-owned localStorage keys into the user-scaffold profile. They had grown with three naming styles, duplicate copies of one choice (dark mode and sound each lived in several places, transcript placement in two elements) and no record of what a value may be.
+- Guidance: Register a setting in `HAX_PREFERENCES` with key, group, sync, default and schema before any element writes it; reuse a system key when another element already stores the same meaning; list old keys in `legacy`. Pick `device` when the value only makes sense on this screen or names other people. A `null` default means "no choice yet" and lets an element tell "never chose" from "chose off" (dark mode follows the system until the person picks).
+- Rationale: One registry with a declared shape lets Settings on this browser list and clear everything a person has chosen, lets two elements agree on one choice, and gives a backend what it needs to keep a person's settings across devices later (only `sync: "person"`, checked against the same schema) without mixing them into xAPI, which stays the record of what someone did.
+- Links: `webcomponents/elements/utils/lib/user-preferences.js`; https://github.com/haxtheweb/webcomponents/pull/1727; https://github.com/haxtheweb/issues/issues/3454
+- Candidate: No
+- Promoted: rule `ad11e31e-bccf-4569-b61c-c89e6635b6d2` in RULES.md
+
 - Title: User-scaffold — foundational adaptive UX infrastructure
 - Date: 2026-05-07
 - Context: Understanding the current state and future vision of user-scaffold

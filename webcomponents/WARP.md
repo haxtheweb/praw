@@ -58,7 +58,8 @@ Scoped rules for HAX web-component development in the `webcomponents` monorepo (
 Apply OER Schema metadata; include pedagogically meaningful defaults; structure content to support learning objectives; consider a11y from an equity perspective.
 
 - **Stores**: `HAXStore` owns editor state, `haxcms-site-store` owns site state; only `haxcms-site-editor-ui` bridges them (rule `d513754d…`).
-- **Adaptive state**: remembered/adaptive user state goes through `user-scaffold` (`ltMemory` persistent, `stMemory` session, honor `active`) (rule `01ed665f…`).
+- **Adaptive state**: adaptive user state goes through `user-scaffold` (`stMemory` session, honor `active`) (rule `01ed665f…`); remembered settings follow the next rule.
+- **Remembered settings** (`ad11e31e-bccf-4569-b61c-c89e6635b6d2`): register every setting in `HAX_PREFERENCES` (`@haxtheweb/utils/lib/user-preferences.js`) with key `<tag-or-system>.<camelCase>`, group, sync (`person` | `device`), default and schema; read/write only through that module; one system key per shared meaning; old keys in `legacy`; never a setting in xAPI.
 
 ---
 *Scoped to webcomponents. Full rule registry + IDs: `RULES.md`. Always-on global rules (no ubiquity, no build prompts, AI guardrails, etc.) apply in addition.*

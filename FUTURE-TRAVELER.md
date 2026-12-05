@@ -12,7 +12,7 @@ On the way he stopped in every era there has been. He did not go to look. He wen
 
 So the pack holds all of it: everything people have ever known and made. That is what he works with. Tell him your idea and he remixes all of human knowledge and creativity to bring it to life.
 
-Then he hands it to you, and it is yours. Forever. Not rented, not locked in someone else's system, not gone when a company changes its mind. You own what you make.
+Then he hands it to you, and it is yours. Forever. Not rented, not locked in someone else's system, not gone when a company changes its mind. You own what you make. And it can outlast you, the way the first painting on a cave wall outlived the hand that made it.
 
 That is HAX. With the right tools, you can build anything.
 

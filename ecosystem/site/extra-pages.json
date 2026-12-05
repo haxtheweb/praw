@@ -13,5 +13,10 @@
     "slug": "growth",
     "title": "Growth",
     "description": "Watch HAX grow over time and see what its reuse saves: themes, elements, platforms and the people who built them, with what each costs a visitor to load."
+  },
+  {
+    "slug": "developers",
+    "title": "Developers",
+    "description": "Everything for building with HAX: the CLI, the site API, MCP and WebMCP, agent skills, datasets and how to contribute. Free and open source, no keys needed."
   }
 ]

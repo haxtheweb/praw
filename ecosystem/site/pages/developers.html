@@ -1,0 +1,42 @@
+<p>HAX is free and open source, all of it, under Apache-2.0. There are no keys to request, no account to make and no sales call. Everything on this page is what we use ourselves to build HAX, so it is the same door for you, your students and your agents.</p>
+<h2>Make something</h2>
+<p>Install the HAX CLI once (it needs Node.js), then make a site or an element:</p>
+<code-sample type="html" copy-clipboard-button>
+<template preserve-content="preserve-content">npm install --global @haxtheweb/create
+hax site my-site --y --no-i
+cd my-site &amp;&amp; hax serve</template>
+</code-sample>
+<ul>
+  <li><code>hax webcomponent my-element --y</code> makes a Lit web component with the DDD design system, translations and accessibility checks wired in.</li>
+  <li><code>hax audit</code> checks an element against the design system; <code>hax audit all</code> adds the HAX schema and translation checks.</li>
+  <li><code>hax list --format json</code> describes every command, action and option, for scripts and agents.</li>
+  <li>The CLI's source and its full command list: <a href="https://github.com/haxtheweb/create">haxtheweb/create</a>.</li>
+</ul>
+<p>No install: <a href="https://browser.hax.cloud">Make</a> builds whole sites in the browser, and the <a href="/magic-script">magic script</a> puts any HAX element on any page with two lines.</p>
+<h2>Build with</h2>
+<ul>
+  <li><a href="https://webcomponents.hax.cloud"><strong>Web components</strong></a>: every element and theme with a live demo, its properties, slots and events, and the DDD design system.</li>
+  <li><a href="https://www.npmjs.com/org/haxtheweb"><strong>npm</strong></a>: every element, HAXcms on Node.js and the CLI are published under <code>@haxtheweb</code>.</li>
+  <li><a href="https://github.com/haxtheweb/haxcms-nodejs"><strong>HAXcms on Node.js</strong></a> and <a href="https://github.com/haxtheweb/haxcms-php"><strong>HAXcms on PHP</strong></a>: the two backends keep the same API, held to it by the same tests.</li>
+</ul>
+<h2>Connect to a HAX site</h2>
+<ul>
+  <li><strong>Site API.</strong> Every running HAXcms site describes its own API at <code>x/api/openapi.json</code>; add <code>?profile=public</code> for what anyone can read without logging in (pages, outline, search). The spec lives in <a href="https://github.com/haxtheweb/haxcms-nodejs/blob/main/src/openapi/site-spec.yaml">haxcms-nodejs</a>.</li>
+  <li><strong>MCP.</strong> <a href="https://github.com/haxtheweb/haxcms-mcp">haxcms-mcp</a> connects an AI agent to a HAX site (pre-release).</li>
+  <li><strong>WebMCP.</strong> HAX sites register read-only tools (search the site, read a page, see what may be remixed) for agents in the visitor's browser.</li>
+  <li><strong>Files any agent can read.</strong> Every published HAX site has <code>llms.txt</code>, a markdown copy of each page, <code>site.json</code> (its outline as JSON Outline Schema), a sitemap and feeds. Portable by design: the files are the site.</li>
+</ul>
+<h2>For agents</h2>
+<ul>
+  <li><a href="https://github.com/haxtheweb/praw"><strong>PRAW</strong></a> holds HAX's rules, skills and worldview. Point an agent at it and what it builds stays something a person can open and edit. Machine-readable index: <a href="https://raw.githubusercontent.com/haxtheweb/praw/main/llms.txt">llms.txt</a>.</li>
+  <li><strong>Agent skills.</strong> <code>hax skills install --all</code> installs the CLI's skills for any agent; this site lists PRAW's at <a href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/</a>.</li>
+  <li><a href="/data/"><strong>Datasets</strong></a>: the ecosystem webs behind this site as JSON you can query.</li>
+</ul>
+<h2>Help build it</h2>
+<ul>
+  <li><a href="https://github.com/haxtheweb/issues"><strong>One issue queue</strong></a> for the whole ecosystem. Bugs, ideas and questions all go there.</li>
+  <li><a href="https://lab.hax.cloud"><strong>HAX Lab</strong></a> is the contributor onboarding course: how students go from first commit to shipping in HAX.</li>
+  <li><a href="https://learn.hax.cloud"><strong>Learn</strong></a> has the tutorials for people making sites.</li>
+  <li><a href="https://discord.gg/aCGxmRHEJP"><strong>Discord</strong></a> is where the community talks.</li>
+</ul>
+<p>The people who use it build it. Bring a bug, an idea or a student project.</p>

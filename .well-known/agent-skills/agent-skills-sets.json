@@ -38,5 +38,18 @@
       "hax-instructional-events-audit",
       "hax-multimedia-principles-audit"
     ]
+  },
+  "webcomponents": {
+    "description": "Skills shipped with the webcomponents component gallery (webcomponents.hax.cloud), for an agent building, styling, translating, demoing or auditing HAX web components and themes. The element scaffolding skill (hax-webcomponent-dev) ships with the HAX CLI, not from praw.",
+    "skills": [
+      "hax-design-system",
+      "hax-design-system-sync",
+      "hax-a11y-audit",
+      "hax-i18n-translate",
+      "hax-element-demo",
+      "hax-instructional-element",
+      "hax-pattern-library-audit",
+      "hax-theme-builder"
+    ]
   }
 }

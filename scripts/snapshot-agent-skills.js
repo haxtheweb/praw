@@ -4,8 +4,10 @@
  * .well-known/agent-skills/ directory, for the ubiquity build.
  *
  * Usage: node scripts/snapshot-agent-skills.js <setName> <destDir>
- *   <setName>  "site" (curated skills -> per-site boilerplate) or
- *              "system" (superset -> nodejs/php deployment roots);
+ *   <setName>  "site" (curated skills -> per-site boilerplate),
+ *              "system" (superset -> nodejs/php deployment roots) or
+ *              "webcomponents" (element and theme development -> the
+ *              webcomponents component gallery);
  *              the lists live in agent-skills-sets.json
  *   <destDir>  absolute target directory, e.g.
  *              ~/haxtheweb/haxcms-nodejs/src/boilerplate/site/.well-known/agent-skills
@@ -72,8 +74,9 @@ const destDir = process.argv[3];
 if (!setName || !destDir) {
   die('usage: node scripts/snapshot-agent-skills.js <setName> <destDir>');
 }
-if (setName !== 'site' && setName !== 'system') {
-  die('unknown set "' + setName + '" (expected "site" or "system")');
+const KNOWN_SETS = ['site', 'system', 'webcomponents'];
+if (KNOWN_SETS.indexOf(setName) === -1) {
+  die('unknown set "' + setName + '" (expected ' + KNOWN_SETS.map(function (n) { return '"' + n + '"'; }).join(', ') + ')');
 }
 const destAbs = path.resolve(destDir.replace(/^~(?=[/\\]|$)/, function (m) { return process.env.HOME; }));
 

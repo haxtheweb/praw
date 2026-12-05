@@ -138,7 +138,7 @@ def add(key, title, parent, slugpath, desc="", order=0):
     items.append({"id": i, "indent": 0, "location": f"pages/{i}/index.html", "slug": slugpath, "order": order, "parent": parent,
                   "title": title, "description": desc[:200], "metadata": {"created": int(time.time()), "updated": int(time.time()), "published": True}, "_key": key})
     return i
-web_slug, used, legacy = {}, set(), {}  # legacy: {label path: item id}, the paths tiles had before addresses
+web_slug, used = {}, set()
 def unique(path):
     p, n = path, 2
     while p in used: p, n = f"{path}-{n}", n + 1
@@ -189,10 +189,8 @@ for w, _ in order:
         sub = W["meta"].get(nid, {}).get("web")
         if sub and sub in WEBS and opens.get(sub) == (w, nid): page_of[(w, nid)] = page_of[("web", sub)]; continue
         if t["group"] == W["groups"][0]: page_of[(w, nid)] = page_of[("web", w)]; continue  # the hub (first group) is the web's own page
-        base = web_slug[w] or "ecosystem"
         key = f"tile:{w}:{nid}"
         page_of[(w, nid)] = add(key, t["label"], page_of[("web", w)], unique("stories/" + address(key)), W["data"]["nodes"].get(nid, {}).get("desc", ""), n)
-        legacy[unique(base + "/" + slug(t["label"]))] = page_of[(w, nid)]
         n += 1
 # a tile drawn as a portal in another web gets its own page there too, so every tile anyone selects has a link to
 # share: Arts and Architecture in the hax.psu.edu web (its 38 courses) is a different story from Arts and Architecture
@@ -442,13 +440,4 @@ except (OSError, ValueError, KeyError):
 json.dump(bundle, open(os.path.join(OUT, "ecosystem-webs.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 # a slug index: every page's path by its key
 json.dump({it["_key"]: it["slug"] for it in items}, open(os.path.join(OUT, "slugs.json"), "w"), indent=0, sort_keys=True)
-# the label paths tiles had before addresses: each a small page that forwards to the tile's address and names it
-# as canonical, so links and search results from before keep working
-for path, i in legacy.items():
-    to, title = E(href(i), quote=True), E(by_id[i]["title"])
-    os.makedirs(os.path.join(OUT, path), exist_ok=True)
-    open(os.path.join(OUT, path, "index.html"), "w").write(
-        f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n'
-        f'<link rel="canonical" href="https://hax.cloud{to}">\n<meta name="robots" content="noindex">\n'
-        f'<meta http-equiv="refresh" content="0; url={to}">\n</head>\n<body>\n<p><a href="{to}">{title}</a></p>\n</body>\n</html>\n')
-print(len([k for k in page_of if k[0] == "web"]), "webs;", len(items), "pages;", sum(1 for i in items if i["parent"] == tours_root), "tours;", len(legacy), "label paths forwarded")
+print(len([k for k in page_of if k[0] == "web"]), "webs;", len(items), "pages;", sum(1 for i in items if i["parent"] == tours_root), "tours")

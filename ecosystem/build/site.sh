@@ -62,6 +62,10 @@ rm -rf "$OUT/docker" "$OUT/Dockerfile" "$OUT/index.php" "$OUT/config.php" "$OUT/
   "$OUT/netlify.toml" "$OUT/.hax-static-build"
 # llms.txt was just regenerated: point agents at the datasets
 cat "$OUT/data/llms-section.md" >> "$OUT/llms.txt" && rm "$OUT/data/llms-section.md"
+# HAX's specs (JSON Outline Schema, the HAXcms API, Waypoint, Kit) at stable, versioned addresses under
+# schemas/, copied unchanged from each spec's own repository at every release (https://github.com/haxtheweb/issues/issues/3473)
+python3 -I "$ROOT/ecosystem/build/build_specs.py" "$OUT"
+printf '\n## Specs\n\n- [HAX specs at stable, versioned addresses](https://hax.cloud/schemas/index.json): JSON Outline Schema, the HAXcms API (OpenAPI), Waypoint and Kit. A versioned address never changes; latest/ follows the newest release.\n' >> "$OUT/llms.txt"
 
 # build/: the compiled front end, shipped with the site. The magic script finds ./build/ and loads from it,
 # so nothing comes from cdn.hax.cloud; the registry files sit at the top of the site where HAXcms looks.

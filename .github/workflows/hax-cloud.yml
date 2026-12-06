@@ -48,6 +48,11 @@ jobs:
         run: |
           python3 -I ecosystem/test/recent-check.py
           test -f _site/recent.json && test -f _site/recent/index.html
+      - name: Check the specs
+        # the step's own cases (no network), then that the build published the index and each spec's latest files
+        run: |
+          python3 -I ecosystem/test/specs-check.py
+          python3 -I -c "import json, os; d = json.load(open('_site/schemas/index.json')); assert {s['id'] for s in d['specs']} == {'jos', 'haxcms-api', 'waypoint', 'kit'}; [os.stat('_site' + f) for s in d['specs'] for f in s['latest']['files']]; print(len(d['specs']), 'specs published')"
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:

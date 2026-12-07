@@ -1,6 +1,6 @@
 # KNOWLEDGE LOG
 
-This document records emergent knowledge, decisions, conventions, and lessons learned while working across the HAX ecosystem. Use this to capture context that doesn’t fit formal rules yet, or to explain the rationale behind rules.
+This document records emergent knowledge, decisions, conventions, and lessons learned while working across the HAX ecosystem. It is HAX's decision record: each entry says what was decided, why, and (where known) which options were rejected. Use this to capture context that doesn’t fit formal rules yet, or to explain the rationale behind rules.
 
 Structure your entries using the templates below. Keep entries concise and searchable. When a knowledge item stabilizes into a repeatable rule, promote it into RULES.md and link back here.
 
@@ -110,6 +110,18 @@ Structure your entries using the templates below. Keep entries concise and searc
 
 ## Strategic Direction & Adoption
 
+- Title: HAX stays evergreen; long-term support comes from providers
+- Date: 2026-12-06
+- Context: Deciding a support policy for adopters (Stewardship roadmap, https://github.com/haxtheweb/issues/issues/3470).
+- Guidance:
+  - Content made since about 2020 keeps working forever; that promise covers the front-end API of authorable elements.
+  - The project supports only the latest release. Calendar versions (year.month) use the patch number as the fixes-only channel.
+  - The public CDN stays versionless and always serves the latest build; optional frozen paths are for people who must lock for a semester and give up automatic fixes.
+  - Long-term support contracts for self-hosted backends come from service providers, backed by the project's patch releases, security advisories and a backport path.
+- Rationale: Content is what people can't afford to lose, and it never breaks, so the project can keep moving forward while providers absorb the semester freezes and validation cycles institutions need. Rejected: project-run LTS lines, and a versioned CDN by default.
+- Links: https://github.com/haxtheweb/issues/issues/3469, https://github.com/haxtheweb/issues/issues/3470
+- Candidate: No
+
 - Title: HAX adoption gaps — strategy lives in the issue queue
 - Date: 2026-10-20
 - Context: A 2026-05-07 entry ranked ten adoption, community and developer-experience gaps. That is roadmap, not a technical decision, so it moved to the issue queue.
@@ -175,6 +187,54 @@ Structure your entries using the templates below. Keep entries concise and searc
 - Promoted: rule `40983ddf-40b7-4a5e-a600-8f9fcb58da83` in RULES.md
 
 ## HAXcms
+
+- Title: Page locks guard a person's edits, not the outline
+- Date: 2026-12-06
+- Context: Deciding what a page lock blocks across haxcms-nodejs, haxcms-php and the CLI (parity work, https://github.com/haxtheweb/issues/issues/3292).
+- Guidance:
+  - A lock guards a person's edits to a page's title, metadata and content in the UI.
+  - A bulk save (`saveOutline`) may still move a locked page (its slug and updated date follow) and may delete it, but keeps its title and content.
+  - Single-page moves and deletes of a locked page are refused with 423.
+- Rationale: The lock protects what someone wrote, while the outline designer stays able to restructure a whole site in one save. Rejected: a pure lock that blocks every operation, which would make bulk outline saves fail on any site with a locked page.
+- Links: https://github.com/haxtheweb/issues/issues/3292, `haxcms/WARP.md`
+- Candidate: No
+
+- Title: One slug rule, and slugs change only when they have to
+- Date: 2026-12-06
+- Context: Slugs, titles and file names differed between the backends and the CLI.
+- Guidance:
+  - The canonical slug rule is haxcms-php's: keep Unicode letters, trim leading and trailing separators. Both backends and the CLI follow it.
+  - An outline save regenerates a page's slug only when its title or parent changes, so untouched pages keep hand-set slugs.
+  - When a parent is deleted, its children move up one level into its place and their slugs are recomputed for where they land.
+  - Page titles are trimmed everywhere; a null or blank title becomes the default new page title ("New page").
+  - In uploaded file names, spaces become dashes (haxcms-nodejs's rule; haxcms-php changed to match).
+- Rationale: Identical operations must produce identical sites on every surface (minus uuids and timing), and URLs people have shared should not move unless the page itself moved or was renamed. Rejected: regenerating every slug on each outline save.
+- Links: https://github.com/haxtheweb/issues/issues/3292
+- Candidate: No
+
+- Title: Deleted pages go to a trash folder that is not served
+- Date: 2026-12-06
+- Context: Deleted pages were either left in `pages/` or removed for good.
+- Guidance: Move a deleted page to a trash folder outside the served site root, CMS-style; the working location is `_config/trash/<site-id>/`, next to `_config/tmp`. Restore copies the page back to its previous place without reverting git commits. Needs a UI to view and restore trash items, and new endpoints in both OpenAPI specs.
+- Rationale: Deleting should be recoverable without exposing deleted content to visitors. Rejected: leaving deleted pages in `pages/` (still reachable) and hard deletes (not recoverable).
+- Links: `haxcms/WARP.md` (both backends and both specs change together)
+- Candidate: No
+
+- Title: Page body saves filter platform elements; imports use the allow-list
+- Date: 2026-12-06
+- Context: How strictly page content is sanitized on save and on import.
+- Guidance: On a page content save, filter out only the HAX platform elements that could break operations; there is no strict allowed-tag list on every save. Content imports may only bring in tags from the list of what can appear in a page body.
+- Rationale: Authors keep everything the editor can produce, while saves cannot smuggle in elements that break the system, and imported content from outside is held to the stricter list. Rejected: a strict allow-list on every save, and a script CSP on haxcms-php site pages.
+- Links: RULES.md (HAX-capable content rules)
+- Candidate: No
+
+- Title: Site menu depth cap is 10 levels
+- Date: 2026-12-06
+- Context: The outline allowed 5 levels of nesting.
+- Guidance: Cap site menu depth at 10 levels. A page with no menu row gets Outline Actions offered on the page itself.
+- Rationale: Drupal allowed 9; a cap around 10 only exists to stop unlimited nesting, not to shape how people structure sites. Rejected: unlimited nesting.
+- Links: https://github.com/haxtheweb/issues/issues/3292
+- Candidate: No
 
 - Title: Example – Keep metadata.site.name aligned
 - Date: 2025-09-25

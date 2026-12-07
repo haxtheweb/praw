@@ -102,7 +102,6 @@ flowchart TB
     textbook(["Open textbook"])
     cd101(["Customer Discovery 101"])
     dbf(["Digital Beaumont and Fletcher"])
-    jukebox(["The Jukebox, INART 116"])
     flourish(["Learn to Flourish Hub"])
   end
   subgraph orgs ["Organizations and ecosystems"]
@@ -355,7 +354,6 @@ flowchart TB
   textbook ==>|keeps it| open
   cd101 ==>|keeps it| accessible
   dbf ==>|keeps it| open
-  jukebox ==>|keeps it| remixable
   flourish ==>|keeps it| open
   gatech ==>|keeps it| sustainable
   php ==>|keeps it| agnostic
@@ -533,8 +531,6 @@ flowchart TB
   cd101 --o|is run by| psu
   dbf -->|is an example of| textbook
   dbf --o|is published through| libraries
-  jukebox -->|is an example of| course
-  jukebox --o|is taught in| aa
   wins -->|records a win for| cd101
   wins -->|records a win for| dbf
   %% Learn to Flourish Hub (WINS.md): HHD's own site on hax.psu.edu, built with A&A's Office of Digital Learning
@@ -830,7 +826,6 @@ flowchart TB
   %%@ node textbook icon=icons:book color=inventOrange motion=tilt
   %%@ node cd101 mono=CD101 color=inventOrange motion=lift
   %%@ node dbf mono=BF color=wonderPurple motion=tilt
-  %%@ node jukebox mono=116 color=original87Pink motion=wiggle
   %%@ node flourish mono=L2F color=skyBlue motion=lift
   %%@ node hax11ty icon=hax:file-html color=pughBlue motion=lift
   %%@ node sdgs mono=SDG color=creekTeal motion=nudge web=sdgs

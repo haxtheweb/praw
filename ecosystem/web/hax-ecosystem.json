@@ -864,16 +864,6 @@
     "news": "https://www.psu.edu/news/arts-and-architecture/story/office-digital-learning-creates-platform-simplify-website-content"
    }
   },
-  "jukebox": {
-   "desc": "The Jukebox, required listening for INART 116, History of Rock and Roll: 1950s, from the Office of Digital Learning: a one-column introduction, then audio on the left with annotation on the right, then collapsible lyrics, all built in HAX.",
-   "source": {
-    "label": "Apereo: HAX project page",
-    "url": "https://www.apereo.org/programs/software/HAX"
-   },
-   "links": {
-    "story": "https://www.apereo.org/programs/software/HAX"
-   }
-  },
   "textbook": {
    "desc": "Open books from Pressbooks, OpenStax or Word, pulled in, edited and published as open sites in minutes.",
    "source": {
@@ -2173,12 +2163,6 @@
     "url": "https://www.apereo.org/programs/software/HAX"
    }
   ],
-  "jukebox>course": [
-   {
-    "label": "Apereo: HAX project page (The Jukebox)",
-    "url": "https://www.apereo.org/programs/software/HAX"
-   }
-  ],
   "wins>npm": [
    {
     "label": "WINS: 289 packages",
@@ -3156,11 +3140,10 @@
      ]
     },
     {
-     "caption": "Proof outside the for-credit course: public training, open editions and a listening room.",
+     "caption": "Proof outside the for-credit course: public training and open editions.",
      "nodes": [
       "cd101",
       "dbf",
-      "jukebox",
       "textbook"
      ]
     }
@@ -3446,7 +3429,6 @@
       "editor",
       "importers",
       "jos",
-      "jukebox",
       "oerschema",
       "psu",
       "skeletons"

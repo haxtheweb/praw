@@ -151,7 +151,6 @@ N("dept", desc="Department and unit sites owned without a web team, like the Lea
 N("flourish", desc="The Learn to Flourish Hub's public site, flourish.hhd.psu.edu. The Hub, in Health and Human Development and directed by Blake Colaianne, built it on HAX with A&A's Office of Digital Learning and runs it from hax.psu.edu without a web team. It launched in September 2026 as the face of the Hub for donors, students and partners. It shows HAX meeting goals at every level: Penn State's plan (health and wellness in a community focused on flourishing; partnerships with communities; advocates and investors), HHD's plan (student success; land-grant impact), A&A's plan (collaboration across colleges) and UN goals 3 and 17.", source=L("WINS.md: Learn to Flourish Hub", W["flourish"]), links={"site": "https://flourish.hhd.psu.edu", "team": "https://flourish.hhd.psu.edu/team", "goals": "https://github.com/haxtheweb/praw/blob/main/ecosystem/build/data/strategic-plans.json"}, year=2026, yearNote="flourish.hhd.psu.edu launches", yearSource=L("WINS.md", W["flourish"]))
 N("cd101", desc="Customer Discovery 101, a public entrepreneurship training program from Invent Penn State LaunchBox, built on HAX by a team with limited design experience; users have praised both its functionality and design.", source=L("WINS.md: Customer Discovery 101", W["cd101"]), links={"site": "https://invent.psu.edu/programs/customer-discovery-101/", "story": APEREO_HAX, "news": PSUNEWS})
 N("dbf", desc="Digital Beaumont & Fletcher, an open-access edition of the rarely taught Beaumont and Fletcher plays, with every text prepared by undergraduate and graduate students and published with HAX for classroom use.", source=L("WINS.md: Digital Beaumont & Fletcher", W["dbf"]), links={"site": "https://openpublishing.psu.edu/digital-beaumont-fletcher-about-project", "story": APEREO_HAX, "news": PSUNEWS})
-N("jukebox", desc="The Jukebox, required listening for INART 116, History of Rock and Roll: 1950s, from the Office of Digital Learning: a one-column introduction, then audio on the left with annotation on the right, then collapsible lyrics, all built in HAX.", source=L("Apereo: HAX project page", APEREO_HAX), links={"story": APEREO_HAX})
 N("docs", desc="Project documentation. The old docs site is retired: tutorials and reference live in Learn HAX, the rules, pledges and worldview in PRAW (hax.cloud), and the case for HAX on haxtheweb.org.", links={"site": LEARN, "repo": GH + "/praw"})
 N("textbook", desc="Open books from Pressbooks, OpenStax or Word, pulled in, edited and published as open sites in minutes.", source=L("WINS.md: Migrations in seconds", W["migrations"]))
 
@@ -286,7 +285,6 @@ ev("wins>apereo", "SIIP talk, Apereo microconference", SIIP)
 ev("wins>cd101", "WINS: Customer Discovery 101", W["cd101"])
 ev("wins>dbf", "WINS: Digital Beaumont & Fletcher", W["dbf"])
 ev("gatech>components", "Apereo: HAX project page (Continuous Improvement)", APEREO_HAX)
-ev("jukebox>course", "Apereo: HAX project page (The Jukebox)", APEREO_HAX)
 ev("wins>npm", "WINS: 289 packages", W["npm"])
 ev("wins>ddd", "WINS: Students built the design system", W["ddd"])
 ev("wins>cli", "WINS: Winston White, student to trainer", W["winston"])
@@ -388,7 +386,7 @@ tours = [
    S("Open source homes: Apereo, DrupalCon, GitHub and npm.", "apereo", "drupalcon", "github", "npm"),
    S("A pipeline of students keeps it moving, at Penn State and Georgia Tech.", "haxlab", "ccso", "uxdc", "gatech", "bryan", "billrose"),
    S("WINS has the proof.", "wins", "flourish", "dept", "course", "portfolio"),
-   S("Proof outside the for-credit course: public training, open editions and a listening room.", "cd101", "dbf", "jukebox", "textbook"),
+   S("Proof outside the for-credit course: public training and open editions.", "cd101", "dbf", "textbook"),
  ]},
  {"id": "administrators", "label": "Administrators", "message": "Host it your way: PHP or Node.js, many sites with HAXiam, static publishing, and a public security record.", "scenes": [
    S("Pick a backend: PHP or Node.js, kept identical by OpenAPI.", "php", "nodejs", "openapi", "agnostic"),

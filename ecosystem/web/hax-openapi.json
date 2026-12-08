@@ -7,7 +7,7 @@
    "tag": "areas",
    "operation": "operations"
   },
-  "about": "Every endpoint HAXcms promises: 162 operations in 20 areas, generated from site-spec.yaml and system-spec.yaml. Both backends implement them; the MCP and the CLI call them. Tiles are colored by HTTP method.",
+  "about": "Every endpoint HAXcms promises: 201 operations in 21 areas, generated from site-spec.yaml and system-spec.yaml. Both backends implement them; the MCP and the CLI call them. Tiles are colored by HTTP method.",
   "kindLabels": {
    "rel": "spec to area to operation",
    "schema": "who implements or calls the contract"
@@ -18,14 +18,14 @@
    "always": true
   },
   "spec_site": {
-   "desc": "62 operations on one site: pages, content, files, themes, search, reports.",
+   "desc": "82 operations on one site: pages, content, files, themes, search, reports.",
    "links": {
     "nodejs": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/src/openapi/site-spec.yaml",
     "php": "https://github.com/haxtheweb/haxcms-php/blob/master/system/backend/php/lib/siteRoutes/openapi/site-spec.yaml"
    }
   },
   "spec_system": {
-   "desc": "100 operations on the system: sessions, site lifecycle, settings, actions.",
+   "desc": "119 operations on the system: sessions, site lifecycle, settings, actions.",
    "links": {
     "nodejs": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/src/openapi/system-spec.yaml",
     "php": "https://github.com/haxtheweb/haxcms-php/blob/master/system/backend/php/lib/systemRoutes/openapi/system-spec.yaml"
@@ -36,11 +36,11 @@
    "kind": "tag"
   },
   "tag_site": {
-   "desc": "The site itself: manifest, summary, settings and info. 12 operations in the site spec.",
+   "desc": "The site itself: manifest, summary, settings and info. 13 operations in the site spec.",
    "kind": "tag"
   },
   "tag_reports": {
-   "desc": "Reports computed from the site. 3 operations in the site spec.",
+   "desc": "Reports computed from the site. 4 operations in the site spec.",
    "kind": "tag"
   },
   "tag_items": {
@@ -48,7 +48,7 @@
    "kind": "tag"
   },
   "tag_entities": {
-   "desc": "Entity lookups. 1 operations in the site spec.",
+   "desc": "Entity lookups. 6 operations in the site spec.",
    "kind": "tag"
   },
   "tag_schemas": {
@@ -79,10 +79,6 @@
    "desc": "Block definitions the editor can place. 3 operations in the site spec.",
    "kind": "tag"
   },
-  "tag_regions": {
-   "desc": "Theme regions. 2 operations in the site spec.",
-   "kind": "tag"
-  },
   "tag_themes": {
    "desc": "Themes and theme options. 3 operations in the site spec.",
    "kind": "tag"
@@ -95,16 +91,24 @@
    "desc": "Saved views of the outline. 5 operations in the site spec.",
    "kind": "tag"
   },
+  "tag_plugins": {
+   "desc": "plugins 22 operations in the site spec.",
+   "kind": "tag"
+  },
+  "tag_trash": {
+   "desc": "trash 4 operations in the site spec.",
+   "kind": "tag"
+  },
   "tag_session": {
    "desc": "Login, logout, tokens and who you are. 14 operations in the system spec.",
    "kind": "tag"
   },
   "tag_lifecycle": {
-   "desc": "Create, clone, delete, archive and list sites. 9 operations in the system spec.",
+   "desc": "Create, clone, delete, archive and list sites. 15 operations in the system spec.",
    "kind": "tag"
   },
   "tag_settings": {
-   "desc": "Site settings written through the system: info, appearance, SEO, author, features, git, allowed blocks. 37 operations in the system spec.",
+   "desc": "Site settings written through the system: info, appearance, SEO, author, features, git, allowed blocks. 39 operations in the system spec.",
    "kind": "tag"
   },
   "tag_actions": {
@@ -156,6 +160,11 @@
    "note": "operationId checkSiteLinks",
    "kind": "operation"
   },
+  "op_reportsitepagecheck": {
+   "desc": "Page check runs in the browser; this stores what it found so the workbench can show it (haxtheweb/issues#3455). The editor reports a page after it saves (source \"save\") and a site Insights scan reports every page it scanned (source \"insights\"). Each reported page's counts replace what was stored for it. Ids that are not pages of this site are ignored. The record is kept per site UUID in the private config cascade, outside the site folder, so it is never cloned, committed or published. Answers the site's rolled-up status.",
+   "note": "operationId reportSitePageCheck",
+   "kind": "operation"
+  },
   "op_updatesiteappearance": {
    "desc": "Update site appearance settings",
    "note": "operationId updateSiteAppearance",
@@ -181,6 +190,11 @@
    "note": "operationId updateSiteSeo",
    "kind": "operation"
   },
+  "op_updatesitedetails": {
+   "desc": "Single-field site update, the site-level counterpart of updateItem. The operation names the one field that changes; nothing else in the site is written except the updated timestamp. setImage sets the banner image (theme.variables.image): tags are stripped and only allowed address schemes are kept, so a script or data address is refused; an empty image removes the banner and its alt text. setImageAlt sets the banner's alt text as plain text. setAuthorName sets the author's name (metadata.author.name) as plain text and setAuthorImage sets the author's image (metadata.author.image) through the same address checks as the banner; an empty value removes either. Both are refused (403) when the site's platform turns author settings off (authorManifest). setLogo sets metadata.site.logo: a file in the site or a web address, never a path with a `..` segment or an absolute path (400); empty removes it; refused (403) when the platform turns SEO settings off (seoManifest). setLicense sets manifest.license to a code on the license list (anything else is 400). setAuthorEmail sets the author's email (an address, or empty to remove it); setAuthorSocialLink and setAuthorSocialLink2 set the author's social links through the same address checks as the banner. The license, email and social links are author settings (authorManifest). Changing the logo or license rebuilds the site's generated files.",
+   "note": "operationId updateSiteDetails",
+   "kind": "operation"
+  },
   "op_updatesiteoutline": {
    "desc": "The whole payload is validated before anything is written. `items`\nmust be an array of objects, each with an `id` that is a non-blank\nstring (a new page sends a client id; idMap maps it to the id the\nserver gives the page). Ids are opaque and kept exactly as sent (never\ntrimmed); a number is not an id. Page ids in the site's own site.json\nare strings too: a site.json written with integer ids is read as\ntheir strings (7 becomes \"7\"). A new page's id may appear only once,\nand no page may become its own ancestor (the site's parents with the\nsent ones applied); an invalid payload answers 400 and changes\nnothing. An existing id sent twice is one page (the last entry wins);\na parent that does not exist puts the page at the top level.\n\nThe save is checkpointed, not atomic as a whole: the new structure\n(titles, parents, order, new pages) is written to site.json in one\nwrite, then page contents, duplicates and deletions are applied. A\nfailure after that write answers an error and leaves the new\nstructure saved. Every site.json write is atomic (a temp file renamed\nover it), so a failed write leaves the previous site.json as it was,\nand a failed save leaves no page folder that site.json does not list.",
    "note": "operationId updateSiteOutline",
@@ -199,6 +213,31 @@
   "op_listentitydescriptors": {
    "desc": "Returns the full merged set of entity descriptors sourced from the single entities.yaml registry (EntityRegistry getDefinitions()). Both /x/api/v1/entities and /system/api/v1/entities read from the same registry, so the API surface and the in-code object are one shape. Optional ?scope=site|system filters the merged set by scope. Each descriptor mirrors the extended EntityDescriptor schema, including the storage block that declares how the entity is (or will be) persisted. The merged set and ?scope= filtering are for a signed-in caller that also sends this site's X-HAXCMS-Site-Token. Any other caller gets the site-scope descriptors only, whatever ?scope= asks for. A bearer token without a valid X-HAXCMS-Site-Token for this site is refused with 403.",
    "note": "operationId listEntityDescriptors",
+   "kind": "operation"
+  },
+  "op_listentityrecords": {
+   "desc": "Lists the records of a jos.index entity type through the shared query, without content. The query comes from the address: filter[<field>]=<value>, filter[<field>][]=<value> once per value for any of several, sort (one field, -field for descending), offset, limit (1 to 500, 50 by default) and fields (names separated by commas; id is always returned). Only the type's filterableFields, sortableFields and selectableFields may be used. Anyone may read site-scope records (the site's public _config, which a HAXcms server never serves as files); a signed-in caller must also send this site's X-HAXCMS-Site-Token (403 without it), and any other scope needs one (401 sign-in-required for an anonymous caller). Spec: https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#routes",
+   "note": "operationId listEntityRecords",
+   "kind": "operation"
+  },
+  "op_createentityrecord": {
+   "desc": "Saves a new record. Without an id it is named <type>-<uuid>; an id that is already taken is 409 (key-exists) and nothing changes. Content is sanitized like page content before it is stored.",
+   "note": "operationId createEntityRecord",
+   "kind": "operation"
+  },
+  "op_getentityrecord": {
+   "desc": "Anyone may load a site-scope record; a signed-in caller must also send this site's X-HAXCMS-Site-Token (403 without it), and any other scope needs one (401 sign-in-required for an anonymous caller).",
+   "note": "operationId getEntityRecord",
+   "kind": "operation"
+  },
+  "op_saveentityrecord": {
+   "desc": "The record takes its id from the address; an id in the body that differs is 400 (invalid-document). A site member in the body is ignored. Content is sanitized like page content before it is stored.",
+   "note": "operationId saveEntityRecord",
+   "kind": "operation"
+  },
+  "op_deleteentityrecord": {
+   "desc": "Takes the record out of the index and removes its HTML file. Deleting an id that is not there changes nothing and answers the same.",
+   "note": "operationId deleteEntityRecord",
    "kind": "operation"
   },
   "op_listschemas": {
@@ -277,7 +316,7 @@
    "kind": "operation"
   },
   "op_updatecontentbyidorslug": {
-   "desc": "Saves the page body and the details its leading page-break carries (title, slug, tags and the rest). The page's place in the outline never changes here; the page-break's parent, order and depth are ignored. Move pages with the item operations.",
+   "desc": "Saves the page body and the details its leading page-break carries (title, slug, tags and the rest). The page's place in the outline never changes here; the page-break's parent, order and depth are ignored. Move pages with the item operations. A page-break with no title attribute keeps the page's title; a blank title or the text \"null\" saves the default title.",
    "note": "operationId updateContentByIdOrSlug",
    "kind": "operation"
   },
@@ -351,16 +390,6 @@
    "note": "operationId getBlockByName",
    "kind": "operation"
   },
-  "op_listregions": {
-   "desc": "List regions and item counts",
-   "note": "operationId listRegions",
-   "kind": "operation"
-  },
-  "op_getregionbyname": {
-   "desc": "Get one region and member item records",
-   "note": "operationId getRegionByName",
-   "kind": "operation"
-  },
   "op_listthemes": {
    "desc": "List available themes",
    "note": "operationId listThemes",
@@ -419,6 +448,81 @@
   "op_getblockusage": {
    "desc": "List pages where the block is used",
    "note": "operationId getBlockUsage",
+   "kind": "operation"
+  },
+  "op_listsiteplugins": {
+   "desc": "The plugin registry: every installed plugin with its status, what it needs from the backend, how it fits each deployment target (server, desktop, browser) and whether the deployment locks or blocks it. A plugin that is installed and not enabled is `available`; none of its code is loaded.",
+   "note": "operationId listSitePlugins",
+   "kind": "operation"
+  },
+  "op_getsiteplugincontributions": {
+   "desc": "Declarative interface contributions from the plugins that are on, and the core contracts they advertise by contract and result name, and the importers (choices) a person can pick from.",
+   "note": "operationId getSitePluginContributions",
+   "kind": "operation"
+  },
+  "op_getsitepluginsopenapijson": {
+   "desc": "The operations the plugins that are on add at site scope, each at the path it is served from under `/x/api/v1/plugins/{plugin}/`, with its declared security. Server-side details (a proxied upstream and its keys) are never part of it.",
+   "note": "operationId getSitePluginsOpenApiJson",
+   "kind": "operation"
+  },
+  "op_getsitepluginsopenapiyaml": {
+   "desc": "The operations the plugins that are on add at site scope, each at the path it is served from under `/x/api/v1/plugins/{plugin}/`, with its declared security. Server-side details (a proxied upstream and its keys) are never part of it.",
+   "note": "operationId getSitePluginsOpenApiYaml",
+   "kind": "operation"
+  },
+  "op_enablesiteplugin": {
+   "desc": "Turns the plugin on for this site and records it in `_config/plugins/plugins.yaml`. Answers with the plugin's status afterwards.",
+   "note": "operationId enableSitePlugin",
+   "kind": "operation"
+  },
+  "op_disablesiteplugin": {
+   "desc": "Turns the plugin off; its data is kept for this site and records it in `_config/plugins/plugins.yaml`. Answers with the plugin's status afterwards.",
+   "note": "operationId disableSitePlugin",
+   "kind": "operation"
+  },
+  "op_getsitepluginsettings": {
+   "desc": "The form fields the plugin declares and the values in effect. A secret field is never sent back; in its place is an object with `secret` true and `set` true or false.",
+   "note": "operationId getSitePluginSettings",
+   "kind": "operation"
+  },
+  "op_savesitepluginsettings": {
+   "desc": "Saves the submitted values and recalculates the plugin's status. A secret field left empty keeps the value already saved. Secrets are stored outside every site folder.",
+   "note": "operationId saveSitePluginSettings",
+   "kind": "operation"
+  },
+  "op_getsitepluginopenapijson": {
+   "desc": "The operations this plugin adds at site scope, each at the path it is served from under `/x/api/v1/plugins/{plugin}/`, with its declared security. Server-side details (a proxied upstream and its keys) are never part of it. 404 when the plugin is not on or has no operation at this scope.",
+   "note": "operationId getSitePluginOpenApiJson",
+   "kind": "operation"
+  },
+  "op_getsitepluginopenapiyaml": {
+   "desc": "The operations this plugin adds at site scope, each at the path it is served from under `/x/api/v1/plugins/{plugin}/`, with its declared security. Server-side details (a proxied upstream and its keys) are never part of it. 404 when the plugin is not on or has no operation at this scope.",
+   "note": "operationId getSitePluginOpenApiYaml",
+   "kind": "operation"
+  },
+  "op_getsitepluginasset": {
+   "desc": "A file from the plugin's `frontend/dist` that its asset manifest lists, while the plugin is on. `assetPath` may contain slashes. Anything else, and any plugin that is not on, is 404. No credentials: pages load these for every visitor.",
+   "note": "operationId getSitePluginAsset",
+   "kind": "operation"
+  },
+  "op_listtrash": {
+   "desc": "Pages deleted from the site (one at a time or by an outline save) are kept in the site's trash, outside the served site, for 30 days. Newest first.",
+   "note": "operationId listTrash",
+   "kind": "operation"
+  },
+  "op_emptytrash": {
+   "desc": "Delete every page in the site's trash for good",
+   "note": "operationId emptyTrash",
+   "kind": "operation"
+  },
+  "op_purgetrashitem": {
+   "desc": "Delete one page in the site's trash for good",
+   "note": "operationId purgeTrashItem",
+   "kind": "operation"
+  },
+  "op_restoretrashitem": {
+   "desc": "The page returns under its old parent when that page still exists, otherwise at the top level, after its siblings, with a slug no other page uses. It is recorded as a new commit, not a revert.",
+   "note": "operationId restoreTrashItem",
    "kind": "operation"
   },
   "op_systemapidiscovery": {
@@ -541,6 +645,36 @@
    "note": "operationId archiveSite",
    "kind": "operation"
   },
+  "op_listarchivedsites": {
+   "desc": "Sites archiveSite moved into the archive folder, in the same shape as listSites. Each item carries `archivedName` (its folder in the archive) and `metadata.site.status.archived: true`, plus `metadata.site.status.pageCheck` when it has page check results (haxtheweb/issues#3455).",
+   "note": "operationId listArchivedSites",
+   "kind": "operation"
+  },
+  "op_restorearchivedsite": {
+   "desc": "Moves the site back among the live sites under its own machine name (metadata.site.name), so an archive renamed name-1 comes back as name. Never overwrites: when a live site already has that name it answers 409 and nothing moves.",
+   "note": "operationId restoreArchivedSite",
+   "kind": "operation"
+  },
+  "op_downloadarchivedsite": {
+   "desc": "Zips the archived site the same way downloadSite zips a live one and answers the same link and name. The archived site stays archived.",
+   "note": "operationId downloadArchivedSite",
+   "kind": "operation"
+  },
+  "op_listnotifications": {
+   "desc": "Every notification source's items, worst first (haxtheweb/issues#3172). Core adds page check findings on your sites, the release welcome (\"Welcome to HAX <version>\") and today's tip; plugins and other sources add theirs through the same hook. Dismissals are kept by the client per id and fingerprint: when an item's fingerprint changes it shows again. `dismiss` says what dismissing does (snooze: hidden for a week; forever; never: it can't be dismissed) and `counts` whether it adds to the bell's count.",
+   "note": "operationId listNotifications",
+   "kind": "operation"
+  },
+  "op_getwhatsnew": {
+   "desc": "The entries the release welcome opens, from app-hax's lib/whats-new/whats-new.json in the local build, with the running version. `release` is null when the build has none.",
+   "note": "operationId getWhatsNew",
+   "kind": "operation"
+  },
+  "op_gettips": {
+   "desc": "Every tip from app-hax's lib/whats-new/tips.json in the local build, with `today` naming the tip of the day (the same for everyone all day).",
+   "note": "operationId getTips",
+   "kind": "operation"
+  },
   "op_downloadsite": {
    "desc": "Generate and return a downloadable site archive reference",
    "note": "operationId downloadSite",
@@ -599,6 +733,16 @@
   "op_systementitiespost": {
    "desc": "Return system entity descriptors and links",
    "note": "operationId systemEntitiesPost",
+   "kind": "operation"
+  },
+  "op_systementityrecordsget": {
+   "desc": "Reads every record of one entity type through its storage adapter (haxtheweb/issues#3055). Served for enabled types whose default scope is system and whose storage is wired: theme, skeleton, site, system, config and plugin. Site-level types (item, file) have their own site routes. Secret and internal entities answer 404.",
+   "note": "operationId systemEntityRecordsGet",
+   "kind": "operation"
+  },
+  "op_systementityrecordget": {
+   "desc": "Loads one record by its primary key (a theme element, skeleton name, site machine name, config key or plugin id) through the type's storage adapter. Same types as /system/api/v1/entities/{type}.",
+   "note": "operationId systemEntityRecordGet",
    "kind": "operation"
   },
   "op_systemschemasget": {
@@ -857,7 +1001,7 @@
    "kind": "operation"
   },
   "op_haxcmstosite": {
-   "desc": "Import a HAXcms site as a new site",
+   "desc": "Reads a published HAXcms site from its address (repoUrl), or an uploaded HAXcms site zip (what Download site gives: site.json with pages/ and files/, at the top of the zip or one folder down). Zip import is off unless the operator turns it on (config security.siteZipImport or HAXCMS_SITE_ZIP_IMPORT=true; 403 with data.reason DISABLED otherwise), because the zip can carry the site's own JavaScript. site.json must be a HAXcms site outline or the zip is refused (400, data.reason INVALID_SITE). A zip import also returns site.title, site.description and site.theme, and the site's custom build in siteFiles as a staged file.",
    "note": "operationId haxcmsToSite",
    "kind": "operation"
   },
@@ -917,8 +1061,63 @@
    "kind": "operation"
   },
   "op_siteimportbyplatform": {
-   "desc": "Import a site from a supported platform by platform name",
+   "desc": "Runs one of core's importers, or an enabled import.platform plugin (haxtheweb/issues#3364). A plugin is named by its id (importer-hugo) or its id without \"importer-\" (hugo); only importers a person can pick answer (GET /system/api/v1/plugins/contributions lists them under choices[\"import.platform\"], with the inputs each takes). A plugin is given only the inputs it declares: `url`, or one uploaded file of a type it lists. A site made from an uploaded file is named after the file (`filename`); the source's own title comes back as `site.title`.",
    "note": "operationId siteImportByPlatform",
+   "kind": "operation"
+  },
+  "op_listsystemplugins": {
+   "desc": "The plugin registry: every installed plugin with its status, what it needs from the backend, how it fits each deployment target (server, desktop, browser) and whether the deployment locks or blocks it. A plugin that is installed and not enabled is `available`; none of its code is loaded.",
+   "note": "operationId listSystemPlugins",
+   "kind": "operation"
+  },
+  "op_getsystemplugincontributions": {
+   "desc": "Declarative interface contributions from the plugins that are on, and the core contracts they advertise by contract and result name, and the importers (choices) a person can pick from.",
+   "note": "operationId getSystemPluginContributions",
+   "kind": "operation"
+  },
+  "op_getsystempluginsopenapijson": {
+   "desc": "The operations the plugins that are on add at system scope, each at the path it is served from under `/system/api/v1/plugins/{plugin}/`, with its declared security. Server-side details (a proxied upstream and its keys) are never part of it.",
+   "note": "operationId getSystemPluginsOpenApiJson",
+   "kind": "operation"
+  },
+  "op_getsystempluginsopenapiyaml": {
+   "desc": "The operations the plugins that are on add at system scope, each at the path it is served from under `/system/api/v1/plugins/{plugin}/`, with its declared security. Server-side details (a proxied upstream and its keys) are never part of it.",
+   "note": "operationId getSystemPluginsOpenApiYaml",
+   "kind": "operation"
+  },
+  "op_enablesystemplugin": {
+   "desc": "Turns the plugin on for the whole system and records it in `_config/plugins/plugins.yaml`. Answers with the plugin's status afterwards.",
+   "note": "operationId enableSystemPlugin",
+   "kind": "operation"
+  },
+  "op_disablesystemplugin": {
+   "desc": "Turns the plugin off; its data is kept for the whole system and records it in `_config/plugins/plugins.yaml`. Answers with the plugin's status afterwards.",
+   "note": "operationId disableSystemPlugin",
+   "kind": "operation"
+  },
+  "op_getsystempluginsettings": {
+   "desc": "The form fields the plugin declares and the values in effect. A secret field is never sent back; in its place is an object with `secret` true and `set` true or false.",
+   "note": "operationId getSystemPluginSettings",
+   "kind": "operation"
+  },
+  "op_savesystempluginsettings": {
+   "desc": "Saves the submitted values and recalculates the plugin's status. A secret field left empty keeps the value already saved. Secrets are stored outside every site folder.",
+   "note": "operationId saveSystemPluginSettings",
+   "kind": "operation"
+  },
+  "op_getsystempluginopenapijson": {
+   "desc": "The operations this plugin adds at system scope, each at the path it is served from under `/system/api/v1/plugins/{plugin}/`, with its declared security. Server-side details (a proxied upstream and its keys) are never part of it. 404 when the plugin is not on or has no operation at this scope.",
+   "note": "operationId getSystemPluginOpenApiJson",
+   "kind": "operation"
+  },
+  "op_getsystempluginopenapiyaml": {
+   "desc": "The operations this plugin adds at system scope, each at the path it is served from under `/system/api/v1/plugins/{plugin}/`, with its declared security. Server-side details (a proxied upstream and its keys) are never part of it. 404 when the plugin is not on or has no operation at this scope.",
+   "note": "operationId getSystemPluginOpenApiYaml",
+   "kind": "operation"
+  },
+  "op_getsystempluginasset": {
+   "desc": "A file from the plugin's `frontend/dist` that its asset manifest lists, while the plugin is on. `assetPath` may contain slashes. Anything else, and any plugin that is not on, is 404. No credentials: pages load these for every visitor.",
+   "note": "operationId getSystemPluginAsset",
    "kind": "operation"
   }
  },
@@ -927,7 +1126,7 @@
   {
    "id": "openapi",
    "label": "Walk the API",
-   "message": "162 operations across 20 areas, generated from the two spec files both backends keep identical.",
+   "message": "201 operations across 21 areas, generated from the two spec files both backends keep identical.",
    "scenes": [
     {
      "caption": "HAXcms is built on one OpenAPI contract.",
@@ -961,10 +1160,11 @@
       "tag_search",
       "tag_custom_elements",
       "tag_blocks",
-      "tag_regions",
       "tag_themes",
       "tag_analytics",
-      "tag_views"
+      "tag_views",
+      "tag_plugins",
+      "tag_trash"
      ]
     },
     {
@@ -977,7 +1177,7 @@
      ]
     },
     {
-     "caption": "Every one of the 162 operations. Select any for its summary.",
+     "caption": "Every one of the 201 operations. Select any for its summary.",
      "nodes": []
     }
    ]

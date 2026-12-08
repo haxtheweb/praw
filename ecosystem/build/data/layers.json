@@ -1279,18 +1279,6 @@
 "cli": false,
 "mcp": true
 },
-"op_listregions": {
-"php": true,
-"nodejs": true,
-"cli": false,
-"mcp": true
-},
-"op_getregionbyname": {
-"php": true,
-"nodejs": true,
-"cli": false,
-"mcp": true
-},
 "op_listthemes": {
 "php": true,
 "nodejs": true,
@@ -1983,7 +1971,6 @@
 "agent": "gap",
 "why": [
 "Slug rule: nodejs turns \"C++ & C#\" into c-c-, PHP into c-c.",
-"createSite writes metadata.theme.regions in nodejs only.",
 "CLI site creation doesn't follow the API's createSite defaults.",
 "A parent change with no order doesn't move the page to the end of its siblings.",
 "Skills don't document node:edit, node:delete, site:theme, --item-id or --parent=null."

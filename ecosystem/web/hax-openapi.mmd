@@ -22,10 +22,11 @@ flowchart TB
     tag_search["search"]
     tag_custom_elements["custom-elements"]
     tag_blocks["blocks"]
-    tag_regions["regions"]
     tag_themes["themes"]
     tag_analytics["analytics"]
     tag_views["views"]
+    tag_plugins["plugins"]
+    tag_trash["trash"]
     tag_session["session"]
     tag_lifecycle["lifecycle"]
     tag_settings["settings"]
@@ -41,15 +42,22 @@ flowchart TB
     op_updatesitesummary["PATCH /x/api/v1/site"]
     op_updatesitealternativeformats["POST /x/api/v1/site/updateAlternativeFormats"]
     op_checksitelinks["POST /x/api/v1/site/check-links"]
+    op_reportsitepagecheck["POST /x/api/v1/site/page-check"]
     op_updatesiteappearance["PATCH /x/api/v1/site/appearance"]
     op_updatesiteplatform["PATCH /x/api/v1/site/platform"]
     op_updatesiteallowedblocks["PATCH /x/api/v1/site/blocks"]
     op_updatesiteeditorsettings["PATCH /x/api/v1/site/editor"]
     op_updatesiteseo["PATCH /x/api/v1/site/seo"]
+    op_updatesitedetails["PATCH /x/api/v1/site/details"]
     op_updatesiteoutline["PATCH /x/api/v1/site/outline"]
     op_normalizesiteslugs["POST /x/api/v1/site/normalize-slugs"]
     op_downloaditemexport["GET /x/api/v1/items/{idOrSlug}/export/{format}"]
     op_listentitydescriptors["GET /x/api/v1/entities"]
+    op_listentityrecords["GET /x/api/v1/entities/{type}"]
+    op_createentityrecord["POST /x/api/v1/entities/{type}"]
+    op_getentityrecord["GET /x/api/v1/entities/{type}/{key}"]
+    op_saveentityrecord["PUT /x/api/v1/entities/{type}/{key}"]
+    op_deleteentityrecord["DELETE /x/api/v1/entities/{type}/{key}"]
     op_listschemas["GET /x/api/v1/schemas"]
     op_listitems["GET /x/api/v1/items"]
     op_createitem["POST /x/api/v1/items"]
@@ -80,8 +88,6 @@ flowchart TB
     op_getcustomelementbyname["GET /x/api/v1/custom-elements/{webcomponentName}"]
     op_listblocks["GET /x/api/v1/blocks"]
     op_getblockbyname["GET /x/api/v1/blocks/{webcomponentName}"]
-    op_listregions["GET /x/api/v1/regions"]
-    op_getregionbyname["GET /x/api/v1/regions/{regionName}"]
     op_listthemes["GET /x/api/v1/themes"]
     op_getactivetheme["GET /x/api/v1/themes/active"]
     op_getthemebyname["GET /x/api/v1/themes/{themeName}"]
@@ -94,6 +100,21 @@ flowchart TB
     op_listdisplaysalias["GET /x/api/v1/displays"]
     op_getdisplayresultsalias["GET /x/api/v1/displays/{viewId}/results"]
     op_getblockusage["GET /x/api/v1/blocks/{webcomponentName}/usage"]
+    op_listsiteplugins["GET /x/api/v1/plugins"]
+    op_getsiteplugincontributions["GET /x/api/v1/plugins/contributions"]
+    op_getsitepluginsopenapijson["GET /x/api/v1/plugins/openapi.json"]
+    op_getsitepluginsopenapiyaml["GET /x/api/v1/plugins/openapi.yaml"]
+    op_enablesiteplugin["POST /x/api/v1/plugins/{plugin}/enable"]
+    op_disablesiteplugin["POST /x/api/v1/plugins/{plugin}/disable"]
+    op_getsitepluginsettings["GET /x/api/v1/plugins/{plugin}/settings"]
+    op_savesitepluginsettings["POST /x/api/v1/plugins/{plugin}/settings"]
+    op_getsitepluginopenapijson["GET /x/api/v1/plugins/{plugin}/openapi.json"]
+    op_getsitepluginopenapiyaml["GET /x/api/v1/plugins/{plugin}/openapi.yaml"]
+    op_getsitepluginasset["GET /x/api/v1/plugins/{plugin}/assets/{assetPath}"]
+    op_listtrash["GET /x/api/v1/trash"]
+    op_emptytrash["DELETE /x/api/v1/trash"]
+    op_purgetrashitem["DELETE /x/api/v1/trash/{trashId}"]
+    op_restoretrashitem["POST /x/api/v1/trash/{trashId}/restore"]
     op_systemapidiscovery["GET /system/api/v1"]
     op_systemopenapi["GET /system/api/v1/openapi"]
     op_systemopenapijson["GET /system/api/v1/openapi.json"]
@@ -118,6 +139,12 @@ flowchart TB
     op_siteinfopost["POST /system/api/v1/sites/{siteName}"]
     op_clonesite["POST /system/api/v1/sites/{siteName}/clone"]
     op_archivesite["POST /system/api/v1/sites/{siteName}/archive"]
+    op_listarchivedsites["GET /system/api/v1/archived-sites"]
+    op_restorearchivedsite["POST /system/api/v1/archived-sites/{archivedName}/restore"]
+    op_downloadarchivedsite["POST /system/api/v1/archived-sites/{archivedName}/download"]
+    op_listnotifications["GET /system/api/v1/notifications"]
+    op_getwhatsnew["GET /system/api/v1/notifications/whats-new"]
+    op_gettips["GET /system/api/v1/notifications/tips"]
     op_downloadsite["POST /system/api/v1/sites/{siteName}/download"]
     op_downloadsiteskeleton["POST /system/api/v1/sites/{siteName}/download-skeleton"]
     op_savesiteastemplate["POST /system/api/v1/sites/{siteName}/save-as-template"]
@@ -130,6 +157,8 @@ flowchart TB
     op_systemversionpost["POST /system/api/v1/system/version"]
     op_systementitiesget["GET /system/api/v1/entities"]
     op_systementitiespost["POST /system/api/v1/entities"]
+    op_systementityrecordsget["GET /system/api/v1/entities/{type}"]
+    op_systementityrecordget["GET /system/api/v1/entities/{type}/{key}"]
     op_systemschemasget["GET /system/api/v1/schemas"]
     op_systemschemaspost["POST /system/api/v1/schemas"]
     op_getapikeys["GET /system/api/v1/configuration/api-keys"]
@@ -194,6 +223,17 @@ flowchart TB
     op_quartotosite["POST /system/api/v1/site/import/quarto"]
     op_openstaxtosite["POST /system/api/v1/site/import/openstax"]
     op_siteimportbyplatform["POST /system/api/v1/site/import/{platform}"]
+    op_listsystemplugins["GET /system/api/v1/plugins"]
+    op_getsystemplugincontributions["GET /system/api/v1/plugins/contributions"]
+    op_getsystempluginsopenapijson["GET /system/api/v1/plugins/openapi.json"]
+    op_getsystempluginsopenapiyaml["GET /system/api/v1/plugins/openapi.yaml"]
+    op_enablesystemplugin["POST /system/api/v1/plugins/{plugin}/enable"]
+    op_disablesystemplugin["POST /system/api/v1/plugins/{plugin}/disable"]
+    op_getsystempluginsettings["GET /system/api/v1/plugins/{plugin}/settings"]
+    op_savesystempluginsettings["POST /system/api/v1/plugins/{plugin}/settings"]
+    op_getsystempluginopenapijson["GET /system/api/v1/plugins/{plugin}/openapi.json"]
+    op_getsystempluginopenapiyaml["GET /system/api/v1/plugins/{plugin}/openapi.yaml"]
+    op_getsystempluginasset["GET /system/api/v1/plugins/{plugin}/assets/{assetPath}"]
   end
   subgraph who ["Who implements and calls it"]
     php["php"]
@@ -216,10 +256,11 @@ flowchart TB
   spec_site -->|groups| tag_search
   spec_site -->|groups| tag_custom_elements
   spec_site -->|groups| tag_blocks
-  spec_site -->|groups| tag_regions
   spec_site -->|groups| tag_themes
   spec_site -->|groups| tag_analytics
   spec_site -->|groups| tag_views
+  spec_site -->|groups| tag_plugins
+  spec_site -->|groups| tag_trash
   spec_system -->|groups| tag_session
   spec_system -->|groups| tag_lifecycle
   spec_system -->|groups| tag_settings
@@ -233,15 +274,22 @@ flowchart TB
   tag_site -->|offers| op_updatesitesummary
   tag_site -->|offers| op_updatesitealternativeformats
   tag_reports -->|offers| op_checksitelinks
+  tag_reports -->|offers| op_reportsitepagecheck
   tag_site -->|offers| op_updatesiteappearance
   tag_site -->|offers| op_updatesiteplatform
   tag_site -->|offers| op_updatesiteallowedblocks
   tag_site -->|offers| op_updatesiteeditorsettings
   tag_site -->|offers| op_updatesiteseo
+  tag_site -->|offers| op_updatesitedetails
   tag_site -->|offers| op_updatesiteoutline
   tag_site -->|offers| op_normalizesiteslugs
   tag_items -->|offers| op_downloaditemexport
   tag_entities -->|offers| op_listentitydescriptors
+  tag_entities -->|offers| op_listentityrecords
+  tag_entities -->|offers| op_createentityrecord
+  tag_entities -->|offers| op_getentityrecord
+  tag_entities -->|offers| op_saveentityrecord
+  tag_entities -->|offers| op_deleteentityrecord
   tag_schemas -->|offers| op_listschemas
   tag_items -->|offers| op_listitems
   tag_items -->|offers| op_createitem
@@ -272,8 +320,6 @@ flowchart TB
   tag_custom_elements -->|offers| op_getcustomelementbyname
   tag_blocks -->|offers| op_listblocks
   tag_blocks -->|offers| op_getblockbyname
-  tag_regions -->|offers| op_listregions
-  tag_regions -->|offers| op_getregionbyname
   tag_themes -->|offers| op_listthemes
   tag_themes -->|offers| op_getactivetheme
   tag_themes -->|offers| op_getthemebyname
@@ -286,6 +332,21 @@ flowchart TB
   tag_views -->|offers| op_listdisplaysalias
   tag_views -->|offers| op_getdisplayresultsalias
   tag_blocks -->|offers| op_getblockusage
+  tag_plugins -->|offers| op_listsiteplugins
+  tag_plugins -->|offers| op_getsiteplugincontributions
+  tag_plugins -->|offers| op_getsitepluginsopenapijson
+  tag_plugins -->|offers| op_getsitepluginsopenapiyaml
+  tag_plugins -->|offers| op_enablesiteplugin
+  tag_plugins -->|offers| op_disablesiteplugin
+  tag_plugins -->|offers| op_getsitepluginsettings
+  tag_plugins -->|offers| op_savesitepluginsettings
+  tag_plugins -->|offers| op_getsitepluginopenapijson
+  tag_plugins -->|offers| op_getsitepluginopenapiyaml
+  tag_plugins -->|offers| op_getsitepluginasset
+  tag_trash -->|offers| op_listtrash
+  tag_trash -->|offers| op_emptytrash
+  tag_trash -->|offers| op_purgetrashitem
+  tag_trash -->|offers| op_restoretrashitem
   tag_discovery -->|offers| op_systemapidiscovery
   tag_discovery -->|offers| op_systemopenapi
   tag_discovery -->|offers| op_systemopenapijson
@@ -310,6 +371,12 @@ flowchart TB
   tag_lifecycle -->|offers| op_siteinfopost
   tag_lifecycle -->|offers| op_clonesite
   tag_lifecycle -->|offers| op_archivesite
+  tag_lifecycle -->|offers| op_listarchivedsites
+  tag_lifecycle -->|offers| op_restorearchivedsite
+  tag_lifecycle -->|offers| op_downloadarchivedsite
+  tag_lifecycle -->|offers| op_listnotifications
+  tag_lifecycle -->|offers| op_getwhatsnew
+  tag_lifecycle -->|offers| op_gettips
   tag_lifecycle -->|offers| op_downloadsite
   tag_lifecycle -->|offers| op_downloadsiteskeleton
   tag_lifecycle -->|offers| op_savesiteastemplate
@@ -322,6 +389,8 @@ flowchart TB
   tag_settings -->|offers| op_systemversionpost
   tag_settings -->|offers| op_systementitiesget
   tag_settings -->|offers| op_systementitiespost
+  tag_settings -->|offers| op_systementityrecordsget
+  tag_settings -->|offers| op_systementityrecordget
   tag_settings -->|offers| op_systemschemasget
   tag_settings -->|offers| op_systemschemaspost
   tag_settings -->|offers| op_getapikeys
@@ -386,6 +455,17 @@ flowchart TB
   tag_actions -->|offers| op_quartotosite
   tag_actions -->|offers| op_openstaxtosite
   tag_actions -->|offers| op_siteimportbyplatform
+  tag_plugins -->|offers| op_listsystemplugins
+  tag_plugins -->|offers| op_getsystemplugincontributions
+  tag_plugins -->|offers| op_getsystempluginsopenapijson
+  tag_plugins -->|offers| op_getsystempluginsopenapiyaml
+  tag_plugins -->|offers| op_enablesystemplugin
+  tag_plugins -->|offers| op_disablesystemplugin
+  tag_plugins -->|offers| op_getsystempluginsettings
+  tag_plugins -->|offers| op_savesystempluginsettings
+  tag_plugins -->|offers| op_getsystempluginopenapijson
+  tag_plugins -->|offers| op_getsystempluginopenapiyaml
+  tag_plugins -->|offers| op_getsystempluginasset
   php -.->|implements| openapi
   nodejs -.->|implements| openapi
   mcp -.->|calls| openapi
@@ -411,10 +491,11 @@ flowchart TB
   %%@ node tag_search icon=hax:code-json color=creekTeal motion=pop
   %%@ node tag_custom_elements icon=hax:code-json color=creekTeal motion=pop
   %%@ node tag_blocks icon=hax:code-json color=creekTeal motion=pop
-  %%@ node tag_regions icon=hax:code-json color=creekTeal motion=pop
   %%@ node tag_themes icon=hax:code-json color=creekTeal motion=pop
   %%@ node tag_analytics icon=hax:code-json color=creekTeal motion=pop
   %%@ node tag_views icon=hax:code-json color=creekTeal motion=pop
+  %%@ node tag_plugins icon=hax:code-json color=creekTeal motion=pop
+  %%@ node tag_trash icon=hax:code-json color=creekTeal motion=pop
   %%@ node tag_session icon=hax:code-json color=beaverBlue motion=pop
   %%@ node tag_lifecycle icon=hax:code-json color=beaverBlue motion=pop
   %%@ node tag_settings icon=hax:code-json color=beaverBlue motion=pop
@@ -428,15 +509,22 @@ flowchart TB
   %%@ node op_updatesitesummary mono=PATCH color=roarGolden motion=nudge
   %%@ node op_updatesitealternativeformats mono=POST color=opportunityGreen motion=nudge
   %%@ node op_checksitelinks mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_reportsitepagecheck mono=POST color=opportunityGreen motion=nudge
   %%@ node op_updatesiteappearance mono=PATCH color=roarGolden motion=nudge
   %%@ node op_updatesiteplatform mono=PATCH color=roarGolden motion=nudge
   %%@ node op_updatesiteallowedblocks mono=PATCH color=roarGolden motion=nudge
   %%@ node op_updatesiteeditorsettings mono=PATCH color=roarGolden motion=nudge
   %%@ node op_updatesiteseo mono=PATCH color=roarGolden motion=nudge
+  %%@ node op_updatesitedetails mono=PATCH color=roarGolden motion=nudge
   %%@ node op_updatesiteoutline mono=PATCH color=roarGolden motion=nudge
   %%@ node op_normalizesiteslugs mono=POST color=opportunityGreen motion=nudge
   %%@ node op_downloaditemexport mono=GET color=skyBlue motion=nudge
   %%@ node op_listentitydescriptors mono=GET color=skyBlue motion=nudge
+  %%@ node op_listentityrecords mono=GET color=skyBlue motion=nudge
+  %%@ node op_createentityrecord mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_getentityrecord mono=GET color=skyBlue motion=nudge
+  %%@ node op_saveentityrecord mono=PUT color=roarGolden motion=nudge
+  %%@ node op_deleteentityrecord mono=DELET color=original87Pink motion=nudge
   %%@ node op_listschemas mono=GET color=skyBlue motion=nudge
   %%@ node op_listitems mono=GET color=skyBlue motion=nudge
   %%@ node op_createitem mono=POST color=opportunityGreen motion=nudge
@@ -467,8 +555,6 @@ flowchart TB
   %%@ node op_getcustomelementbyname mono=GET color=skyBlue motion=nudge
   %%@ node op_listblocks mono=GET color=skyBlue motion=nudge
   %%@ node op_getblockbyname mono=GET color=skyBlue motion=nudge
-  %%@ node op_listregions mono=GET color=skyBlue motion=nudge
-  %%@ node op_getregionbyname mono=GET color=skyBlue motion=nudge
   %%@ node op_listthemes mono=GET color=skyBlue motion=nudge
   %%@ node op_getactivetheme mono=GET color=skyBlue motion=nudge
   %%@ node op_getthemebyname mono=GET color=skyBlue motion=nudge
@@ -481,6 +567,21 @@ flowchart TB
   %%@ node op_listdisplaysalias mono=GET color=skyBlue motion=nudge
   %%@ node op_getdisplayresultsalias mono=GET color=skyBlue motion=nudge
   %%@ node op_getblockusage mono=GET color=skyBlue motion=nudge
+  %%@ node op_listsiteplugins mono=GET color=skyBlue motion=nudge
+  %%@ node op_getsiteplugincontributions mono=GET color=skyBlue motion=nudge
+  %%@ node op_getsitepluginsopenapijson mono=GET color=skyBlue motion=nudge
+  %%@ node op_getsitepluginsopenapiyaml mono=GET color=skyBlue motion=nudge
+  %%@ node op_enablesiteplugin mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_disablesiteplugin mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_getsitepluginsettings mono=GET color=skyBlue motion=nudge
+  %%@ node op_savesitepluginsettings mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_getsitepluginopenapijson mono=GET color=skyBlue motion=nudge
+  %%@ node op_getsitepluginopenapiyaml mono=GET color=skyBlue motion=nudge
+  %%@ node op_getsitepluginasset mono=GET color=skyBlue motion=nudge
+  %%@ node op_listtrash mono=GET color=skyBlue motion=nudge
+  %%@ node op_emptytrash mono=DELET color=original87Pink motion=nudge
+  %%@ node op_purgetrashitem mono=DELET color=original87Pink motion=nudge
+  %%@ node op_restoretrashitem mono=POST color=opportunityGreen motion=nudge
   %%@ node op_systemapidiscovery mono=GET color=skyBlue motion=nudge
   %%@ node op_systemopenapi mono=GET color=skyBlue motion=nudge
   %%@ node op_systemopenapijson mono=GET color=skyBlue motion=nudge
@@ -505,6 +606,12 @@ flowchart TB
   %%@ node op_siteinfopost mono=POST color=opportunityGreen motion=nudge
   %%@ node op_clonesite mono=POST color=opportunityGreen motion=nudge
   %%@ node op_archivesite mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_listarchivedsites mono=GET color=skyBlue motion=nudge
+  %%@ node op_restorearchivedsite mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_downloadarchivedsite mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_listnotifications mono=GET color=skyBlue motion=nudge
+  %%@ node op_getwhatsnew mono=GET color=skyBlue motion=nudge
+  %%@ node op_gettips mono=GET color=skyBlue motion=nudge
   %%@ node op_downloadsite mono=POST color=opportunityGreen motion=nudge
   %%@ node op_downloadsiteskeleton mono=POST color=opportunityGreen motion=nudge
   %%@ node op_savesiteastemplate mono=POST color=opportunityGreen motion=nudge
@@ -517,6 +624,8 @@ flowchart TB
   %%@ node op_systemversionpost mono=POST color=opportunityGreen motion=nudge
   %%@ node op_systementitiesget mono=GET color=skyBlue motion=nudge
   %%@ node op_systementitiespost mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_systementityrecordsget mono=GET color=skyBlue motion=nudge
+  %%@ node op_systementityrecordget mono=GET color=skyBlue motion=nudge
   %%@ node op_systemschemasget mono=GET color=skyBlue motion=nudge
   %%@ node op_systemschemaspost mono=POST color=opportunityGreen motion=nudge
   %%@ node op_getapikeys mono=GET color=skyBlue motion=nudge
@@ -581,6 +690,17 @@ flowchart TB
   %%@ node op_quartotosite mono=POST color=opportunityGreen motion=nudge
   %%@ node op_openstaxtosite mono=POST color=opportunityGreen motion=nudge
   %%@ node op_siteimportbyplatform mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_listsystemplugins mono=GET color=skyBlue motion=nudge
+  %%@ node op_getsystemplugincontributions mono=GET color=skyBlue motion=nudge
+  %%@ node op_getsystempluginsopenapijson mono=GET color=skyBlue motion=nudge
+  %%@ node op_getsystempluginsopenapiyaml mono=GET color=skyBlue motion=nudge
+  %%@ node op_enablesystemplugin mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_disablesystemplugin mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_getsystempluginsettings mono=GET color=skyBlue motion=nudge
+  %%@ node op_savesystempluginsettings mono=POST color=opportunityGreen motion=nudge
+  %%@ node op_getsystempluginopenapijson mono=GET color=skyBlue motion=nudge
+  %%@ node op_getsystempluginopenapiyaml mono=GET color=skyBlue motion=nudge
+  %%@ node op_getsystempluginasset mono=GET color=skyBlue motion=nudge
   %%@ node php portal
   %%@ node nodejs portal
   %%@ node mcp portal

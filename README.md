@@ -81,10 +81,10 @@ claude mcp add haxcms \
   --env HAXCMS_MCP_BASE_URL=http://localhost:3000 \
   --env HAXCMS_MCP_USERNAME=admin \
   --env HAXCMS_MCP_PASSWORD=secret \
-  -- uvx --from git+https://github.com/haxtheweb/haxcms-mcp haxcms-mcp
+  -- uvx haxcms-mcp
 ```
 
-Its README has the same setup for other agents.
+It is on [PyPI](https://pypi.org/project/haxcms-mcp/) and in the official MCP Registry as `io.github.haxtheweb/haxcms-mcp`. Its README has the same setup for other agents.
 
 ## Claude Code Plugin Marketplace
 

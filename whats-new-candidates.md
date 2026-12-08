@@ -4,6 +4,12 @@ Draft entries for the What's New / HAX Tips system ([haxtheweb/issues#3172](http
 
 Each entry has a tag (Idea, Feature, Block, Theme, Template or Improvement), a label, one plain-language line and the pull request(s) it came from.
 
+## Merged 2026-12-07 to 2026-12-08
+
+### Feature
+
+- **Feature: Install the HAXcms MCP server in one line** — haxcms-mcp is on PyPI and listed in the official MCP Registry, so any MCP client can add it with `uvx haxcms-mcp` and find it by searching for HAXcms. Links: https://github.com/haxtheweb/haxcms-mcp/pull/86, https://github.com/haxtheweb/issues/issues/3475
+
 ## Merged 2026-11-02 to 2026-11-09
 
 ### Feature

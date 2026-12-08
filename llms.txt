@@ -150,6 +150,15 @@ All skills below live in `skills/` in this repo. The machine-readable discovery 
 - **youtube-vtt**: Generate a WebVTT transcript from a YouTube URL with yt-dlp, no video download
   - Path: `/skills/youtube-vtt/SKILL.md`
 
+## MCP Server (haxcms-mcp)
+
+An MCP server that lets an agent build and edit sites on a self-hosted HAXcms (Node.js or PHP backend) the way a human author does: outlines, pages, blocks, files, themes, imports and exports. It runs locally over stdio; there is no hosted endpoint.
+
+- Install: `uvx haxcms-mcp` (PyPI: https://pypi.org/project/haxcms-mcp/)
+- MCP Registry name: `io.github.haxtheweb/haxcms-mcp` — https://registry.modelcontextprotocol.io/v0/servers?search=io.github.haxtheweb/haxcms-mcp
+- Required setting: `HAXCMS_MCP_BASE_URL` (the running HAXcms); HAXcms ships with MCP turned off until an admin turns it on
+- Source, setup for each client and tool list: https://github.com/haxtheweb/haxcms-mcp (tools: https://github.com/haxtheweb/haxcms-mcp/blob/main/docs/tools.md)
+
 ## Claude Code Plugin Marketplace
 
 PRAW hosts a Claude Code plugin marketplace with three plugins:

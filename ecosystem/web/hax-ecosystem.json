@@ -394,10 +394,13 @@
     "url": "https://github.com/haxtheweb/haxcms-mcp"
    },
    "links": {
-    "repo": "https://github.com/haxtheweb/haxcms-mcp"
+    "repo": "https://github.com/haxtheweb/haxcms-mcp",
+    "PyPI": "https://pypi.org/project/haxcms-mcp/",
+    "MCP Registry": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.haxtheweb/haxcms-mcp"
    },
    "release": "git:haxtheweb/haxcms-mcp",
-   "status": "prerelease"
+   "status": "released",
+   "version": "26.12.0"
   },
   "praw": {
    "desc": "Patterns, Rules, Agents, Worldview: HAX's networked brain, the worldview, voice, wins and skills that keep agents and contributors consistent.",

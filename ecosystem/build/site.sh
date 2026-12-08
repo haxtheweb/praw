@@ -66,6 +66,8 @@ cat "$OUT/data/llms-section.md" >> "$OUT/llms.txt" && rm "$OUT/data/llms-section
 # schemas/, copied unchanged from each spec's own repository at every release (https://github.com/haxtheweb/issues/issues/3473)
 python3 -I "$ROOT/ecosystem/build/build_specs.py" "$OUT"
 printf '\n## Specs\n\n- [HAX specs at stable, versioned addresses](https://hax.cloud/schemas/index.json): JSON Outline Schema, the HAXcms API (OpenAPI), Waypoint and Kit. A versioned address never changes; latest/ follows the newest release.\n' >> "$OUT/llms.txt"
+# the MCP server for self-hosted HAXcms (stdio, no hosted endpoint), as published (https://github.com/haxtheweb/issues/issues/3475)
+printf '\n## MCP server\n\n- [haxcms-mcp](https://github.com/haxtheweb/haxcms-mcp): lets an agent build and edit sites on a self-hosted HAXcms the way an author does. Install with `uvx haxcms-mcp` ([PyPI](https://pypi.org/project/haxcms-mcp/)); MCP Registry name `io.github.haxtheweb/haxcms-mcp`. Runs locally over stdio and needs HAXCMS_MCP_BASE_URL; HAXcms ships with MCP turned off until an admin turns it on.\n' >> "$OUT/llms.txt"
 
 # build/: the compiled front end, shipped with the site. The magic script finds ./build/ and loads from it,
 # so nothing comes from cdn.hax.cloud; the registry files sit at the top of the site where HAXcms looks.

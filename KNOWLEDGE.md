@@ -188,15 +188,15 @@ Structure your entries using the templates below. Keep entries concise and searc
 
 ## HAXcms
 
-- Title: Page locks guard a person's edits, not the outline
-- Date: 2026-12-06
-- Context: Deciding what a page lock blocks across haxcms-nodejs, haxcms-php and the CLI (parity work, https://github.com/haxtheweb/issues/issues/3292).
+- Title: Page locks guard a page's title and content, not its place
+- Date: 2026-12-09
+- Context: Deciding what a page lock blocks across haxcms-nodejs, haxcms-php, the CLI and outline-designer (parity work, https://github.com/haxtheweb/issues/issues/3292). Revised after the dev E2E run found a bulk save could move a locked page that a single move could not.
 - Guidance:
-  - A lock guards a person's edits to a page's title, metadata and content in the UI.
-  - A bulk save (`saveOutline`) may still move a locked page (its slug and updated date follow) and may delete it, but keeps its title and content.
-  - Single-page moves and deletes of a locked page are refused with 423.
-- Rationale: The lock protects what someone wrote, while the outline designer stays able to restructure a whole site in one save. Rejected: a pure lock that blocks every operation, which would make bulk outline saves fail on any site with a locked page.
-- Links: https://github.com/haxtheweb/issues/issues/3292, `haxcms/WARP.md`
+  - A lock guards the page's title and content: renaming it, saving its content, and changing its other page details (tags, published, slug, icon and the like) are refused with 423 until it is unlocked.
+  - A locked page can still move, the same way everywhere: a single `moveUp`, `moveDown`, `indent`, `outdent` or `setParent`, a bulk save (`saveOutline`), and outline-designer's menu, drag and Alt+arrow moves. Its slug and updated date follow the move like any page's; its title, content and lock stay.
+  - A single delete of a locked page is refused with 423, and outline-designer does not offer it. A bulk save may still delete it.
+- Rationale: The lock protects what someone wrote. Where a page sits is site structure, which the outline designer must stay able to change in one save, and a single move and a bulk move must agree. Rejected: a pure lock that blocks every operation, which would make bulk outline saves fail on any site with a locked page; and a lock that refuses single moves while bulk saves allow them, which made the same move succeed or fail depending on the door it came through.
+- Links: https://github.com/haxtheweb/issues/issues/3292, https://github.com/haxtheweb/haxcms-php/pull/986, https://github.com/haxtheweb/haxcms-nodejs/pull/472, https://github.com/haxtheweb/webcomponents/pull/1807, `haxcms/WARP.md`
 - Candidate: No
 
 - Title: One slug rule, and slugs change only when they have to

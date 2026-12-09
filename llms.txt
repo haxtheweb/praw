@@ -190,6 +190,12 @@ The Anthropic document skills (`docx`, `pdf`, `pptx`, `xlsx`) are source-availab
 npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx -g -y
 ```
 
+## Service Status
+
+- **status.hax.cloud**: uptime checks every 15 minutes for both HAX CDNs and the network's sites — https://status.hax.cloud
+- **summary.json**: the same data, machine-readable (current status, uptime and response time per check); read it before concluding a HAX service is down — https://raw.githubusercontent.com/haxtheweb/status/HEAD/history/summary.json
+- **Outage issues**: opened and closed automatically — https://github.com/haxtheweb/status/issues
+
 ## Documentation
 
 - PRAW Repository: https://github.com/haxtheweb/praw

@@ -355,7 +355,10 @@ if ECO_THEME:
                            "footerNote": "Built from PRAW on every push to main.",
                            "footer": [{"label": "Source: praw/ecosystem", "href": "https://github.com/haxtheweb/praw/tree/main/ecosystem"},
                                       # the roadmap as the web shows it: the main web's "What's coming" tour
-                                      {"label": "Roadmap", "href": by_id[page_of[("tour", "main", "roadmap")]]["slug"]}]}}
+                                      {"label": "Roadmap", "href": by_id[page_of[("tour", "main", "roadmap")]]["slug"]},
+                                      # the same links the other network sites' footers carry
+                                      {"label": "Report an issue", "href": "https://github.com/haxtheweb/issues/issues"},
+                                      {"label": "Service status", "href": "https://status.hax.cloud"}]}}
 site = {"id": str(uuid.uuid5(NS, "hax.cloud")), "title": "hax.cloud", "author": "HAXTheWeb", "description": SITE_DESCRIPTION,
         "license": "by-sa",
         "metadata": {"author": {"name": "HAXTheWeb", "socialLink": "https://github.com/haxtheweb"},

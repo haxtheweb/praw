@@ -252,6 +252,11 @@ Every rule has one of four scopes:
 
 ## ⚙️ Build & Development Workflow
 
+### Check status.hax.cloud Before Calling a HAX Service Down
+- **Rule ID**: `4a97ad12-73ae-4224-9790-978ccc6dfec8`
+- **Scope**: `global`
+- **Content**: Before reporting a hosted HAX service or CDN as down (cdn.hax.cloud, cdn.webcomponents.psu.edu, haxtheweb.org, hax.cloud, browser.hax.cloud, learn.hax.cloud, lab.hax.cloud, webcomponents.hax.cloud, hax.psu.edu), read the status data at https://raw.githubusercontent.com/haxtheweb/status/HEAD/history/summary.json (human view: https://status.hax.cloud), which is checked every 15 minutes. If it shows the service up, treat your failure as local (sandbox network allowlist, proxy, DNS or cache), say so, and don't file an outage. If it shows the service down, link the open outage issue in https://github.com/haxtheweb/status/issues instead of opening a duplicate in the unified queue.
+
 ### Testing — Use the Repo's Own Runner Config
 - **Rule ID**: `646fc5cf-6f1f-47e0-b48c-c54544cda490`
 - **Scope**: `webcomponents`

@@ -7,6 +7,7 @@ PRAW is the HAX ecosystem's central brain: the rules, skills, worldview and mach
 - **`WARP.md`**: the always-on rules for this repo and the ecosystem map. Start here.
 - **`RULES.md`**: the registry of every rule, by Rule ID and scope. Scoped rules: `webcomponents/WARP.md`, `haxcms/WARP.md`, `design-system/WARP.md`.
 - **`llms.txt`**: the machine-readable index of the ecosystem.
+- **`KNOWLEDGE.md`**: the decision records (each decision, why, and the options rejected). Other repos' AGENTS.md files link to the sections that affect them, so keep its section headings stable.
 - **`skills/`**: the workflow skills. Check here before assuming a HAX skill doesn't exist.
 - **`VOICE.md`** and **`WINS.md`** before writing any public copy.
 

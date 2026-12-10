@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A site's journey</title>
 <!-- Standalone: one file, no outside requests. Shown on hax.cloud on the How HAX fits together page. -->
-<meta name="description" content="An animated story of how a HAX site travels, with the Future Traveler as guide: stores called Kit suppliers hand out model rocket style Kits, the site is assembled as a package on a Workbench, beamed as copies to storage Waypoints, launched, routed by a Waypoint supplier to many destinations, and remixed back into a new Kit. Seven scenes with play, pause and step controls.">
+<meta name="description" content="An animated story of how a HAX site travels, with the Future Traveler as guide: the site is a model rocket bought as a Kit from a Kit supplier, built on a Workbench, cloned by a beam, launched at Waypoints, steered by Polaris, mirrored to several Waypoints at once, and landed to fly again or be remixed into a new Kit. Eight scenes with play, pause and step controls.">
 <style>
 /* VOICE: a playful motion explainer, Saturday-morning cartoon by way of a space agency
-   IDEA: a mission film strip: the site is cargo that travels from store to bench to the stars
+   IDEA: a mission film strip: the site is a reusable model rocket, from hobby shop to bench to the stars and back
    PICTURE: one wide SVG stage; the Future Traveler guides every scene
    COLOUR and TYPE: DDD navy sky, keystone yellow, original87 pink, creek teal; Roboto with Roboto Slab titles
    LAYOUT: title, stage, caption and controls stacked; scene chips scroll on phones */
@@ -27,7 +27,7 @@ h1{font:700 clamp(28px,4vw,44px)/1.05 "Roboto Slab",Georgia,serif;margin:0 0 6px
 </style>
 <div class="wrap">
 <h1 id="ttl">A site's journey</h1>
-<p class="lede" id="lede">Follow the Future Traveler as a HAX site is picked up as a Kit, assembled on a Workbench, beamed and launched through Waypoints, and remixed into the next Kit.</p>
+<p class="lede" id="lede">Follow the Future Traveler as a HAX site, built like a model rocket, is bought as a Kit, assembled on a Workbench, cloned, launched and mirrored through Waypoints, and flown again.</p>
 
 <style>
 .stage{position:relative;border-radius:18px;overflow:hidden;background:#001e44;aspect-ratio:16/9;box-shadow:0 10px 40px rgba(0,30,68,.25)}
@@ -51,6 +51,8 @@ h1{font:700 clamp(28px,4vw,44px)/1.05 "Roboto Slab",Georgia,serif;margin:0 0 6px
 .on .lit{animation:lit 1.2s ease-out .4s both}
 .on .twinkle{animation:twinkle 2.4s ease-in-out infinite}
 .on .spin{animation:spin 6s linear infinite}
+.on .clone{animation:clone 1.4s steps(6,end) both}
+.on .land{animation:land 3s cubic-bezier(.2,.8,.3,1) both}
 @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes slide{from{transform:translateX(var(--dx,-200px));opacity:0}to{transform:none;opacity:1}}
 @keyframes drop{from{transform:translateY(-120px);opacity:0}to{transform:none;opacity:1}}
@@ -62,6 +64,8 @@ h1{font:700 clamp(28px,4vw,44px)/1.05 "Roboto Slab",Georgia,serif;margin:0 0 6px
 @keyframes lit{from{fill:#e4e5e7}to{fill:#ffd21f}}
 @keyframes twinkle{50%{opacity:.25}}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes clone{0%{opacity:0}30%{opacity:.8}45%{opacity:.2}70%{opacity:.9}85%{opacity:.4}100%{opacity:1}}
+@keyframes land{from{transform:translateY(-420px)}to{transform:none}}
 .pop,.drop,.float,.launch,.flame,.spin{transform-box:fill-box;transform-origin:center}
 .flame{transform-origin:top}
 </style>
@@ -87,7 +91,7 @@ button svg{width:20px;height:20px;fill:currentColor}
 @media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}.cap{min-height:136px}}
 </style>
 <div class="bar">
-<div class="cap" aria-live="polite"><b id="capT">A site is a package</b><p id="capP">Everything a site is travels together: its outline, its pages, its files and its theme. Whoever holds the package owns the site.</p></div>
+<div class="cap" aria-live="polite"><b id="capT">A site is a model rocket</b><p id="capP">Every part travels together: the nose cone holds its outline, the body holds its pages, the bay holds its files and the fins are its theme. Whoever holds the rocket owns the site.</p></div>
 <div class="ctl">
 <button type="button" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>Back</button>
 <button type="button" id="play" class="primary"><svg viewBox="0 0 24 24" id="playIco"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg><span id="playTxt">Pause</span></button>
@@ -102,13 +106,14 @@ button svg{width:20px;height:20px;fill:currentColor}
 /* embedded on a page that has its own title (?embed): drop the title and intro here */
 if(new URLSearchParams(location.search).has("embed")){document.getElementById("ttl").hidden=true;document.getElementById("lede").hidden=true}
 const S=[
- ["A site is a package","Everything a site is travels together: its outline, its pages, its files and its theme. Whoever holds the package owns the site."],
- ["Kit suppliers are the stores","Like a hobby shop full of model rocket kits, a Kit supplier hands out Kits: every part and the instructions, not yet built. The GeoCities Generator builds one to order."],
- ["Assembled on the Workbench","The Kit is opened on a Workbench. Pages and blocks snap into the package, plugins add new abilities, and the parts that draw it arrive from the CDN."],
- ["Beam a copy anywhere","A beam sends an exact copy somewhere to keep it: this computer, Google Drive, GitHub. Beams go both ways, so any copy can come back to a Workbench."],
- ["Launch","When it's ready, the package becomes a rocket. Launch sends it live, at an address people can visit."],
- ["Waypoint suppliers route it","An institution's own supplier, like Polaris, takes the package and sends it to the right Waypoints: open, course, private, stage and archive."],
- ["Every site can be the next Kit","Remix a launched site and it goes back on the shelf as a Kit for someone else to build. The trip starts again."]];
+ ["A site is a model rocket","Every part travels together: the nose cone holds its outline, the body holds its pages, the bay holds its files and the fins are its theme. Whoever holds the rocket owns the site."],
+ ["Buy the kit from a Kit supplier","Like a hobby shop full of model rocket kits, a Kit supplier sells Kits: every part and the instructions, not yet built. The GeoCities Generator builds one to order."],
+ ["Build it on your Workbench","The Kit is opened on a Workbench and the rocket comes together: pages slot into the body, plugins strap on new abilities, and the parts that draw it arrive from the CDN."],
+ ["Clone it with a beam","You can't copy a real rocket. A HAX one you can: a beam makes an exact clone and keeps it somewhere safe, like this computer, Google Drive or GitHub. Clones can beam back to any Workbench."],
+ ["Launch at any Waypoint","A Waypoint is a target your rocket can launch to: GitHub Pages, Surge, your campus. Pick one, press Launch, and the site is live there."],
+ ["Polaris points the way","A Waypoint supplier like Polaris is the map and the coordinate system. It knows where each of its Waypoints is, open, course, private, stage or archive, and steers each rocket to the right target."],
+ ["Mirror a launch","One launch can go out to several Waypoints at the same moment, mirrored, with one address marked as the original so everyone knows which is the source."],
+ ["Reusable, not single-use","HAX rockets come back. Land it, refit it and launch it again, or remix it into a Kit on the shelf for someone else to build. The trip starts again."]];
 const N="http://www.w3.org/2000/svg",art=document.getElementById("art");
 /* the Future Traveler as HAX ships him (hax-network-bar, today era), 24 grid */
 const trav=(x,y,s,lit,cls="")=>`<g transform="translate(${x} ${y}) scale(${s/24})"><g class="${cls}">
@@ -120,78 +125,101 @@ ${lit?`<g stroke="#f2b632" stroke-width=".5" stroke-linecap="round"><path d="M12
 <rect x="3" y="14.4" width="18" height="2.4" rx="1.2" fill="#1d5e3c"/>
 <g fill="#1d5e3c"><circle cx="8.2" cy="16.6" r="3.4"/><circle cx="15.8" cy="16.6" r="3.4"/></g>
 <g fill="#2fd3e0"><circle cx="8.2" cy="16.6" r="2.2"/><circle cx="15.8" cy="16.6" r="2.2"/></g></g></g>`;
-/* the site package: a crate with its four parts */
-const pkg=(x,y,s=1,cls="")=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}">
-<path d="M0 22 60 0l60 22v78l-60 24L0 100Z" fill="#bf8226"/><path d="M0 22l60 22 60-22" fill="none" stroke="#7a4f12" stroke-width="3"/><path d="M60 44v80" stroke="#7a4f12" stroke-width="3"/>
-<path d="M0 22l60 22v80L0 100Z" fill="#d79a3c"/><text x="30" y="78" class="lbl dk" text-anchor="middle" style="font-size:13px" transform="skewY(20) translate(0 -12)">site</text>
-<rect x="72" y="52" width="36" height="12" rx="3" fill="#ffd100" transform="skewY(-20) translate(0 30)"/></g></g>`;
+/* the site as a model rocket, standing on its base at 0,0, 200 tall at scale 1.
+   o: {fire: flames, legs: landing legs, ghost: a clone's outline look} */
+const rocket=(x,y,sc=1,o={})=>`<g transform="translate(${x} ${y}) scale(${sc})"><g${o.ghost?' opacity=".9"':""}>
+${o.fire?`<path class="flame" d="M-16 2Q0 80 16 2Z" fill="#ffd100"/><path class="flame" d="M-9 2Q0 52 9 2Z" fill="#e98300"/>`:""}
+${o.legs?`<path d="M-24-6l-22 30M24-6l22 30" stroke="#a2aaad" stroke-width="6" stroke-linecap="round"/>`:""}
+<path d="M-26 -40l-24 44 24-8zM26 -40l24 44-24-8z" fill="${o.ghost?"none":"#bc204b"}" stroke="${o.ghost?"#2fd3e0":"none"}" stroke-width="3"/>
+<rect x="-26" y="-130" width="52" height="130" rx="6" fill="${o.ghost?"rgba(47,211,224,.18)":"#eef3f7"}" stroke="${o.ghost?"#2fd3e0":"none"}" stroke-width="3"/>
+${o.ghost?"":`<rect x="-26" y="-56" width="52" height="10" fill="#1e407c"/><text x="0" y="-18" text-anchor="middle" font-size="15" font-weight="900" fill="#bc204b" font-family="Roboto,Arial,sans-serif">HAX</text>`}
+<circle cy="-96" r="15" fill="${o.ghost?"none":"#2fd3e0"}" stroke="${o.ghost?"#2fd3e0":"#1d5e3c"}" stroke-width="4"/>
+<path d="M0-200C24-178 30-150 26-130H-26C-30-150-24-178 0-200Z" fill="${o.ghost?"rgba(47,211,224,.18)":"#ffd100"}" stroke="${o.ghost?"#2fd3e0":"none"}" stroke-width="3"/></g></g>`;
+/* a rocket that flies along a path when its scene starts (SMIL, begun by show()) */
+const flight=(d,sc,dur,delay=0,o={})=>`<g><g transform="rotate(90) translate(0 ${100*sc})">${rocket(0,0,sc,Object.assign({fire:true},o))}</g><animateMotion begin="indefinite" dur="${dur}s" fill="freeze" rotate="auto" path="${d}" data-delay="${delay}" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .5 1"/></g>`;
 const stars=()=>{let o="";for(let i=0;i<46;i++){const x=(i*197)%960,y=(i*113)%300,r=(i%3)*.6+.6;o+=`<circle class="${i%4?"":"twinkle"}" cx="${x}" cy="${y}" r="${r}" fill="#e8f0ff" opacity=".8"/>`}return o};
 const ground=`<path d="M0 470h960v70H0z" fill="#0b2a55"/><path d="M0 470h960" stroke="#1e407c" stroke-width="3"/>`;
+const pad=(x,y=470,w=150)=>`<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-10" width="${w}" height="14" rx="4" fill="#314d64"/><path d="M${-w/2+20} -10l-14-60M${w/2-20} -10l14-60" stroke="#314d64" stroke-width="7"/></g>`;
 const kitBox=(x,y,c,label,cls="",dx=0)=>`<g transform="translate(${x} ${y})"><g class="${cls}" style="--dx:${dx}px"><rect width="74" height="96" rx="6" fill="${c}"/><rect x="4" y="6" width="66" height="20" rx="3" fill="#fff"/><text x="37" y="20" text-anchor="middle" class="lbl dk" style="font-size:12px">${label}</text><path d="M37 34l10 26H27z" fill="#fff"/><rect x="31" y="60" width="12" height="16" fill="#fff"/><path d="M31 76l-8 10h8zM43 76l8 10h-8z" fill="#fff" opacity=".8"/></g></g>`;
 const store=(x,y,w,name,c,awn)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="210" rx="6" fill="#0f3366"/><path d="M0 0h${w}v30H0z" fill="${c}"/>${Array.from({length:Math.floor(w/30)},(_,i)=>`<path d="M${i*30} 30h30l-15 18z" fill="${i%2?awn:c}"/>`).join("")}<text x="${w/2}" y="21" text-anchor="middle" class="lbl">${name}</text><rect x="14" y="160" width="${w-28}" height="8" fill="#314d64"/></g>`;
-const wp=(x,y,c,name,icon,d=0)=>`<g transform="translate(${x} ${y})"><g class="pop" style="animation-delay:${d}s"><ellipse cx="0" cy="34" rx="46" ry="10" fill="#000" opacity=".25"/><path d="M-40 30h80l-10-12h-60z" fill="#314d64"/><circle cx="0" cy="-6" r="28" fill="${c}"/><path d="${icon}" transform="translate(-12 -18)" fill="${["#ffd100","#a2aaad"].includes(c)?"#001e44":"#fff"}"/><text y="60" text-anchor="middle" class="lbl">${name}</text></g></g>`;
-const I={folder:"M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z",cloud:"M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",code:"M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z",lock:"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",open:"M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z",school:"M5 13.18v4L12 21l7-3.82v-4L12 17zM12 3 1 9l11 6 9-4.91V17h2V9z",eye:"M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z",book:"M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z",globe:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"};
+/* a Waypoint: a target ring with its icon and name */
+const wp=(x,y,c,name,icon,d=0,r=30)=>`<g transform="translate(${x} ${y})"><g class="pop" style="animation-delay:${d}s"><circle r="${r+12}" fill="none" stroke="${c}" stroke-width="3" opacity=".5"/><circle r="${r}" fill="${c}"/><path d="${icon}" transform="translate(-12 -12)" fill="${["#ffd100","#a2aaad"].includes(c)?"#001e44":"#fff"}"/><text y="${r+32}" text-anchor="middle" class="lbl">${name}</text></g></g>`;
+const I={folder:"M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z",cloud:"M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",code:"M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z",lock:"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",open:"M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z",school:"M5 13.18v4L12 21l7-3.82v-4L12 17zM12 3 1 9l11 6 9-4.91V17h2V9z",eye:"M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z",book:"M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z",globe:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z",bolt:"M7 2v11h3v9l7-12h-4l4-8z",star:"M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"};
 const bench=(x,y)=>`<g transform="translate(${x} ${y}) scale(4.4)" fill="none" stroke="#eef3f7" stroke-width="2" stroke-linecap="round"><rect x="6" y="40" width="52" height="4" rx="2" fill="#eef3f7"/><path d="M12 44V58M52 44V58M12 52H52"/><path d="M12 40V30l6-6"/><circle cx="20" cy="22" r="7" fill="#EF9F27" stroke="none" opacity=".3"/><path d="M15 21l7-4 2 5z" fill="#EF9F27" stroke="none"/></g>`;
+const tag=(x,y,t,c,d,lx,ly)=>`<g class="pop" style="animation-delay:${d}s"><path d="M${lx} ${ly}L${x} ${y}" stroke="${c}" stroke-width="2"/><rect x="${x-52}" y="${y-18}" width="104" height="36" rx="18" fill="${c}"/><text x="${x}" y="${y+6}" text-anchor="middle" class="lbl${c==="#ffd100"?" dk":""}">${t}</text></g>`;
+/* Polaris targets, shared by its two scenes */
+const PT=[[120,"#ffd100","Open",I.open],[270,"#3ea39e","OER",I.globe],[420,"#1e407c","Course",I.school],[570,"#491d70","Private",I.lock],[720,"#a2aaad","Stage",I.eye],[860,"#4a7729","Archive",I.book]];
 
 const scenes=[
-/* 1 package */ `${stars()}${ground}
-<g class="float">${trav(140,150,170,true)}</g>
-<g transform="translate(470 170)">${pkg(0,0,1.9,"pop")}</g>
-${[["outline",380,150],["pages",380,260],["files",760,150],["theme",760,260]].map(([t,x,y],i)=>`<g class="pop" style="animation-delay:${.5+i*.25}s"><rect x="${x-55}" y="${y-20}" width="110" height="40" rx="20" fill="#3ea39e"/><text x="${x}" y="${y+6}" text-anchor="middle" class="lbl">${t}</text></g>`).join("")}`,
-/* 2 stores */ `${stars()}${ground}
+/* 1 the site is a rocket */ `${stars()}${ground}${pad(480)}
+<g class="float">${trav(110,140,160,true)}</g>
+<g class="pop">${rocket(480,458,1.6)}</g>
+${tag(700,170,"outline","#ffd100",.5,505,160)}${tag(700,300,"files","#3ea39e",.75,505,305)}${tag(260,330,"pages","#e98300",1,450,345)}${tag(700,410,"theme","#bc204b",1.25,545,420)}`,
+/* 2 Kit suppliers sell the kits */ `${stars()}${ground}
 ${store(60,220,300,"Kit supplier","#bc204b","#ffd100")}${store(400,220,300,"GeoCities Generator","#3ea39e","#ffd100")}
 ${kitBox(85,284,"#e98300","Course","drop")}${kitBox(170,284,"#1e407c","Brand","drop")}${kitBox(255,284,"#99cc00","Blank","drop")}
 ${kitBox(425,284,"#bc204b","Retro","drop")}${kitBox(510,284,"#009cde","Fans","drop")}${kitBox(595,284,"#ac8dce","Webring","drop")}
 ${kitBox(780,370,"#e98300","Course","slide",-560)}
 <g class="float">${trav(760,150,140,false)}</g>`,
-/* 3 workbench */ `${stars()}${ground}
-${bench(250,200)}
-<g class="float">${trav(90,120,140,true)}</g>
-${pkg(330,240,1.1,"pop")}
-${[["page",300,90],["page",380,60],["block",620,80],["block",700,120]].map(([t,x,y],i)=>`<g class="drop" style="animation-delay:${.4+i*.3}s"><rect x="${x}" y="${y}" width="64" height="40" rx="6" fill="#fff"/><text x="${x+32}" y="${y+25}" text-anchor="middle" class="lbl dk" style="font-size:13px">${t}</text></g>`).join("")}
-<g class="pop" style="animation-delay:1.6s"><rect x="770" y="300" width="120" height="44" rx="22" fill="#ac8dce"/><text x="830" y="328" text-anchor="middle" class="lbl dk">plugin</text><path d="M770 322h-40" stroke="#ac8dce" stroke-width="6"/></g>
-<g transform="translate(760 40)"><path d="M30 60a28 28 0 0 1 4-55 36 36 0 0 1 68 8 24 24 0 0 1 8 47z" fill="#009cde"/><text x="66" y="44" text-anchor="middle" class="lbl">CDN</text><path class="route" d="M60 66C40 130 20 190-150 230" fill="none" stroke="#009cde" stroke-width="4"/></g>`,
-/* 4 beam */ `${stars()}${ground}
-${bench(40,230)}${pkg(150,294,.9)}
-<g class="float">${trav(60,120,110,false)}</g>
-${[[640,120,"#314d64","This computer",I.folder],[780,250,"#4a7729","Google Drive",I.cloud],[620,370,"#262626","GitHub",I.code]].map(([x,y,c,n,ic],i)=>`<path class="beam" style="animation-delay:${i*.3}s" d="M270 330L${x-40} ${y-10}L${x-40} ${y+10}Z" fill="#2fd3e0" opacity=".6"/>${wp(x,y,c,n,ic)}`).join("")}
-<path class="beamback" d="M630 380L280 345L280 360Z" fill="#ffd100" opacity=".5"/>
-<text x="430" y="440" class="lbl sm" text-anchor="middle">copies come back too</text>`,
-/* 5 launch */ `${stars()}${ground}
-<g transform="translate(480 470)"><rect x="-90" y="-10" width="180" height="14" rx="4" fill="#314d64"/><path d="M-70 -10l-20-80M70 -10l20-80" stroke="#314d64" stroke-width="8"/></g>
-<g class="launch"><g transform="translate(480 300)">
-<path d="M0-150c40 40 46 110 30 150h-60C-46-40-40-110 0-150z" fill="#eef3f7"/><circle cy="-80" r="18" fill="#2fd3e0" stroke="#1d5e3c" stroke-width="5"/>
-<path d="M-30 0l-26 40 30-10zM30 0l26 40-30-10z" fill="#bc204b"/>${pkg(-28,-42,.48)}
-<path class="flame" d="M-18 20Q0 110 18 20Z" fill="#ffd100"/><path class="flame" d="M-10 20Q0 80 10 20Z" fill="#e98300"/></g></g>
-<g class="float">${trav(120,150,130,true)}</g>
-<g transform="translate(800 110)"><g class="pop" style="animation-delay:2.8s"><circle r="44" fill="#ffd100"/><path d="${I.globe}" transform="translate(-24 -24) scale(2)" fill="#001e44"/><text y="74" text-anchor="middle" class="lbl">live</text></g></g>`,
-/* 6 polaris */ `${stars()}${ground}
-<g transform="translate(480 120)"><g class="spin"><path d="M0-56 12-12 56 0 12 12 0 56-12 12-56 0-12-12z" fill="#ffd100"/></g><circle r="20" fill="#fff"/><text y="88" text-anchor="middle" class="ttl">Polaris</text><text y="108" text-anchor="middle" class="lbl sm">Waypoint supplier</text></g>
-${pkg(80,180,.8,"slide")}<path class="route" d="M180 230C300 200 360 160 420 130" fill="none" stroke="#ffd100" stroke-width="4"/>
-${[[120,"#ffd100","Open",I.open],[260,"#3ea39e","OER",I.globe],[400,"#1e407c","Course",I.school],[540,"#491d70","Private",I.lock],[680,"#a2aaad","Stage",I.eye],[820,"#4a7729","Archive",I.book]].map(([x,c,n,ic],i)=>`<path class="route" d="M480 178C${480+(x-480)*.4} 260 ${x} 300 ${x} 360" fill="none" stroke="${c}" stroke-width="3"/>${wp(x,396,c,n,ic,.3+i*.2)}`).join("")}
-<g class="float">${trav(820,40,90,true)}</g>`,
-/* 7 remix */ `${stars()}${ground}
-<g transform="translate(780 110)"><circle r="44" fill="#ffd100"/><path d="${I.globe}" transform="translate(-24 -24) scale(2)" fill="#001e44"/><text y="74" text-anchor="middle" class="lbl">a live site</text></g>
-<path class="route" d="M730 140C560 130 420 180 340 260" fill="none" stroke="#bc204b" stroke-width="5"/>
-<g transform="translate(560 150)"><circle r="26" fill="#bc204b"/><text y="6" text-anchor="middle" class="lbl">remix</text></g>
-${store(80,220,300,"Kit supplier","#bc204b","#ffd100")}
-${kitBox(105,284,"#e98300","Course")}${kitBox(190,284,"#1e407c","Brand")}${kitBox(275,284,"#bc204b","New Kit","drop")}
-<g class="float">${trav(560,280,150,true)}</g>`];
+/* 3 the Workbench */ `${stars()}${ground}
+${bench(240,200)}
+<g class="float">${trav(70,110,130,true)}</g>
+${kitBox(300,312,"#e98300","Course")}
+<g class="drop" style="animation-delay:.3s">${rocket(500,376,1.05)}</g>
+${[["page",560,70],["page",630,110]].map(([t,x,y],i)=>`<g class="drop" style="animation-delay:${.9+i*.3}s"><rect x="${x}" y="${y}" width="64" height="40" rx="6" fill="#fff"/><text x="${x+32}" y="${y+25}" text-anchor="middle" class="lbl dk" style="font-size:13px">${t}</text><path d="M${x} ${y+20}Q${x-30} ${y+60} 530 ${y<100?190:240}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 6"/></g>`).join("")}
+<g class="pop" style="animation-delay:1.6s"><rect x="560" y="300" width="70" height="120" rx="30" fill="#ac8dce"/><text x="595" y="365" text-anchor="middle" class="lbl dk">plugin</text><path d="M560 330h-28M560 390h-28" stroke="#ac8dce" stroke-width="6"/></g>
+<g transform="translate(760 40)"><path d="M30 60a28 28 0 0 1 4-55 36 36 0 0 1 68 8 24 24 0 0 1 8 47z" fill="#009cde"/><text x="66" y="44" text-anchor="middle" class="lbl">CDN</text><path class="route" d="M60 66C40 130 0 170-190 200" fill="none" stroke="#009cde" stroke-width="4"/></g>`,
+/* 4 clone it with a beam */ `${stars()}${ground}
+${bench(20,230)}${rocket(160,406,.85)}
+<g class="float">${trav(30,90,100,true)}</g>
+${[[560,150,"#314d64","This computer",I.folder],[760,150,"#4a7729","Google Drive",I.cloud],[660,330,"#262626","GitHub",I.code]].map(([x,y,c,n,ic],i)=>`
+<path class="beam" style="animation-delay:${i*.3}s" d="M200 270L${x-36} ${y-60}L${x+36} ${y-60}Z" fill="#2fd3e0" opacity=".35"/>
+<g class="clone" style="animation-delay:${.6+i*.4}s">${rocket(x,y+20,.55,{ghost:true})}</g>
+<g transform="translate(${x} ${y+60})"><rect x="-74" y="-12" width="148" height="34" rx="17" fill="${c}"/><path d="${ic}" transform="translate(-66 -7) scale(.9)" fill="#fff"/><text x="10" y="11" text-anchor="middle" class="lbl sm">${n}</text></g>`).join("")}
+<path class="beamback" d="M640 420L240 330L240 350Z" fill="#ffd100" opacity=".45"/>
+<text x="430" y="452" class="lbl sm" text-anchor="middle">clones beam back too</text>`,
+/* 5 launch at any Waypoint */ `${stars()}${ground}${pad(180)}
+<path class="route" d="M180 400C260 120 520 60 700 120" fill="none" stroke="#ffd100" stroke-width="3" opacity=".7"/>
+${wp(700,120,"#262626","GitHub Pages",I.code,.2)}${wp(840,250,"#e98300","Surge",I.bolt,.4)}${wp(560,250,"#1e407c","Your campus",I.school,.6)}
+${flight("M180 400C260 120 520 60 700 120",.45,2.6,.6)}
+<g class="float">${trav(40,160,110,true)}</g>`,
+/* 6 Polaris points the way */ `${stars()}${ground}
+<g opacity=".25" stroke="#96bee6" stroke-width="1">${Array.from({length:9},(_,i)=>`<path d="M${i*120} 0V470"/>`).join("")}${Array.from({length:4},(_,i)=>`<path d="M0 ${i*120+20}H960"/>`).join("")}</g>
+<g transform="translate(480 90)"><g class="spin"><path d="M0-50 11-11 50 0 11 11 0 50-11 11-50 0-11-11z" fill="#ffd100"/></g><circle r="16" fill="#fff"/><text x="70" y="8" class="ttl">Polaris</text><text x="70" y="30" class="lbl sm">Waypoint supplier</text></g>
+${PT.map(([x,c,n,ic],i)=>`<path d="M480 140C${480+(x-480)*.4} 230 ${x} 280 ${x} 340" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 8" opacity=".8"/>${wp(x,380,c,n,ic,.2+i*.15,26)}`).join("")}
+<path class="route" d="M480 140C432 230 420 280 420 340" fill="none" stroke="#ffd100" stroke-width="4"/>
+${flight("M60 460C200 300 380 150 480 140C432 230 420 280 420 345",.32,3.4,.6)}
+<g class="float">${trav(30,40,80,true)}</g>`,
+/* 7 mirror a launch */ `${stars()}${ground}${pad(480)}
+${[[150,150,"#262626","GitHub Pages",I.code,false],[480,90,"#ffd100","Open",I.open,true],[810,150,"#3ea39e","OER",I.globe,false]].map(([x,y,c,n,ic,canon],i)=>`${wp(x,y,c,n,ic,.2+i*.15)}${canon?`<g transform="translate(${x+44} ${y-40})"><g class="pop" style="animation-delay:2.8s"><path d="${I.star}" transform="translate(-14 -14) scale(1.15)" fill="#ffd100"/><text x="18" y="6" class="lbl sm">original</text></g></g>`:""}
+${flight(`M480 400C480 300 ${x} ${y+160} ${x} ${y+40}`,.36,2.4,.7,{ghost:!canon})}`).join("")}
+<g class="float">${trav(800,330,90,true)}</g>`,
+/* 8 reusable, not single-use */ `${stars()}${ground}${pad(560)}
+<g class="land">${rocket(560,458,.9,{fire:true,legs:true})}</g>
+${store(60,220,300,"Kit supplier","#bc204b","#ffd100")}
+${kitBox(85,284,"#e98300","Course")}${kitBox(170,284,"#1e407c","Brand")}${kitBox(255,284,"#bc204b","Remix","drop")}
+<path class="route" d="M500 380C440 360 380 340 340 330" fill="none" stroke="#bc204b" stroke-width="4"/>
+<g transform="translate(430 300)"><g class="pop" style="animation-delay:2.4s"><circle r="26" fill="#bc204b"/><text y="6" text-anchor="middle" class="lbl">remix</text></g></g>
+<g transform="translate(720 150)"><g class="pop" style="animation-delay:3s"><path d="M0-40a40 40 0 1 1-28 12" fill="none" stroke="#ffd100" stroke-width="5"/><path d="M-40-36-28-28-26-42" fill="none" stroke="#ffd100" stroke-width="5"/><text y="70" text-anchor="middle" class="lbl">launch again</text></g></g>
+<g class="float">${trav(800,330,100,true)}</g>`];
 
 art.innerHTML=scenes.map((s,i)=>`<g class="scene" data-i="${i}">${s}</g>`).join("");
 const G=[...art.querySelectorAll(".scene")],chips=document.getElementById("chips");
 chips.innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${i+1}. ${s[0]}</button>`).join("");
 const capT=document.getElementById("capT"),capP=document.getElementById("capP"),playTxt=document.getElementById("playTxt"),playIco=document.getElementById("playIco");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let cur=-1,playing=!reduce,timer=null;
+let cur=-1,playing=!reduce,timer=null,fly=null;
 function show(i){
   i=(i+S.length)%S.length;
   G.forEach((g,k)=>{g.classList.remove("on");if(k===i){void g.getBBox();requestAnimationFrame(()=>g.classList.add("on"))}});
+  /* flights along their paths: restart for this scene; with reduced motion they stay on the pad */
+  clearTimeout(fly);
+  if(!reduce)fly=setTimeout(()=>G[i].querySelectorAll("animateMotion").forEach(m=>{try{m.beginElementAt(+m.dataset.delay||0)}catch(e){}}),50);
   cur=i;capT.textContent=S[i][0];capP.textContent=S[i][1];
   chips.querySelectorAll("button").forEach((b,k)=>b.toggleAttribute("aria-current",false)||k===i&&b.setAttribute("aria-current","step"));
   arm();
 }
-function arm(){clearTimeout(timer);if(playing)timer=setTimeout(()=>show(cur+1),7000)}
+function arm(){clearTimeout(timer);if(playing)timer=setTimeout(()=>show(cur+1),8000)}
 function setPlay(p){playing=p;playTxt.textContent=p?"Pause":"Play";playIco.innerHTML=p?'<path d="M6 19h4V5H6zm8-14v14h4V5z"/>':'<path d="M8 5v14l11-7z"/>';arm()}
 document.getElementById("play").addEventListener("click",()=>setPlay(!playing));
 document.getElementById("prev").addEventListener("click",()=>{setPlay(false);show(cur-1)});

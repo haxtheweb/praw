@@ -225,8 +225,18 @@ for k, to in CATS.get("tiles", {}).items():
 EXTRA = json.load(open(os.path.join(ECO, "site", "extra-pages.json"))) if os.path.exists(os.path.join(ECO, "site", "extra-pages.json")) else []
 # tours
 tours_root = add("tours", "Tours", None, unique("tours"), "Walks through the ecosystem web, one step at a time.", 1 + cat_roots)
+# an extra page with "parent" (another extra page's slug, listed before it) sits under that page: its address is
+# <parent>/<slug> and its hand-written file <parent>__<slug>.html (hax.cloud/developers/theme-settings)
+extra_of, extra_n = {}, {}
 for n, x in enumerate(EXTRA):
-    add(f"page:{x['slug']}", x["title"], None, unique(slug(x["slug"])), x.get("description", ""), 2 + cat_roots + n)
+    par = extra_of.get(x.get("parent")) if x.get("parent") else None
+    if x.get("parent") and not par: sys.exit(f"extra-pages.json: {x['slug']} names parent {x['parent']!r}, which is not an earlier extra page")
+    if par:
+        extra_n[par] = extra_n.get(par, 0) + 1
+        path = next(it["slug"] for it in items if it["id"] == par) + "/" + slug(x["slug"])
+        extra_of[x["slug"]] = add(f"page:{x['slug']}", x["title"], par, unique(path), x.get("description", ""), extra_n[par] - 1)
+    else:
+        extra_of[x["slug"]] = add(f"page:{x['slug']}", x["title"], None, unique(slug(x["slug"])), x.get("description", ""), 2 + cat_roots + n)
 tn = 0
 for w, _ in order:
     for t in WEBS[w]["data"].get("tours", []):

@@ -18,5 +18,11 @@
     "slug": "developers",
     "title": "Developers",
     "description": "Everything for building with HAX: the CLI, the site API, MCP and WebMCP, agent skills, datasets and how to contribute. Free and open source, no keys needed."
+  },
+  {
+    "slug": "theme-settings",
+    "parent": "developers",
+    "title": "Theme settings",
+    "description": "Give a HAXcms theme its own settings form: declare the form, read the values in the theme, and save them from Appearance, the CLI or an agent."
   }
 ]

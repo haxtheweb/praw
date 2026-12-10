@@ -1,0 +1,85 @@
+<p>A HAXcms theme can have settings of its own: a tagline, whether to show a hit counter, which of two layouts to use. The theme declares a form. Site owners fill it in under Appearance, and the theme reads the values. The values are saved in the site's public <code>_config</code> folder, so they are cloned, committed, published and carried in Kits with the site. They are never written as loose fields in <code>site.json</code>.</p>
+<p>This page is for theme authors and for agents building themes. The full rules (field limits, refusal codes, routes) are in the <a href="https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#theme-settings-the-theme-settings-entity">theme-settings entity spec</a>, and both backends are tested against its conformance cases.</p>
+<h2>1. Write the form</h2>
+<p>A form is a JSON file holding HAXSchema <code>configure</code> fields, the same format a plugin's settings use:</p>
+<code-sample type="json" copy-clipboard-button>
+<template preserve-content="preserve-content">{
+  "configure": [
+    { "property": "tagline", "title": "Tagline", "description": "Shown under the site title", "inputMethod": "textfield" },
+    { "property": "counter", "title": "Show a hit counter", "inputMethod": "boolean" },
+    { "property": "layout", "title": "Layout", "inputMethod": "select", "options": { "wide": "Wide", "narrow": "Narrow" } }
+  ]
+}</template>
+</code-sample>
+<ul>
+  <li>Field types: <code>textfield</code>, <code>url</code>, <code>email</code>, <code>colorpicker</code> and <code>textarea</code> hold text, <code>number</code> a number, <code>boolean</code> true or false, and <code>select</code> one of its <code>options</code> keys. Any other field type is dropped.</li>
+  <li>A <code>property</code> starts with a letter and holds only letters, digits and underscores (up to 64). A form keeps at most 64 fields.</li>
+  <li>Nothing secret goes in a theme setting: a site's <code>_config</code> is published, so a field marked <code>x-secret</code> is dropped. Secrets belong in a plugin's private settings.</li>
+</ul>
+<p>Put defaults in <code>settings.defaults.json</code> in the same folder as the form, as an object of property names to values: <code>{ "tagline": "Welcome to my homepage", "counter": true, "layout": "wide" }</code>.</p>
+<h2>2. Point the theme at it</h2>
+<ul>
+  <li><strong>A theme that ships in a package</strong> (an entry in the theme registry, <code>themes.json</code>) names its form with <code>settings</code> in its registry entry, relative to its package folder: <code>"settings": "lib/settings.json"</code>.</li>
+  <li><strong>A site's own theme</strong> (in the site's <code>custom/</code> folder) names it in <code>site.json</code>, beside <code>element</code> and <code>path</code> in <code>metadata.theme</code>, relative to the site folder: <code>"settings": "./custom/settings.json"</code>.</li>
+</ul>
+<p>The path has to stay inside its folder and end in <code>.json</code>. A package theme's form only ever comes from its registry entry, so a site can't point a shared theme at a different form.</p>
+<h2>3. Read the values in the theme</h2>
+<p>Themes extend <code>HAXCMSLitElementTheme</code>. Say the theme has settings, then use <code>this.themeSettings</code>:</p>
+<code-sample type="javascript" copy-clipboard-button>
+<template preserve-content="preserve-content">import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { html } from "lit";
+
+const DEFAULTS = { tagline: "Welcome to my homepage", counter: true, layout: "wide" };
+
+class MyTheme extends HAXCMSLitElementTheme {
+  static get tag() {
+    return "my-theme";
+  }
+  static get hasThemeSettings() {
+    return true;
+  }
+  render() {
+    const settings = { ...DEFAULTS, ...this.themeSettings };
+    return html`&lt;div class="layout-${settings.layout}"&gt;
+      &lt;p class="tagline"&gt;${settings.tagline}&lt;/p&gt;
+      ${settings.counter ? html`&lt;div class="counter" part="counter"&gt;&lt;/div&gt;` : ""}
+      &lt;slot&gt;&lt;/slot&gt;
+    &lt;/div&gt;`;
+  }
+}
+globalThis.customElements.define(MyTheme.tag, MyTheme);</template>
+</code-sample>
+<ul>
+  <li><code>hasThemeSettings</code> returning <code>true</code> makes the theme load its values. Themes without it never ask for settings.</li>
+  <li><code>themeSettings</code> comes from the site API on a live server and from <code>_config/themes/&lt;element&gt;.json</code> on a static host. It is <code>{}</code> until the site saves settings, so keep your defaults in the theme as well (the same values as <code>settings.defaults.json</code>).</li>
+  <li>When someone saves under Appearance, <code>themeSettings</code> updates without a reload.</li>
+  <li>Treat every value as text: render it as text or an attribute value, never as markup. A link-like value goes through <code>sanitizeURLValue</code> from <code>@haxtheweb/utils/lib/url.js</code> before it reaches an <code>href</code>.</li>
+</ul>
+<h2>4. Where people change them</h2>
+<ul>
+  <li><strong>The editor:</strong> Appearance shows the form below the theme picker, drawn with simple-fields like plugin settings, and saves it with the rest of Appearance.</li>
+  <li><strong>The CLI:</strong> <code>hax site site:theme-settings</code> shows the form and the values in effect. <code>hax site site:theme-settings-save --theme-settings '{"tagline":"Hello"}'</code> saves them. Both use the active theme unless you pass <code>--theme &lt;element&gt;</code>. A value of <code>null</code> or <code>""</code> puts a setting back to its default.</li>
+  <li><strong>Agents:</strong> <a href="https://github.com/haxtheweb/haxcms-mcp">haxcms-mcp</a> has the same two operations, and the site API has them at <code>GET</code> and <code>POST /x/api/v1/themes/{element}/settings</code>.</li>
+</ul>
+<p>A save keeps only the form's properties. A property the form doesn't have, or a value it doesn't accept, is refused and nothing is written.</p>
+<h2>What gets saved</h2>
+<p>One file per theme, <code>_config/themes/&lt;element&gt;.json</code>, holding every value with the defaults filled in. That way a static host, which has no API, shows the same thing the server does:</p>
+<code-sample type="json" copy-clipboard-button>
+<template preserve-content="preserve-content">{
+  "values": { "tagline": "Welcome to my homepage", "counter": true, "layout": "wide" },
+  "schemaVersion": 1
+}</template>
+</code-sample>
+<ul>
+  <li>Switching themes keeps the old theme's file, so switching back finds its settings.</li>
+  <li>"Save to Kits" carries the active theme's settings, and a site made from that Kit gets them when it uses the same theme.</li>
+  <li>If a theme release changes a default, a site picks up the new default the next time its settings are saved.</li>
+</ul>
+<h2>Checklist for a new theme with settings</h2>
+<ul>
+  <li>The form and <code>settings.defaults.json</code> sit together, and the registry entry or <code>metadata.theme.settings</code> points at the form.</li>
+  <li><code>static get hasThemeSettings() { return true; }</code> is set, and the theme falls back to its own defaults when <code>themeSettings</code> is empty.</li>
+  <li>Values are rendered as text, and links go through <code>sanitizeURLValue</code>.</li>
+  <li><code>hax audit theme</code> passes, and the theme looks right with no saved settings, with saved settings, and as a static build.</li>
+</ul>
+<p>The first theme to use settings is the <a href="https://github.com/rickmanelius/geocities-haxcms">GeoCities theme</a>. The work is tracked in <a href="https://github.com/haxtheweb/issues/issues/3465">haxtheweb/issues#3465</a>.</p>

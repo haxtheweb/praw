@@ -94,7 +94,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | ID | What to do | Expected | Surfaces | Spec | Pri |
 |---|---|---|---|---|---|
 | C1 | Create from a Kit card (e.g. Blog) | "Site Created Successfully!"; card appears; description is the skeleton's, not "<type> <structure>" (#3508) | N P I | `create-site` | C |
-| C2 | Create from a Kit with questions | The dialog asks the Kit's questions; the answers show up in the new site | N P I | none | C |
+| C2 | Create from a Kit with questions | The dialog asks the Kit's questions; the answers show up in the new site | N P I | `kit-questions` | C |
 | C3 | Create the blank Kit; `?use-case=blank-site` link | Opens the blank Kit dialog; site has one page | N P I | none | H |
 | C4 | Create from a template | Site matches the template | N P | `create-from-template` | H |
 | C5 | Copy (clone) a site | New site with the same pages and files; site config comes along, private scopes stay behind | N P I | `clone-site` | C |
@@ -111,8 +111,8 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | D1 | Edit text, Save | The saved file has the edit; the page shows it after the save (watch for the old text showing during a slow save) | N P I | `edit-content` | C |
 | D2 | Cancel an edit | Content returns to the saved version | N P | `cancel-edit` | C |
 | D3 | Add a block from the tray; insert an image | Block saved; image renders | N P | `add-block`, `insert-image` | H |
-| D4 | Close the tab with unsaved edits, come back | The draft is offered with a resume button; a **blank** page is not offered (#3508) | N P I | none | C |
-| D5 | Press Save while offline / the API drops | The unsaved copy is kept; reconnect message; saving later works | N P | none | C |
+| D4 | Close the tab with unsaved edits, come back | The draft is offered with a resume button; a **blank** page is not offered (#3508) | N P I | `page-drafts` | C |
+| D5 | Press Save while offline / the API drops | The unsaved copy is kept; reconnect message; saving later works | N P | `page-drafts` | C |
 | D6 | Page break and page details | Content with several page breaks saves as separate pages (spec); title kept on a title-less page break; Page details form groups status controls | N P | `page-break-split` (split only) | H |
 | D7 | Drop a file on the page | "Pick how to present this…" asks; the choice is remembered per file type | N P I | none | H |
 | D8 | Drop images on an image | Asks whether to make a gallery or replace | N P | none | M |
@@ -128,13 +128,13 @@ the screen.
 
 | ID | What to do | Expected | Surfaces | Spec | Pri |
 |---|---|---|---|---|---|
-| E1 | Add a page at the top, save | "Save outline changes?" lists "1 new page will be created"; the new page has order 0 and top-level pages move down one; no order below 0 (#3508) | N P I | none | C |
+| E1 | Add a page at the top, save | "Save outline changes?" lists "1 new page will be created"; the new page has order 0 and top-level pages move down one; no order below 0 (#3508) | N P I | `outline-ops` | C |
 | E2 | Rename a page, save | Only that page changes; its slug follows the new title; history shows "Renamed", not "Moved" or "Published" | N P I | `outline-ops` | C |
 | E3 | Move, indent, outdent | Children move with the parent (specs); depth stops at 10 (not in a spec yet) | N P | `outline-ops`, `outline-fuzz` | C |
 | E4 | Delete a parent | Only that page goes; sub-pages move up; the second press confirms | N P | `outline-fuzz` (random deletes) | C |
-| E5 | Trash: restore a deleted page | Page and content come back | N P I | none | C |
-| E6 | Locked page | Content and title can't change; the page can still move | N P | none | C |
-| E7 | Untouched pages keep their slugs and file paths across a save | Unchanged | N P | none | C |
+| E5 | Trash: restore a deleted page | Page and content come back | N P I | `page-recovery` | C |
+| E6 | Locked page | Content and title can't change; the page can still move | N P | `page-recovery` (API: lock refuses content, still moves) | C |
+| E7 | Untouched pages keep their slugs and file paths across a save | Unchanged | N P | `outline-ops` | C |
 | E8 | Import structure (HTML page, docx) | Pages created; a docx's images saved to the page | N P | `outline-import`, `import-html-page` | C |
 | E9 | Page management from the editor (new, duplicate, delete) | Page appears / goes; menu updates | N P | `page-management` | C |
 | E10 | Activity log after an outline save | Counts only pages that changed, e.g. "pages 1 created"; "none changed" when nothing did (#3508) | N P | none | H |
@@ -147,7 +147,7 @@ the screen.
 | F2 | After a content edit | "Content edit" row by the right person: the HAX user on I, the git identity on N and P (#3508) | N P I | `revisions` (rows render; author not checked) | H |
 | F3 | After structure-only saves | Newer structure rows on top; the newest content row reads "Current content" with its tooltip (#3508) | N P I | none | H |
 | F4 | A new page's first outline save | Not reported as "Published" (#3508) | N P I | none | H |
-| F5 | Restore a revision | Adds a new version; nothing lost | N P I | none | C |
+| F5 | Restore a revision | Adds a new version; nothing lost | N P I | `page-recovery` | C |
 
 ### G. Files and media
 
@@ -177,14 +177,14 @@ the screen.
 | ID | What to do | Expected | Surfaces | Spec | Pri |
 |---|---|---|---|---|---|
 | I1 | Status | Runtime, server, version; the upload limit row shows the real limit and warns when Media exceeds it; separators between status links (#3508) | N P | none | H |
-| I2 | Plugins: turn one on that requires others | Review lists "Also turns on (required)"; "Saved: N turned on, 0 turned off." | N P | none | C |
-| I3 | Plugins: turn it off | Review offers the now-unused ones under "No longer needed (optional)", unchecked (#3508) | N P | none | C |
-| I4 | After a plugin change | The dashboard shows what the plugin adds (e.g. "Import from Astro") without a reload (#3508) | N P | none | H |
+| I2 | Plugins: turn one on that requires others | Review lists "Also turns on (required)"; "Saved: N turned on, 0 turned off." | N P | `plugins-extend` | C |
+| I3 | Plugins: turn it off | Review offers the now-unused ones under "No longer needed (optional)", unchecked (#3508) | N P | `plugins-extend` | C |
+| I4 | After a plugin change | The dashboard shows what the plugin adds (e.g. "Import from Astro") without a reload (#3508) | N P | `plugins-extend` (contributions API) | H |
 | I5 | Plugin Configure, then click the active panel | Configure opens the plugin's settings form; clicking Plugins again leaves it (#3508) | N P | none | M |
 | I6 | Log plugin | Entries, filters, export, delete; trace mode records traces | N P | none | M |
 | I7 | Kits list, Blocks on/off for the install, Themes list | Changes apply on the dashboard and in the editor | N P | `admin-system` (themes and skeletons API only) | H |
 | I8 | Media settings | Values save; the upload size can't go past the server limit and says so | N P | `admin-system` (media API only) | H |
-| I9 | Importer plugins (Astro, Jekyll, Hugo, Grav, Common Cartridge, ELMS:LN) | Each one, when on, imports a sample into a new site; off, it's not offered | N P | none | C |
+| I9 | Importer plugins (Astro, Jekyll, Hugo, Grav, Common Cartridge, ELMS:LN) | Each one, when on, imports a sample into a new site; off, it's not offered | N P | `plugins-extend` (Astro only) | C |
 
 ### J. Reading a site (visitor)
 
@@ -244,15 +244,17 @@ run the same specs (it runs 8 of them today). For each Critical row with "none" 
 3. Port it to haxcms-php `test/e2e/`.
 4. Put the spec name in this table.
 
-Critical rows with no spec yet (the backlog, in the order to write them):
+Every Critical row has a haxcms-nodejs spec (https://github.com/haxtheweb/haxcms-nodejs/pull/486).
+What is left:
 
-1. E1 add at the top, E7 untouched slugs and file paths (extend `outline-ops`)
-2. E5 Trash restore, E6 locked page
-3. F5 restore a revision
-4. D4 and D5 unsaved drafts and a dropped API
-5. C2 Kit questions
-6. I2, I3 plugin on/off with dependencies; I9 one importer plugin end to end
+1. haxcms-php runs 8 of the Node specs. Its `test/e2e/helpers` lacks `flows.cjs`, the shared layer
+   (login, create site, role and test-ID locators, confirm dialogs) the newer specs use; port it,
+   then the specs. The PHP suite runs against any server with `HAXCMS_E2E_NO_DDEV=1
+   HAXCMS_E2E_BASE_URL=<url>` (the docroot must be the checkout).
+2. I9 covers one importer (Astro); the others run in the plugin spec's own cases.
+3. E3's depth cap and E6's lock in the editor UI have no spec yet.
 
 ## Changes
 
 - 2026-12-10: First version, from the two #3508 passes on N, P and I.
+- 2026-12-10: Specs for the Critical rows C2, D4, D5, E1, E5, E6, E7, F5, I2, I3, I4, I9.

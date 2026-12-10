@@ -26,8 +26,8 @@ h1{font:700 clamp(28px,4vw,44px)/1.05 "Roboto Slab",Georgia,serif;margin:0 0 6px
 .lede{margin:0 0 18px;color:var(--muted);max-width:70ch}
 </style>
 <div class="wrap">
-<h1>A site's journey</h1>
-<p class="lede">Follow the Future Traveler as a HAX site is picked up as a Kit, assembled on a Workbench, beamed and launched through Waypoints, and remixed into the next Kit.</p>
+<h1 id="ttl">A site's journey</h1>
+<p class="lede" id="lede">Follow the Future Traveler as a HAX site is picked up as a Kit, assembled on a Workbench, beamed and launched through Waypoints, and remixed into the next Kit.</p>
 
 <style>
 .stage{position:relative;border-radius:18px;overflow:hidden;background:#001e44;aspect-ratio:16/9;box-shadow:0 10px 40px rgba(0,30,68,.25)}
@@ -99,6 +99,8 @@ button svg{width:20px;height:20px;fill:currentColor}
 
 <script>
 {
+/* embedded on a page that has its own title (?embed): drop the title and intro here */
+if(new URLSearchParams(location.search).has("embed")){document.getElementById("ttl").hidden=true;document.getElementById("lede").hidden=true}
 const S=[
  ["A site is a package","Everything a site is travels together: its outline, its pages, its files and its theme. Whoever holds the package owns the site."],
  ["Kit suppliers are the stores","Like a hobby shop full of model rocket kits, a Kit supplier hands out Kits: every part and the instructions, not yet built. The GeoCities Generator builds one to order."],

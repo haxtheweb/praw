@@ -14,7 +14,8 @@
    "always": true,
    "desc": "A HAX site is a package: site.json (the outline), its pages, its files and its theme. It is what gets made from a Kit, worked on at a Workbench, and beamed or launched through Waypoints. Whoever holds the package owns the site.",
    "links": {
-    "spec": "https://github.com/haxtheweb/json-outline-schema"
+    "spec": "https://github.com/haxtheweb/json-outline-schema",
+    "journey": "https://hax.cloud/site-journey"
    }
   },
   "kit": {

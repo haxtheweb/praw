@@ -11,6 +11,8 @@ Reads the same webs assemble.py does (web/*.mmd + web/*.json, in assemble.py's o
                    (HAX_CLOUD_THEME=ecosystem-theme, set by the workflow once the theme is on npm) every page has
                    <ecosystem-web> built in, routed by the page's metadata.ecosystem ({web, node, tour}).
   ecosystem-webs.json  the bundle <ecosystem-web> loads: every web's source, the slugs, the tile art and the tile glyphs.
+  site-journey.html  the animated journey of a site (ecosystem/player/site-journey.html), standalone, embedded on the
+                   How HAX fits together page.
 
 Webs and tours have readable slugs (hax.cloud/penn-state/strategic-plan/aa-plan, hax.cloud/tours/everyone). A tile's
 page is at hax.cloud/stories/<address>: the address comes from the tile's key (its web and node id), never from its
@@ -379,6 +381,9 @@ site = {"id": str(uuid.uuid5(NS, "hax.cloud")), "title": "hax.cloud", "author": 
         "items": [{k: v for k, v in it.items() if k != "_key"} for it in items]}
 json.dump(site, open(os.path.join(OUT, "site.json"), "w"), indent=1, ensure_ascii=False)
 shutil.copy(PLAYER, os.path.join(OUT, "ecosystem.html"))
+# the animated journey of a site (Kit, Workbench, Waypoints), one standalone file, embedded on the How HAX fits
+# together page and shareable on its own
+shutil.copy("site-journey.html" if os.path.exists("site-journey.html") else os.path.join(ECO, "player", "site-journey.html"), os.path.join(OUT, "site-journey.html"))
 # the bundle <ecosystem-web> loads (src): every web's source, in assemble.py's order, with the slugs above so the
 # element can report the page path for whatever the viewer selects, and the art its image= tiles name
 img_dir = os.path.join(OUT, "files")

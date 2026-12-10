@@ -49,6 +49,7 @@ flowchart TB
     praw["PRAW"]
     learnhax["Learn HAX"]
     flows["Step by step"]
+    concepts["How HAX fits together"]
     community["Community and governance"]
     issues["Issue queue"]
     wins["WINS"]
@@ -311,6 +312,12 @@ flowchart TB
   mcp -->|runs| importers
   importers ==>|keep it| remixable
   importers ==>|keep it| agnostic
+  concepts -->|explains| dashboard
+  concepts -->|explains| haxcms
+  concepts -->|explains| plugins
+  concepts -->|explains| components
+  concepts -.->|explains| kitspec
+  concepts -.->|explains| waypointspec
   flows -->|walks through| haxcms
   flows -->|walks through| editor
   flows -->|walks through| jos
@@ -772,6 +779,7 @@ flowchart TB
   %%@ node importers icon=icons:cloud-upload color=inventOrange motion=lift web=importers
   %%@ node learnhax icon=hardware:tv color=skyBlue motion=wiggle web=tutorials
   %%@ node flows icon=hax:site-map color=nittanyNavy motion=beat web=flows
+  %%@ node concepts icon=hax:module color=nittanyNavy motion=glow web=concepts
   %%@ node staticpub icon=icons:cloud-upload color=athertonViolet motion=lift
   %%@ node magiclink icon=icons:lock-open color=athertonViolet motion=lift
   %%@ node insights icon=hax:graph color=athertonViolet motion=beat

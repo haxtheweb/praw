@@ -350,6 +350,10 @@
    },
    "status": "released"
   },
+  "concepts": {
+   "desc": "How the parts of HAX fit together: a site is a package that starts from a Kit, is assembled on a Workbench running HAXcms core, is extended by plugins that keep their settings through config entities, is drawn by web components loaded from the CDN, and goes out through Waypoints offered by Waypoint suppliers. Open it and press Play, or watch the animated journey on its page.",
+   "always": true
+  },
   "flows": {
    "desc": "Three paths through HAX in order: how a page loads, how a page is added, and how a site is restructured with the outline designer. Open it and press Play.",
    "always": true
@@ -669,7 +673,7 @@
    }
   },
   "waypointspec": {
-   "desc": "The Waypoint spec: JSON schemas for any place a HAX site can go, whether it signs people in, stores a copy (beam) or publishes it live (launch), so anyone can run their own and any HAX can connect to it.",
+   "desc": "The Waypoint spec: JSON schemas for any place a HAX site can go, whether it signs people in, stores a copy (beam) or publishes it live (launch), and for Waypoint suppliers, which offer one or more of them from one file, so anyone can run their own and any HAX can connect to it.",
    "links": {
     "repo": "https://github.com/haxtheweb/waypoint-schema",
     "npm": "https://www.npmjs.com/package/@haxtheweb/waypoint-schema"

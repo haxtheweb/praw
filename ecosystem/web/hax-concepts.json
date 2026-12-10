@@ -1,0 +1,303 @@
+{
+ "meta": {
+  "name": "How HAX fits together",
+  "parent": "main",
+  "noTimeline": true,
+  "about": "A HAX site is a package. It starts from a Kit made by a Kit supplier, is assembled on a Workbench running HAXcms core, is extended by plugins that keep their settings through config entities, is drawn by web components loaded from the CDN, and goes out through Waypoints offered by Waypoint suppliers.",
+  "kindLabels": {
+   "schema": "defined by",
+   "rel": "relates to"
+  }
+ },
+ "nodes": {
+  "site": {
+   "always": true,
+   "desc": "A HAX site is a package: site.json (the outline), its pages, its files and its theme. It is what gets made from a Kit, worked on at a Workbench, and beamed or launched through Waypoints. Whoever holds the package owns the site.",
+   "links": {
+    "spec": "https://github.com/haxtheweb/json-outline-schema"
+   }
+  },
+  "kit": {
+   "desc": "A starting point with every part and the instructions, not yet assembled, like a model rocket kit. Under the hood it is a skeleton, optionally with Stax, recommended plugins and choices. Built-in site templates are the Kits that ship with HAX.",
+   "status": "in-progress",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3434"
+   }
+  },
+  "kitsupplier": {
+   "desc": "Whoever makes Kits. It serves /.well-known/kit-supplier.json listing its Kits, and a Workbench shows its logo, capabilities and whether it is certified before anyone accepts a Kit. Either a hosted generator that hands a finished site over, or a file Kit shipped as a plugin pack.",
+   "status": "in-progress",
+   "links": {
+    "spec": "https://github.com/haxtheweb/kit-schema",
+    "issue": "https://github.com/haxtheweb/issues/issues/3449"
+   }
+  },
+  "cmi": {
+   "desc": "Config management: the entity layer every piece writes its settings and state through. A site's public config lives in its own _config; private settings live at the system level. Plugins, regions, templates, Kits and Waypoints all build on it.",
+   "status": "prerelease",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3447"
+   }
+  },
+  "cdn": {
+   "desc": "Where the front end comes from. cdn.hax.cloud (served from Vercel) holds the compiled elements, the registry and the magic script; an install can serve its own copy, and a Waypoint supplier like Polaris serves its own so releases can be staged.",
+   "status": "deployed",
+   "links": {
+    "site": "https://cdn.hax.cloud/cdn/wc-registry.json"
+   }
+  },
+  "waypoint": {
+   "desc": "One place a site can go: somewhere that stores a copy (beam), publishes it live (Launch) or both. Each Waypoint declares its capabilities, shown to people as a row of icons: backup, launch, private, sign-in, cookieless, syndicates, automatic.",
+   "status": "in-progress",
+   "links": {
+    "spec": "https://github.com/haxtheweb/waypoint-schema"
+   }
+  },
+  "waypointsupplier": {
+   "desc": "Whoever offers one or more Waypoints, listed in one supplier file with one origin and one sign-in. Built-in suppliers ship with HAX as a pack an install turns on; hosted suppliers are found at /.well-known/waypoint-supplier.json. Changes that add capability are approved again.",
+   "status": "in-progress",
+   "links": {
+    "pr": "https://github.com/haxtheweb/waypoint-schema/pull/12",
+    "issue": "https://github.com/haxtheweb/issues/issues/3511"
+   }
+  },
+  "blankkit": {
+   "desc": "Start from scratch: a new theme and one blank page. The simplest Kit there is.",
+   "status": "released"
+  },
+  "coursekit": {
+   "desc": "A built-in Kit for a course: a course theme, a page skeleton per unit and lesson, and the blocks a course usually needs.",
+   "status": "released"
+  },
+  "brandkit": {
+   "desc": "A file Kit shipped as a plugin of kind pack: an institution's brand theme, approved components, skeletons and choices such as department name. Declarative only, no code.",
+   "status": "planned",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3434"
+   }
+  },
+  "smallbizkit": {
+   "desc": "A storefront Kit for a small business such as a pizza shop: a fixed palette, shared business details in regions, and order links.",
+   "status": "planned",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/2599"
+   }
+  },
+  "geocities": {
+   "desc": "A hosted Kit supplier: pick a style, and it builds the pieces plus the instructions and hands the site to Make through Open in HAX. Built by Rick; the vehicle for working out supplier certification.",
+   "status": "deployed",
+   "links": {
+    "site": "https://geocities-generator.net/"
+   }
+  },
+  "builtins": {
+   "desc": "Waypoint suppliers that ship with HAX core as a pack, turned on per install: this computer, Google Drive, Box, GitHub, Surge and other HAX-run bridges. Trusted because they ship with HAX; a multi-tenant admin can turn any of them off.",
+   "status": "in-progress",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3511"
+   }
+  },
+  "polaris": {
+   "desc": "Penn State's hosted Waypoint supplier. Its admins name and wire its Waypoints; HAXiam beams site packages to it, and it builds each one and sends it to the right Waypoint, behind an edge that strips cookies where sign-in isn't allowed, holding back new HAX releases until they pass.",
+   "status": "planned",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3422"
+   }
+  },
+  "pluginspec": {
+   "desc": "One plugin definition as the source of truth, with Node and PHP implementations, hooks, settings scopes and conformance tests.",
+   "status": "prerelease",
+   "links": {
+    "repo": "https://github.com/haxtheweb/haxcms-plugins",
+    "issue": "https://github.com/haxtheweb/issues/issues/3176"
+   }
+  },
+  "magicscript": {
+   "desc": "build.js: the one script tag that makes any page HAX-capable. It reads the registry and loads each element only when the page uses it.",
+   "status": "deployed",
+   "links": {
+    "code": "https://cdn.hax.cloud/cdn/build.js"
+   }
+  },
+  "thiscomputer": {
+   "desc": "A built-in Waypoint: keep a copy in a folder on this computer and pull it back later. Can sync automatically where the browser allows folder access.",
+   "status": "released"
+  },
+  "gdrive": {
+   "desc": "A built-in Waypoint that only stores: beam a copy to Drive, pull it back. No launching.",
+   "status": "in-progress",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3359"
+   }
+  },
+  "surge": {
+   "desc": "A built-in Waypoint through HAX's bridge: launch a site to a surge.sh address in a few seconds.",
+   "status": "released"
+  },
+  "wpopen": {
+   "desc": "Polaris's Waypoint for anyone: public, cookieless.",
+   "status": "planned",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3422"
+   }
+  },
+  "wpoer": {
+   "desc": "Polaris's Waypoint for open course materials: public, with optional sign-in so students' progress is kept.",
+   "status": "planned",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3422"
+   }
+  },
+  "wpcourse": {
+   "desc": "Polaris's Waypoint for courses: only people signed in with a Penn State account can see it.",
+   "status": "planned",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3422"
+   }
+  },
+  "wpprivate": {
+   "desc": "Polaris's Waypoint for a defined list of people.",
+   "status": "planned",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3422"
+   }
+  },
+  "wpstage": {
+   "desc": "Polaris's stage: a copy only the owner can see, at a hash address nobody would share.",
+   "status": "planned",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3422"
+   }
+  },
+  "wparchive": {
+   "desc": "Polaris's archive: keeps every version, automatically, and never publishes.",
+   "status": "planned",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3422"
+   }
+  },
+  "haxiamv2": {
+   "desc": "The super-admin dashboard of HAXiam v2: turn suppliers, Waypoints, plugins and Kits on or off for tenants, set limits, archive inactive sites and people who leave, and default every new site's wiring.",
+   "status": "planned",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3512"
+   }
+  },
+  "kitgap": {
+   "desc": "Waypoint suppliers have built-in and hosted kinds, install control and re-approval when capability grows. The Kit spec has suppliers and certification but not yet these, so an admin can't yet limit which Kit suppliers tenants see.",
+   "status": "gap",
+   "links": {
+    "spec": "https://github.com/haxtheweb/kit-schema"
+   }
+  }
+ },
+ "evidence": {},
+ "tours": [
+  {
+   "id": "concepts",
+   "label": "Follow a site",
+   "message": "How a HAX site is started, built, extended, drawn and sent out.",
+   "scenes": [
+    {
+     "caption": "A HAX site is a package you own: its outline, pages, files and theme.",
+     "nodes": [
+      "site",
+      "jos"
+     ]
+    },
+    {
+     "caption": "It starts from a Kit: every part and the instructions, not yet assembled.",
+     "nodes": [
+      "site",
+      "kit",
+      "blankkit",
+      "coursekit",
+      "brandkit",
+      "smallbizkit"
+     ]
+    },
+    {
+     "caption": "Kit suppliers make Kits. The GeoCities Generator builds one and hands it to Make.",
+     "nodes": [
+      "kit",
+      "kitsupplier",
+      "geocities",
+      "browser",
+      "kitspec",
+      "kitgap"
+     ]
+    },
+    {
+     "caption": "It is assembled on a Workbench, which runs HAXcms core in the browser, on the desktop, on a server or across many tenants.",
+     "nodes": [
+      "site",
+      "dashboard",
+      "haxcms",
+      "browser",
+      "desktop",
+      "haxiam",
+      "php",
+      "nodejs"
+     ]
+    },
+    {
+     "caption": "Plugins extend core, and everything keeps its settings through config entities.",
+     "nodes": [
+      "haxcms",
+      "plugins",
+      "cmi",
+      "pluginspec",
+      "brandkit"
+     ]
+    },
+    {
+     "caption": "Pages are drawn by web components, styled by DDD and loaded from the CDN by the magic script.",
+     "nodes": [
+      "site",
+      "components",
+      "ddd",
+      "themes",
+      "registry",
+      "magicscript",
+      "cdn"
+     ]
+    },
+    {
+     "caption": "It goes out through Waypoints, offered by Waypoint suppliers.",
+     "nodes": [
+      "site",
+      "waypoint",
+      "waypointsupplier",
+      "waypointspec",
+      "dashboard"
+     ]
+    },
+    {
+     "caption": "Built-in suppliers ship with HAX: this computer, Google Drive, GitHub, Surge.",
+     "nodes": [
+      "builtins",
+      "thiscomputer",
+      "gdrive",
+      "github",
+      "surge",
+      "haxcms"
+     ]
+    },
+    {
+     "caption": "At Penn State, HAXiam beams packages to Polaris, which sends each one to the right Waypoint.",
+     "nodes": [
+      "haxiam",
+      "polaris",
+      "wpopen",
+      "wpoer",
+      "wpcourse",
+      "wpprivate",
+      "wpstage",
+      "wparchive",
+      "haxiamv2"
+     ]
+    }
+   ]
+  }
+ ]
+}

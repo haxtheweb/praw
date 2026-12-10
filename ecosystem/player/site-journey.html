@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A site's journey</title>
+<!-- Standalone: one file, no outside requests. Shown on hax.cloud on the How HAX fits together page. -->
+<meta name="description" content="An animated story of how a HAX site travels, with the Future Traveler as guide: stores called Kit suppliers hand out model rocket style Kits, the site is assembled as a package on a Workbench, beamed as copies to storage Waypoints, launched, routed by a Waypoint supplier to many destinations, and remixed back into a new Kit. Seven scenes with play, pause and step controls.">
+<style>
+/* VOICE: a playful motion explainer, Saturday-morning cartoon by way of a space agency
+   IDEA: a mission film strip: the site is cargo that travels from store to bench to the stars
+   PICTURE: one wide SVG stage; the Future Traveler guides every scene
+   COLOUR and TYPE: DDD navy sky, keystone yellow, original87 pink, creek teal; Roboto with Roboto Slab titles
+   LAYOUT: title, stage, caption and controls stacked; scene chips scroll on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f4,#000321);--ink:light-dark(#001e44,#eef3f7);--muted:light-dark(#314d64,#a2aaad);--card:light-dark(#ffffff,#0b1633);--line:light-dark(#d5dbe2,#23345a);--accent:#bc204b;--focus:light-dark(#005fa9,#96bee6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,40px) max(4vw,16px)}
+h1{font:700 clamp(28px,4vw,44px)/1.05 "Roboto Slab",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.lede{margin:0 0 18px;color:var(--muted);max-width:70ch}
+</style>
+<div class="wrap">
+<h1>A site's journey</h1>
+<p class="lede">Follow the Future Traveler as a HAX site is picked up as a Kit, assembled on a Workbench, beamed and launched through Waypoints, and remixed into the next Kit.</p>
+
+<style>
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#001e44;aspect-ratio:16/9;box-shadow:0 10px 40px rgba(0,30,68,.25)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene{opacity:0;transition:opacity .6s ease;pointer-events:none}
+.scene.on{opacity:1}
+.lbl{font:700 15px Roboto,sans-serif;fill:#fff}
+.lbl.sm{font-size:12px;font-weight:500}
+.lbl.dk{fill:#001e44}
+.ttl{font:700 26px "Roboto Slab",serif;fill:#fff}
+/* motion, scoped to the scene that is on */
+.on .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.on .slide{animation:slide 1.4s cubic-bezier(.3,1,.4,1) both}
+.on .drop{animation:drop .8s cubic-bezier(.3,1.4,.5,1) both}
+.on .float{animation:float 3s ease-in-out infinite}
+.on .beam{animation:beam 1.6s ease-in-out infinite}
+.on .beamback{animation:beam 1.6s ease-in-out infinite reverse}
+.on .launch{animation:launch 3.2s cubic-bezier(.6,0,.4,1) .8s both}
+.on .flame{animation:flame .2s linear infinite alternate}
+.on .route{stroke-dasharray:6 8;animation:route 1s linear infinite}
+.on .lit{animation:lit 1.2s ease-out .4s both}
+.on .twinkle{animation:twinkle 2.4s ease-in-out infinite}
+.on .spin{animation:spin 6s linear infinite}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes slide{from{transform:translateX(var(--dx,-200px));opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-120px);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes beam{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
+@keyframes launch{0%{transform:none}20%{transform:translateY(6px)}100%{transform:translateY(-460px)}}
+@keyframes flame{to{transform:scaleY(1.35)}}
+@keyframes route{to{stroke-dashoffset:-28}}
+@keyframes lit{from{fill:#e4e5e7}to{fill:#ffd21f}}
+@keyframes twinkle{50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pop,.drop,.float,.launch,.flame,.spin{transform-box:fill-box;transform-origin:center}
+.flame{transform-origin:top}
+</style>
+<div class="stage" id="stage" role="img" aria-label="Animated scene of a HAX site's journey">
+<svg viewBox="0 0 960 540" id="art" aria-hidden="true" focusable="false"></svg>
+</div>
+
+<style>
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;margin-top:16px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:104px}
+.cap b{display:block;font-size:20px;line-height:1.2;margin-bottom:4px}
+.cap p{margin:0;color:var(--muted)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+button{font:500 16px Roboto,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+button.primary{background:#001e44;color:#fff;border-color:#001e44}
+:root[data-theme=dark] button.primary{background:#ffd100;color:#001e44;border-color:#ffd100}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) button.primary{background:#ffd100;color:#001e44;border-color:#ffd100}}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button svg{width:20px;height:20px;fill:currentColor}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 4px}
+.chips button{flex:none;scroll-snap-align:start;font-size:14px;min-height:40px}
+.chips button[aria-current=step]{background:#bc204b;border-color:#bc204b;color:#fff}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}.cap{min-height:136px}}
+</style>
+<div class="bar">
+<div class="cap" aria-live="polite"><b id="capT">A site is a package</b><p id="capP">Everything a site is travels together: its outline, its pages, its files and its theme. Whoever holds the package owns the site.</p></div>
+<div class="ctl">
+<button type="button" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>Back</button>
+<button type="button" id="play" class="primary"><svg viewBox="0 0 24 24" id="playIco"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg><span id="playTxt">Pause</span></button>
+<button type="button" id="next" aria-label="Next scene">Next<svg viewBox="0 0 24 24"><path d="M10 6 8.6 7.4 13.2 12l-4.6 4.6L10 18l6-6z"/></svg></button>
+</div>
+</div>
+<nav class="chips" id="chips" aria-label="Scenes"></nav>
+</div>
+
+<script>
+{
+const S=[
+ ["A site is a package","Everything a site is travels together: its outline, its pages, its files and its theme. Whoever holds the package owns the site."],
+ ["Kit suppliers are the stores","Like a hobby shop full of model rocket kits, a Kit supplier hands out Kits: every part and the instructions, not yet built. The GeoCities Generator builds one to order."],
+ ["Assembled on the Workbench","The Kit is opened on a Workbench. Pages and blocks snap into the package, plugins add new abilities, and the parts that draw it arrive from the CDN."],
+ ["Beam a copy anywhere","A beam sends an exact copy somewhere to keep it: this computer, Google Drive, GitHub. Beams go both ways, so any copy can come back to a Workbench."],
+ ["Launch","When it's ready, the package becomes a rocket. Launch sends it live, at an address people can visit."],
+ ["Waypoint suppliers route it","An institution's own supplier, like Polaris, takes the package and sends it to the right Waypoints: open, course, private, stage and archive."],
+ ["Every site can be the next Kit","Remix a launched site and it goes back on the shelf as a Kit for someone else to build. The trip starts again."]];
+const N="http://www.w3.org/2000/svg",art=document.getElementById("art");
+/* the Future Traveler as HAX ships him (hax-network-bar, today era), 24 grid */
+const trav=(x,y,s,lit,cls="")=>`<g transform="translate(${x} ${y}) scale(${s/24})"><g class="${cls}">
+<path d="M12 6.6v-.8" stroke="#1d5e3c" stroke-width="1.4" stroke-linecap="round"/>
+${lit?`<g stroke="#f2b632" stroke-width=".5" stroke-linecap="round"><path d="M12 .2v1M8.8 1.3l.7.8M15.2 1.3l-.7.8M8.9 4H8M16 4h-.9"/></g>`:""}
+<circle class="${lit?"lit":""}" cx="12" cy="4" r="1.8" fill="${lit?"#ffd21f":"#e4e5e7"}" stroke="#5b5b5b" stroke-width=".6"/>
+<path d="M3.2 15.4C3.2 9.6 7 6.6 12 6.6s8.8 3 8.8 8.8Z" fill="#bc204b"/>
+<text x="12" y="12.8" font-size="4.6" font-weight="900" fill="#fff" text-anchor="middle" font-family="Roboto,Arial,sans-serif">HAX</text>
+<rect x="3" y="14.4" width="18" height="2.4" rx="1.2" fill="#1d5e3c"/>
+<g fill="#1d5e3c"><circle cx="8.2" cy="16.6" r="3.4"/><circle cx="15.8" cy="16.6" r="3.4"/></g>
+<g fill="#2fd3e0"><circle cx="8.2" cy="16.6" r="2.2"/><circle cx="15.8" cy="16.6" r="2.2"/></g></g></g>`;
+/* the site package: a crate with its four parts */
+const pkg=(x,y,s=1,cls="")=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}">
+<path d="M0 22 60 0l60 22v78l-60 24L0 100Z" fill="#bf8226"/><path d="M0 22l60 22 60-22" fill="none" stroke="#7a4f12" stroke-width="3"/><path d="M60 44v80" stroke="#7a4f12" stroke-width="3"/>
+<path d="M0 22l60 22v80L0 100Z" fill="#d79a3c"/><text x="30" y="78" class="lbl dk" text-anchor="middle" style="font-size:13px" transform="skewY(20) translate(0 -12)">site</text>
+<rect x="72" y="52" width="36" height="12" rx="3" fill="#ffd100" transform="skewY(-20) translate(0 30)"/></g></g>`;
+const stars=()=>{let o="";for(let i=0;i<46;i++){const x=(i*197)%960,y=(i*113)%300,r=(i%3)*.6+.6;o+=`<circle class="${i%4?"":"twinkle"}" cx="${x}" cy="${y}" r="${r}" fill="#e8f0ff" opacity=".8"/>`}return o};
+const ground=`<path d="M0 470h960v70H0z" fill="#0b2a55"/><path d="M0 470h960" stroke="#1e407c" stroke-width="3"/>`;
+const kitBox=(x,y,c,label,cls="",dx=0)=>`<g transform="translate(${x} ${y})"><g class="${cls}" style="--dx:${dx}px"><rect width="74" height="96" rx="6" fill="${c}"/><rect x="4" y="6" width="66" height="20" rx="3" fill="#fff"/><text x="37" y="20" text-anchor="middle" class="lbl dk" style="font-size:12px">${label}</text><path d="M37 34l10 26H27z" fill="#fff"/><rect x="31" y="60" width="12" height="16" fill="#fff"/><path d="M31 76l-8 10h8zM43 76l8 10h-8z" fill="#fff" opacity=".8"/></g></g>`;
+const store=(x,y,w,name,c,awn)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="210" rx="6" fill="#0f3366"/><path d="M0 0h${w}v30H0z" fill="${c}"/>${Array.from({length:Math.floor(w/30)},(_,i)=>`<path d="M${i*30} 30h30l-15 18z" fill="${i%2?awn:c}"/>`).join("")}<text x="${w/2}" y="21" text-anchor="middle" class="lbl">${name}</text><rect x="14" y="160" width="${w-28}" height="8" fill="#314d64"/></g>`;
+const wp=(x,y,c,name,icon,d=0)=>`<g transform="translate(${x} ${y})"><g class="pop" style="animation-delay:${d}s"><ellipse cx="0" cy="34" rx="46" ry="10" fill="#000" opacity=".25"/><path d="M-40 30h80l-10-12h-60z" fill="#314d64"/><circle cx="0" cy="-6" r="28" fill="${c}"/><path d="${icon}" transform="translate(-12 -18)" fill="${["#ffd100","#a2aaad"].includes(c)?"#001e44":"#fff"}"/><text y="60" text-anchor="middle" class="lbl">${name}</text></g></g>`;
+const I={folder:"M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z",cloud:"M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",code:"M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z",lock:"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",open:"M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z",school:"M5 13.18v4L12 21l7-3.82v-4L12 17zM12 3 1 9l11 6 9-4.91V17h2V9z",eye:"M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z",book:"M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z",globe:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"};
+const bench=(x,y)=>`<g transform="translate(${x} ${y}) scale(4.4)" fill="none" stroke="#eef3f7" stroke-width="2" stroke-linecap="round"><rect x="6" y="40" width="52" height="4" rx="2" fill="#eef3f7"/><path d="M12 44V58M52 44V58M12 52H52"/><path d="M12 40V30l6-6"/><circle cx="20" cy="22" r="7" fill="#EF9F27" stroke="none" opacity=".3"/><path d="M15 21l7-4 2 5z" fill="#EF9F27" stroke="none"/></g>`;
+
+const scenes=[
+/* 1 package */ `${stars()}${ground}
+<g class="float">${trav(140,150,170,true)}</g>
+<g transform="translate(470 170)">${pkg(0,0,1.9,"pop")}</g>
+${[["outline",380,150],["pages",380,260],["files",760,150],["theme",760,260]].map(([t,x,y],i)=>`<g class="pop" style="animation-delay:${.5+i*.25}s"><rect x="${x-55}" y="${y-20}" width="110" height="40" rx="20" fill="#3ea39e"/><text x="${x}" y="${y+6}" text-anchor="middle" class="lbl">${t}</text></g>`).join("")}`,
+/* 2 stores */ `${stars()}${ground}
+${store(60,220,300,"Kit supplier","#bc204b","#ffd100")}${store(400,220,300,"GeoCities Generator","#3ea39e","#ffd100")}
+${kitBox(85,284,"#e98300","Course","drop")}${kitBox(170,284,"#1e407c","Brand","drop")}${kitBox(255,284,"#99cc00","Blank","drop")}
+${kitBox(425,284,"#bc204b","Retro","drop")}${kitBox(510,284,"#009cde","Fans","drop")}${kitBox(595,284,"#ac8dce","Webring","drop")}
+${kitBox(780,370,"#e98300","Course","slide",-560)}
+<g class="float">${trav(760,150,140,false)}</g>`,
+/* 3 workbench */ `${stars()}${ground}
+${bench(250,200)}
+<g class="float">${trav(90,120,140,true)}</g>
+${pkg(330,240,1.1,"pop")}
+${[["page",300,90],["page",380,60],["block",620,80],["block",700,120]].map(([t,x,y],i)=>`<g class="drop" style="animation-delay:${.4+i*.3}s"><rect x="${x}" y="${y}" width="64" height="40" rx="6" fill="#fff"/><text x="${x+32}" y="${y+25}" text-anchor="middle" class="lbl dk" style="font-size:13px">${t}</text></g>`).join("")}
+<g class="pop" style="animation-delay:1.6s"><rect x="770" y="300" width="120" height="44" rx="22" fill="#ac8dce"/><text x="830" y="328" text-anchor="middle" class="lbl dk">plugin</text><path d="M770 322h-40" stroke="#ac8dce" stroke-width="6"/></g>
+<g transform="translate(760 40)"><path d="M30 60a28 28 0 0 1 4-55 36 36 0 0 1 68 8 24 24 0 0 1 8 47z" fill="#009cde"/><text x="66" y="44" text-anchor="middle" class="lbl">CDN</text><path class="route" d="M60 66C40 130 20 190-150 230" fill="none" stroke="#009cde" stroke-width="4"/></g>`,
+/* 4 beam */ `${stars()}${ground}
+${bench(40,230)}${pkg(150,294,.9)}
+<g class="float">${trav(60,120,110,false)}</g>
+${[[640,120,"#314d64","This computer",I.folder],[780,250,"#4a7729","Google Drive",I.cloud],[620,370,"#262626","GitHub",I.code]].map(([x,y,c,n,ic],i)=>`<path class="beam" style="animation-delay:${i*.3}s" d="M270 330L${x-40} ${y-10}L${x-40} ${y+10}Z" fill="#2fd3e0" opacity=".6"/>${wp(x,y,c,n,ic)}`).join("")}
+<path class="beamback" d="M630 380L280 345L280 360Z" fill="#ffd100" opacity=".5"/>
+<text x="430" y="440" class="lbl sm" text-anchor="middle">copies come back too</text>`,
+/* 5 launch */ `${stars()}${ground}
+<g transform="translate(480 470)"><rect x="-90" y="-10" width="180" height="14" rx="4" fill="#314d64"/><path d="M-70 -10l-20-80M70 -10l20-80" stroke="#314d64" stroke-width="8"/></g>
+<g class="launch"><g transform="translate(480 300)">
+<path d="M0-150c40 40 46 110 30 150h-60C-46-40-40-110 0-150z" fill="#eef3f7"/><circle cy="-80" r="18" fill="#2fd3e0" stroke="#1d5e3c" stroke-width="5"/>
+<path d="M-30 0l-26 40 30-10zM30 0l26 40-30-10z" fill="#bc204b"/>${pkg(-28,-42,.48)}
+<path class="flame" d="M-18 20Q0 110 18 20Z" fill="#ffd100"/><path class="flame" d="M-10 20Q0 80 10 20Z" fill="#e98300"/></g></g>
+<g class="float">${trav(120,150,130,true)}</g>
+<g transform="translate(800 110)"><g class="pop" style="animation-delay:2.8s"><circle r="44" fill="#ffd100"/><path d="${I.globe}" transform="translate(-24 -24) scale(2)" fill="#001e44"/><text y="74" text-anchor="middle" class="lbl">live</text></g></g>`,
+/* 6 polaris */ `${stars()}${ground}
+<g transform="translate(480 120)"><g class="spin"><path d="M0-56 12-12 56 0 12 12 0 56-12 12-56 0-12-12z" fill="#ffd100"/></g><circle r="20" fill="#fff"/><text y="88" text-anchor="middle" class="ttl">Polaris</text><text y="108" text-anchor="middle" class="lbl sm">Waypoint supplier</text></g>
+${pkg(80,180,.8,"slide")}<path class="route" d="M180 230C300 200 360 160 420 130" fill="none" stroke="#ffd100" stroke-width="4"/>
+${[[120,"#ffd100","Open",I.open],[260,"#3ea39e","OER",I.globe],[400,"#1e407c","Course",I.school],[540,"#491d70","Private",I.lock],[680,"#a2aaad","Stage",I.eye],[820,"#4a7729","Archive",I.book]].map(([x,c,n,ic],i)=>`<path class="route" d="M480 178C${480+(x-480)*.4} 260 ${x} 300 ${x} 360" fill="none" stroke="${c}" stroke-width="3"/>${wp(x,396,c,n,ic,.3+i*.2)}`).join("")}
+<g class="float">${trav(820,40,90,true)}</g>`,
+/* 7 remix */ `${stars()}${ground}
+<g transform="translate(780 110)"><circle r="44" fill="#ffd100"/><path d="${I.globe}" transform="translate(-24 -24) scale(2)" fill="#001e44"/><text y="74" text-anchor="middle" class="lbl">a live site</text></g>
+<path class="route" d="M730 140C560 130 420 180 340 260" fill="none" stroke="#bc204b" stroke-width="5"/>
+<g transform="translate(560 150)"><circle r="26" fill="#bc204b"/><text y="6" text-anchor="middle" class="lbl">remix</text></g>
+${store(80,220,300,"Kit supplier","#bc204b","#ffd100")}
+${kitBox(105,284,"#e98300","Course")}${kitBox(190,284,"#1e407c","Brand")}${kitBox(275,284,"#bc204b","New Kit","drop")}
+<g class="float">${trav(560,280,150,true)}</g>`];
+
+art.innerHTML=scenes.map((s,i)=>`<g class="scene" data-i="${i}">${s}</g>`).join("");
+const G=[...art.querySelectorAll(".scene")],chips=document.getElementById("chips");
+chips.innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${i+1}. ${s[0]}</button>`).join("");
+const capT=document.getElementById("capT"),capP=document.getElementById("capP"),playTxt=document.getElementById("playTxt"),playIco=document.getElementById("playIco");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=-1,playing=!reduce,timer=null;
+function show(i){
+  i=(i+S.length)%S.length;
+  G.forEach((g,k)=>{g.classList.remove("on");if(k===i){void g.getBBox();requestAnimationFrame(()=>g.classList.add("on"))}});
+  cur=i;capT.textContent=S[i][0];capP.textContent=S[i][1];
+  chips.querySelectorAll("button").forEach((b,k)=>b.toggleAttribute("aria-current",false)||k===i&&b.setAttribute("aria-current","step"));
+  arm();
+}
+function arm(){clearTimeout(timer);if(playing)timer=setTimeout(()=>show(cur+1),7000)}
+function setPlay(p){playing=p;playTxt.textContent=p?"Pause":"Play";playIco.innerHTML=p?'<path d="M6 19h4V5H6zm8-14v14h4V5z"/>':'<path d="M8 5v14l11-7z"/>';arm()}
+document.getElementById("play").addEventListener("click",()=>setPlay(!playing));
+document.getElementById("prev").addEventListener("click",()=>{setPlay(false);show(cur-1)});
+document.getElementById("next").addEventListener("click",()=>{setPlay(false);show(cur+1)});
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b){setPlay(false);show(+b.dataset.i)}});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){setPlay(false);show(cur+1)}if(e.key==="ArrowLeft"){setPlay(false);show(cur-1)}});
+setPlay(playing);show(0);
+}
+</script>
+</body>
+</html>

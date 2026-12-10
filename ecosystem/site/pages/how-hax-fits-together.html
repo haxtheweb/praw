@@ -1,0 +1,14 @@
+<p>A HAX site is a package you own: its outline, its pages, its files and its theme travel together. Watch one make the trip, from a Kit on a store shelf to a Workbench, out through Waypoints, and back onto the shelf as someone else's Kit. Share it with anyone who wants the big picture: <a href="/site-journey.html">open the animation on its own</a>.</p>
+<iframe src="/site-journey.html" title="A site's journey: an animation of how a HAX site travels" style="width:100%;height:min(92vh,980px);border:0" loading="lazy"></iframe>
+<h2>The parts</h2>
+<ul>
+  <li><strong>Kit</strong>: a starting point with every part and the instructions, not yet built, like a model rocket kit. Built-in site templates are the Kits that ship with HAX, and a blank Kit is start from scratch.</li>
+  <li><strong>Kit supplier</strong>: whoever makes Kits, like a hobby shop. A generator such as the <a href="https://geocities-generator.net/">GeoCities Generator</a> builds a site to order and hands it to HAX; an institution can supply its own brand Kits. The <a href="https://github.com/haxtheweb/kit-schema">Kit spec</a> says how a supplier describes itself and its Kits.</li>
+  <li><strong>Workbench</strong>: where a site is assembled. The same Workbench runs in the browser (<a href="https://browser.hax.cloud">Make</a>), on the desktop, on your own server, or for a whole institution in HAXiam.</li>
+  <li><strong>HAXcms core</strong>: what every Workbench runs, in PHP and Node.js, kept identical by one shared API contract.</li>
+  <li><strong>Plugins</strong>: switch new abilities on in core, for a whole install or one site. Every plugin keeps its settings through the same config entities core uses, so they can be secured and tested one way.</li>
+  <li><strong>Web components and the CDN</strong>: the blocks and themes that draw every page, styled by DDD, loaded by the <a href="/magic-script">magic script</a> only when a page uses them.</li>
+  <li><strong>Waypoint</strong>: one place a site can go. Beam sends a copy to keep (this computer, Google Drive, GitHub), and copies can come back; Launch sends it live. Each Waypoint shows what it can do as a row of icons: backup, launch, private, sign-in, cookieless, syndicates, automatic.</li>
+  <li><strong>Waypoint supplier</strong>: whoever offers one or more Waypoints. Some ship with HAX, turned on per install; others are hosted, like an institution's own supplier that sends each site to its open, course, private, stage and archive Waypoints. The <a href="https://github.com/haxtheweb/waypoint-schema">Waypoint spec</a> says how a supplier describes its Waypoints.</li>
+</ul>
+<p>Kit and Kit supplier, Waypoint and Waypoint supplier have the same shape on purpose: one thing and whoever offers it. A site starts from a Kit and goes out through Waypoints, and any launched site can be remixed into the next Kit.</p>

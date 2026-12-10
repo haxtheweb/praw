@@ -188,6 +188,20 @@ Structure your entries using the templates below. Keep entries concise and searc
 
 ## HAXcms
 
+- Title: Waypoints come from Waypoint suppliers, the same shape as Kits and Kit suppliers
+- Date: 2026-12-10
+- Context: Planning Penn State's publishing host (Polaris) alongside HAXiam showed one host offers several destinations (open, course, private, stage, archive) and that providers like GitHub offer both a backup and a publishing destination.
+- Guidance:
+  - A **Waypoint** is one destination; a **Waypoint supplier** offers one or more, the way a Kit supplier offers Kits. A supplier serves one file, `/.well-known/waypoint-supplier.json`, with one origin and one sign-in for all its Waypoints. A Waypoint is named `<supplier machineName>#<id>`.
+  - **Built-in suppliers** (this computer, Google Drive, Box, GitHub, Surge) ship with HAX as a pack each install turns on; **hosted suppliers** (an institution's own) are found by address. An install such as HAXiam can turn off any supplier or single Waypoint, and its people can't turn them back on.
+  - Trust is at the supplier's origin, but anything that adds capability (a new Waypoint, a new method, a weaker take-down, tracking) waits until the person or admin approves the change, like an app asking for more access.
+  - Tags shown to people come from declared capabilities (Backup, Launch, Private, Sign-in, Cookieless, Syndicates, Automatic), never from supplier text. "Preferred" comes from the install, never from the supplier.
+  - Wiring (which Waypoints a site sends to, and which ones automatically) lives in the Workbench and the site, not the spec. Automatic sending needs `continuous` on the Waypoint.
+  - HAXiam handles people, sites and permissions and beams packages to its supplier; the supplier decides how each package is built and where it goes.
+- Rationale: One destination per definition kept multiplying near-identical definitions for one host and gave no place for an institution to group, name and control its own. Mirroring Kits keeps one mental model for where a site starts and where it goes. Rejected: an access-mode list inside one Waypoint (separate Waypoints show their own capabilities more plainly); trusting every new Waypoint a certified supplier adds without asking.
+- Links: https://github.com/haxtheweb/waypoint-schema/pull/12, https://github.com/haxtheweb/issues/issues/3511, https://github.com/haxtheweb/issues/issues/3512, https://github.com/haxtheweb/issues/issues/3422, hax.cloud/how-hax-fits-together
+- Candidate: No
+
 - Title: Page locks guard a page's title and content, not its place
 - Date: 2026-12-09
 - Context: Deciding what a page lock blocks across haxcms-nodejs, haxcms-php, the CLI and outline-designer (parity work, https://github.com/haxtheweb/issues/issues/3292). Revised after the dev E2E run found a bulk save could move a locked page that a single move could not.

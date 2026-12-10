@@ -46,6 +46,7 @@
     "haxcms": "platform",
     "browser": "platform",
     "anatomy": "platform",
+    "concepts": "platform",
     "elements": "platform",
     "themes": "platform",
     "skeletons": "platform",

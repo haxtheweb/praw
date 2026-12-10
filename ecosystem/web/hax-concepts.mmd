@@ -1,0 +1,155 @@
+%% How HAX fits together sub-web: a site is a package that starts from a Kit, is assembled on a Workbench running HAXcms core,
+%% is extended by plugins that keep their settings through CMI, is drawn by front-end components loaded from the CDN, and
+%% goes out through Waypoints offered by Waypoint suppliers. Curated by hand. Portals: ids from hax-ecosystem.mmd. Details in hax-concepts.json.
+flowchart TB
+  %%@ layout rings=0,230,500,800 sizes=96,66,58,52
+  subgraph hub ["A HAX site"]
+    site(("A HAX site"))
+  end
+  subgraph concepts ["The parts"]
+    kit["Kit"]
+    kitsupplier["Kit supplier"]
+    dashboard["Site dashboard"]
+    haxcms["HAXcms"]
+    plugins["Plugins"]
+    cmi["CMI: config entities"]
+    components["Web components"]
+    cdn["CDN"]
+    waypoint["Waypoint"]
+    waypointsupplier["Waypoint supplier"]
+  end
+  subgraph examples ["Examples"]
+    blankkit["Blank Kit"]
+    coursekit["Course Kit"]
+    brandkit["Brand Kit (pack)"]
+    smallbizkit["Small business Kit"]
+    geocities["GeoCities Generator"]
+    browser["Make"]
+    desktop["HAX The Desktop"]
+    haxiam["HAXiam"]
+    php["HAXcms PHP"]
+    nodejs["HAXcms Node.js"]
+    builtins["Built-in suppliers"]
+    polaris["Polaris"]
+  end
+  subgraph details ["Specs, files and Waypoints"]
+    kitspec[("Kit spec")]
+    waypointspec[("Waypoint spec")]
+    pluginspec[("Plugin spec")]
+    jos[("JSON Outline Schema")]
+    registry[("Registry and manifests")]
+    magicscript["Magic script"]
+    ddd["DDD"]
+    themes["Themes"]
+    thiscomputer["This computer"]
+    gdrive["Google Drive"]
+    github[["GitHub"]]
+    surge["Surge"]
+    wpopen["Open"]
+    wpoer["OER"]
+    wpcourse["Course"]
+    wpprivate["Private"]
+    wpstage["Stage"]
+    wparchive["Archive"]
+    haxiamv2["HAXiam v2 admin"]
+    kitgap["Kit supplier install control"]
+  end
+
+  site -->|starts from a| kit
+  site -->|is assembled on a| dashboard
+  site -->|goes out through| waypoint
+  kitsupplier -->|supplies| kit
+  waypointsupplier -->|supplies| waypoint
+  dashboard -->|runs on| haxcms
+  haxcms -->|is extended by| plugins
+  plugins -->|keep settings through| cmi
+  haxcms -->|stores config through| cmi
+  site -->|is drawn by| components
+  components -->|load from the| cdn
+  kit -->|can require| plugins
+  dashboard -->|beams and launches to| waypoint
+  blankkit -->|is a| kit
+  coursekit -->|is a| kit
+  brandkit -->|is a| kit
+  smallbizkit -->|is a| kit
+  geocities -->|is a| kitsupplier
+  browser -->|is a| dashboard
+  desktop -->|is a| dashboard
+  haxiam -->|is a multi-tenant| dashboard
+  php -->|implements| haxcms
+  nodejs -->|implements| haxcms
+  builtins -->|ship with| haxcms
+  builtins -->|are| waypointsupplier
+  polaris -->|is a hosted| waypointsupplier
+  haxiam -->|beams packages to| polaris
+  geocities -->|hands sites to| browser
+  brandkit -->|ships as a| plugins
+  kitspec -.->|defines| kitsupplier
+  waypointspec -.->|defines| waypointsupplier
+  pluginspec -.->|defines| plugins
+  jos -.->|structures| site
+  registry -.->|lists| components
+  magicscript -->|loads| components
+  cdn -->|serves the| magicscript
+  ddd -->|styles| components
+  themes -->|are| components
+  builtins -->|offer| thiscomputer
+  builtins -->|offer| gdrive
+  builtins -->|offer| github
+  builtins -->|offer| surge
+  polaris -->|offers| wpopen
+  polaris -->|offers| wpoer
+  polaris -->|offers| wpcourse
+  polaris -->|offers| wpprivate
+  polaris -->|offers| wpstage
+  polaris -->|offers| wparchive
+  haxiamv2 -->|controls the suppliers of| haxiam
+  kitgap -.->|would let installs control| kitsupplier
+
+  %%@ group hub tier=0
+  %%@ group concepts tier=1
+  %%@ group examples tier=2
+  %%@ group details tier=3
+  %%@ node site icon=hax:module color=nittanyNavy motion=beat
+  %%@ node kit icon=hax:3-3-3-3 color=roarGolden motion=pop
+  %%@ node kitsupplier icon=icons:receipt color=roarGolden motion=lift
+  %%@ node dashboard portal
+  %%@ node haxcms portal
+  %%@ node plugins portal
+  %%@ node cmi icon=icons:view-day color=athertonViolet motion=nudge
+  %%@ node components portal
+  %%@ node cdn icon=icons:file-download color=skyBlue motion=strike
+  %%@ node waypoint icon=hax:anchor color=pughBlue motion=lift
+  %%@ node waypointsupplier icon=lrn:network color=beaverBlue motion=glow
+  %%@ node blankkit icon=hax:placeholder-image color=limestoneGray motion=pop
+  %%@ node coursekit icon=hax:lesson color=creekTeal motion=pop
+  %%@ node brandkit icon=social:school color=beaverBlue motion=pop
+  %%@ node smallbizkit icon=hax:view-gallery color=discoveryCoral motion=pop
+  %%@ node geocities icon=image:brush color=original87Pink motion=wiggle
+  %%@ node browser portal
+  %%@ node desktop portal
+  %%@ node haxiam portal
+  %%@ node php portal
+  %%@ node nodejs portal
+  %%@ node builtins icon=icons:extension color=slateGray motion=nudge
+  %%@ node polaris icon=icons:stars color=keystoneYellow motion=glow
+  %%@ node kitspec portal
+  %%@ node waypointspec portal
+  %%@ node pluginspec icon=icons:gavel color=slateGray motion=nudge
+  %%@ node jos portal
+  %%@ node registry portal
+  %%@ node magicscript icon=hax:html-code color=skyBlue motion=strike
+  %%@ node ddd portal
+  %%@ node themes portal
+  %%@ node thiscomputer icon=icons:folder-open color=slateGray motion=lift
+  %%@ node gdrive icon=icons:cloud-upload color=forestGreen motion=lift
+  %%@ node github portal
+  %%@ node surge icon=image:flash-on color=inventOrange motion=strike
+  %%@ node wpopen icon=icons:lock-open color=keystoneYellow motion=wiggle
+  %%@ node wpoer icon=hax:oerschema color=creekTeal motion=lift
+  %%@ node wpcourse icon=social:school color=beaverBlue motion=beat
+  %%@ node wpprivate icon=icons:lock color=wonderPurple motion=nudge
+  %%@ node wpstage icon=image:compare color=limestoneGray motion=tilt
+  %%@ node wparchive icon=icons:bookmark color=forestGreen motion=lift
+  %%@ node haxiamv2 icon=hax:graph color=inventOrange motion=beat
+  %%@ node kitgap icon=icons:verified-user color=roarGolden motion=nudge

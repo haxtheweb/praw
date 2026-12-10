@@ -24,7 +24,7 @@ SPECS = [
     ("haxcms-api", "HAXcms API (OpenAPI)", "haxcms-nodejs", "src/openapi", (".yaml", ".json"),
      "The site and system APIs both HAXcms backends implement, kept identical in haxcms-nodejs and haxcms-php."),
     ("waypoint", "Waypoint", "waypoint-schema", "schemas", (".json",),
-     "How a place that signs you in, stores or publishes a HAX site describes itself and its capabilities."),
+     "How a Waypoint supplier lists the places it offers, and how each place that signs you in, stores or publishes a HAX site describes itself and its capabilities."),
     ("kit", "Kit", "kit-schema", "schemas", (".json",),
      "How a Kit supplier describes its Kits, hands a site to HAX and records where a site came from."),
 ]

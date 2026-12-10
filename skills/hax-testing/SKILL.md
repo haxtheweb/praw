@@ -1,7 +1,7 @@
 ---
 name: hax-testing
-description: "Find and run the right tests per HAX repo, write the test for a new endpoint, and write or replay fuzz (fast-check property) tests. Use before opening any PR in haxcms-nodejs, haxcms-php, webcomponents or create, when asked how to test a backend or element change, or when fuzzing, property-based testing, seeds or test:fuzz come up."
-version: 1.1.0
+description: "Find and run the right tests per HAX repo, write the test for a new endpoint, and write or replay fuzz (fast-check property) tests. Use before opening any PR in haxcms-nodejs, haxcms-php, webcomponents or create, when asked how to test a backend or element change, or when fuzzing, property-based testing, seeds or test:fuzz come up, or when asked to run the e2e runbook or check that the whole system still works."
+version: 1.2.0
 license: Apache-2.0
 metadata:
   author: haxtheweb
@@ -136,6 +136,16 @@ repo's lint config allows it: the OpenSSF Scorecard Fuzzing check only scans `.j
 **When a hunt finds something.** Fix the code, then pin the counterexample: add it to that property's
 `examples` option or write a plain example-based test beside it, so the fixed-seed run guards it from
 then on. Say in the PR which seed found it.
+
+## Checking the whole system by hand: the runbook
+
+Automated tests cover what they were written for. To check that HAXcms works as a person uses it,
+across haxcms-nodejs, haxcms-php, HAXiam and static sites (after a batch of PRs lands, before a
+release, or when asked whether everything still works), follow
+[references/e2e-runbook.md](references/e2e-runbook.md): a feature matrix with the steps, the
+expected result and message, the surfaces and the covering spec for each row, plus the standard
+accessibility, message and parity checks every row gets. Add a row when a feature lands, and put a
+spec name in it when a row is automated.
 
 ## Rules of thumb
 

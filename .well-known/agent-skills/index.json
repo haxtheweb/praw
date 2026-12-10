@@ -353,9 +353,15 @@
     {
       "name": "hax-testing",
       "type": "skill-md",
-      "description": "Find and run the right tests per HAX repo, write the test for a new endpoint, and write or replay fuzz (fast-check property) tests. Use before opening any PR in haxcms-nodejs, haxcms-php, webcomponents or create, when asked how to test a backend or element change, or when fuzzing, property-based testing, seeds or test:fuzz come up.",
+      "description": "Find and run the right tests per HAX repo, write the test for a new endpoint, and write or replay fuzz (fast-check property) tests. Use before opening any PR in haxcms-nodejs, haxcms-php, webcomponents or create, when asked how to test a backend or element change, or when fuzzing, property-based testing, seeds or test:fuzz come up, or when asked to run the e2e runbook or check that the whole system still works.",
       "url": "hax-testing/SKILL.md",
-      "digest": "sha256:79b12b1c586b955546fef7768f011abe3d383b7ed8fbb710460dc884f93a4528"
+      "digest": "sha256:a1f49d15971eca9563719983e7d2c60bb5baeafc44652a8e045e1bf7a88d2d5e",
+      "files": [
+        {
+          "path": "references/e2e-runbook.md",
+          "digest": "sha256:a42eda00d3f341f3451bcd10de50bf6dad29268176369ca23afe63f9062da7d6"
+        }
+      ]
     },
     {
       "name": "hax-theme-builder",

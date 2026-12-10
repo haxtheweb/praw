@@ -12,7 +12,14 @@
   {
     "slug": "growth",
     "title": "Growth",
-    "description": "Watch HAX grow over time and see what its reuse saves: themes, elements, platforms and the people who built them, with what each costs a visitor to load."
+    "description": "Watch HAX grow over time and see what its reuse saves: themes, elements, platforms and the people who built them, with what each costs a visitor to load.",
+    "view": "page"
+  },
+  {
+    "slug": "site-journey",
+    "title": "A site's journey",
+    "description": "An animation of how a HAX site travels: picked up as a Kit, assembled on a Workbench, beamed and launched through Waypoints, and remixed into the next Kit.",
+    "view": "page"
   },
   {
     "slug": "developers",

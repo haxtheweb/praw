@@ -12,7 +12,7 @@ Reads the same webs assemble.py does (web/*.mmd + web/*.json, in assemble.py's o
                    <ecosystem-web> built in, routed by the page's metadata.ecosystem ({web, node, tour}).
   ecosystem-webs.json  the bundle <ecosystem-web> loads: every web's source, the slugs, the tile art and the tile glyphs.
   site-journey.html  the animated journey of a site (ecosystem/player/site-journey.html), standalone, embedded on the
-                   How HAX fits together page.
+                   Site journey page (hax.cloud/site-journey).
 
 Webs and tours have readable slugs (hax.cloud/penn-state/strategic-plan/aa-plan, hax.cloud/tours/everyone). A tile's
 page is at hax.cloud/stories/<address>: the address comes from the tile's key (its web and node id), never from its
@@ -222,7 +222,7 @@ for k, to in CATS.get("tiles", {}).items():
     it = next((x for x in items if x["id"] == p), None)
     if not it or not it["_key"].startswith("tile:") or not tgt: print("categories.json tiles: skipped", k, "->", to); continue
     it["parent"], it["order"] = tgt, 1000 + len([x for x in items if x["parent"] == tgt])
-# pages that are not part of a web (ecosystem/site/extra-pages.json: [{slug, title, description}]); their HTML is the
+# pages that are not part of a web (ecosystem/site/extra-pages.json: [{slug, title, description, view}]); their HTML is the
 # hand-written ecosystem/site/pages/<slug>.html, and with no metadata.ecosystem the theme opens them in the Site view
 EXTRA = json.load(open(os.path.join(ECO, "site", "extra-pages.json"))) if os.path.exists(os.path.join(ECO, "site", "extra-pages.json")) else []
 # tours
@@ -239,6 +239,10 @@ for n, x in enumerate(EXTRA):
         extra_of[x["slug"]] = add(f"page:{x['slug']}", x["title"], par, unique(path), x.get("description", ""), extra_n[par] - 1)
     else:
         extra_of[x["slug"]] = add(f"page:{x['slug']}", x["title"], None, unique(slug(x["slug"])), x.get("description", ""), 2 + cat_roots + n)
+    # "view": "page" stands on its own (Growth, the site journey): ecosystem-theme shows only its content, with an
+    # Ecosystem web button back to the web
+    if x.get("view") == "page":
+        next(it for it in items if it["id"] == extra_of[x["slug"]])["metadata"]["ecosystemView"] = "page"
 tn = 0
 for w, _ in order:
     for t in WEBS[w]["data"].get("tours", []):
@@ -363,7 +367,8 @@ if ECO_THEME:
                                                "Select a tile to see what it connects to, take a tour, or search everything from Travel anywhere at the top.",
                                        # a way to Growth from the home page itself, not only the menu
                                        # (https://github.com/haxtheweb/issues/issues/3416)
-                                       "actions": [{"label": "Watch HAX grow", "href": "growth#watch", "icon": "icons:trending-up"}]},
+                                       "actions": [{"label": "Watch HAX grow", "href": "growth#watch", "icon": "icons:trending-up"},
+                                                   {"label": "Watch a site's journey", "href": "site-journey", "icon": "icons:flight-takeoff"}]},
                            "footerNote": "Built from PRAW on every push to main.",
                            "footer": [{"label": "Source: praw/ecosystem", "href": "https://github.com/haxtheweb/praw/tree/main/ecosystem"},
                                       # the roadmap as the web shows it: the main web's "What's coming" tour
@@ -381,8 +386,8 @@ site = {"id": str(uuid.uuid5(NS, "hax.cloud")), "title": "hax.cloud", "author": 
         "items": [{k: v for k, v in it.items() if k != "_key"} for it in items]}
 json.dump(site, open(os.path.join(OUT, "site.json"), "w"), indent=1, ensure_ascii=False)
 shutil.copy(PLAYER, os.path.join(OUT, "ecosystem.html"))
-# the animated journey of a site (Kit, Workbench, Waypoints), one standalone file, embedded on the How HAX fits
-# together page and shareable on its own
+# the animated journey of a site (Kit, Workbench, Waypoints), one standalone file, embedded on the Site journey
+# page and shareable on its own
 shutil.copy("site-journey.html" if os.path.exists("site-journey.html") else os.path.join(ECO, "player", "site-journey.html"), os.path.join(OUT, "site-journey.html"))
 # the bundle <ecosystem-web> loads (src): every web's source, in assemble.py's order, with the slugs above so the
 # element can report the page path for whatever the viewer selects, and the art its image= tiles name

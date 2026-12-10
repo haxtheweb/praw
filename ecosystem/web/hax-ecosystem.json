@@ -351,8 +351,11 @@
    "status": "released"
   },
   "concepts": {
-   "desc": "How the parts of HAX fit together: a site is a package that starts from a Kit, is assembled on a Workbench running HAXcms core, is extended by plugins that keep their settings through config entities, is drawn by web components loaded from the CDN, and goes out through Waypoints offered by Waypoint suppliers. Open it and press Play, or watch the animated journey on its page.",
-   "always": true
+   "desc": "How the parts of HAX fit together: a site is a package that starts from a Kit, is assembled on a Workbench running HAXcms core, is extended by plugins that keep their settings through config entities, is drawn by web components loaded from the CDN, and goes out through Waypoints offered by Waypoint suppliers. Open it and press Play, or watch a site's journey (hax.cloud/site-journey).",
+   "always": true,
+   "links": {
+    "journey": "https://hax.cloud/site-journey"
+   }
   },
   "flows": {
    "desc": "Three paths through HAX in order: how a page loads, how a page is added, and how a site is restructured with the outline designer. Open it and press Play.",

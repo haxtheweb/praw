@@ -8,7 +8,9 @@ Write it as HAX page HTML (what a HAX page's `index.html` holds: plain HTML and 
 HAX CLI or editor on a local copy of the site, then open a pull request; the next build publishes it.
 
 A page that is not part of any web (like hax.cloud/magic-script) is listed in `ecosystem/site/extra-pages.json` as
-`{slug, title, description, nav}`; its HTML is the hand-written file for that slug. `nav: true` puts it in the top menu.
+`{slug, title, description, nav}`; its HTML is the hand-written file for that slug. `nav: true` puts it in the top menu. `parent` (the slug of an extra page listed before it) puts it under that
+page: `{"slug": "theme-settings", "parent": "developers"}` is hax.cloud/developers/theme-settings, written in
+`developers__theme-settings.html`.
 
 ## Where pages sit in the outline
 

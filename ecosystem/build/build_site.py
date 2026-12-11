@@ -9,7 +9,9 @@ Reads the same webs assemble.py does (web/*.mmd + web/*.json, in assemble.py's o
   pages/<id>/      one index.html per page: generated HAX page HTML (description, links, what it connects to).
   ecosystem.html   today's player, embedded on every web page while the site uses clean-one. With ecosystem-theme
                    (HAX_CLOUD_THEME=ecosystem-theme, set by the workflow once the theme is on npm) every page has
-                   <ecosystem-web> built in, routed by the page's metadata.ecosystem ({web, node, tour}).
+                   <ecosystem-web>, placed as region content, routed by the page's metadata.ecosystem ({web, node, tour}).
+  _config/         with ecosystem-theme, the site's region records (entities/regions.json + regions/<id>.html): the
+                   home page's greeting and the web (contentTop) and the footer (footerPrimary).
   ecosystem-webs.json  the bundle <ecosystem-web> loads: every web's source, the slugs, the tile art and the tile glyphs.
   site-journey.html  the animated journey of a site (ecosystem/player/site-journey.html), standalone, embedded on the
                    Site journey page (hax.cloud/site-journey).
@@ -358,24 +360,10 @@ for it in items:
         it["metadata"]["relatedItems"] = list(dict.fromkeys(p for p in stops if p))
 THEME = {"element": "clean-one", "path": "@haxtheweb/clean-one/clean-one.js", "name": "Clean One", "variables": {}}
 if ECO_THEME:
+    # what is particular to hax.cloud is region content (haxtheweb/issues#3531), written to _config/ below: the
+    # theme only needs to know it is on the HAX network, so the network bar shows
     THEME = {"element": "ecosystem-theme", "path": "@haxtheweb/ecosystem-theme/ecosystem-theme.js", "name": "Ecosystem",
-             "variables": {"ecosystemSrc": "ecosystem-webs.json",
-                           # no "links": HAXTheWeb, Make and Web components are in the network bar above
-                           # the home page's greeting: before anything else, that it is all one network
-                           "welcome": {"title": "Everything in HAX is connected",
-                                       "text": "Every part of HAX, every site in the HAX network and everyone who builds it, in one web. "
-                                               "Select a tile to see what it connects to, take a tour, or search everything from Travel anywhere at the top.",
-                                       # a way to Growth from the home page itself, not only the menu
-                                       # (https://github.com/haxtheweb/issues/issues/3416)
-                                       "actions": [{"label": "Watch HAX grow", "href": "growth#watch", "icon": "icons:trending-up"},
-                                                   {"label": "Watch a site's journey", "href": "site-journey", "icon": "icons:flight-takeoff"}]},
-                           "footerNote": "Built from PRAW on every push to main.",
-                           "footer": [{"label": "Source: praw/ecosystem", "href": "https://github.com/haxtheweb/praw/tree/main/ecosystem"},
-                                      # the roadmap as the web shows it: the main web's "What's coming" tour
-                                      {"label": "Roadmap", "href": by_id[page_of[("tour", "main", "roadmap")]]["slug"]},
-                                      # the same links the other network sites' footers carry
-                                      {"label": "Report an issue", "href": "https://github.com/haxtheweb/issues/issues"},
-                                      {"label": "Service status", "href": "https://status.hax.cloud"}]}}
+             "variables": {"network": "hax"}}
 site = {"id": str(uuid.uuid5(NS, "hax.cloud")), "title": "hax.cloud", "author": "HAXTheWeb", "description": SITE_DESCRIPTION,
         "license": "by-sa",
         "metadata": {"author": {"name": "HAXTheWeb", "socialLink": "https://github.com/haxtheweb"},
@@ -385,6 +373,48 @@ site = {"id": str(uuid.uuid5(NS, "hax.cloud")), "title": "hax.cloud", "author": 
                      "build": {"structure": "ecosystem-web", "type": "praw"}, "node": {"fields": {}}},
         "items": [{k: v for k, v in it.items() if k != "_key"} for it in items]}
 json.dump(site, open(os.path.join(OUT, "site.json"), "w"), indent=1, ensure_ascii=False)
+if ECO_THEME:
+    # hax.cloud's regions (haxtheweb/issues#3408, #3531), the site-level _config/ every HAXcms backend and static
+    # build reads: the home page's greeting and the interactive web above every page (contentTop), and the
+    # footer. The web is region content, so ecosystem-theme on any other site is a plain theme with nothing to load.
+    esc = lambda t: html.escape(str(t), quote=False)
+    home_id = next(it["id"] for it in items if not it.get("parent"))
+    roadmap = by_id[page_of[("tour", "main", "roadmap")]]["slug"]
+    # a page of this site is linked by its slug and goes through the site's routing, like a menu link
+    welcome_actions = [("Watch HAX grow", "growth#watch", "icons:trending-up"),
+                       ("Watch a site's journey", "site-journey", "icons:flight-takeoff")]
+    footer_links = [("Source: praw/ecosystem", "https://github.com/haxtheweb/praw/tree/main/ecosystem"),
+                    # the roadmap as the web shows it: the main web's "What's coming" tour
+                    ("Roadmap", roadmap),
+                    # the same links the other network sites' footers carry
+                    ("Report an issue", "https://github.com/haxtheweb/issues/issues"),
+                    ("Service status", "https://status.hax.cloud")]
+    regions = [
+        # the home page's greeting: before anything else, that it is all one network, with a way to Growth from
+        # the home page itself, not only the menu (https://github.com/haxtheweb/issues/issues/3416)
+        ("hax-cloud-welcome", "Welcome", "contentTop", "page", home_id, 0,
+         '<p data-eyebrow="">Welcome</p>\n<h2>Everything in HAX is connected</h2>\n'
+         "<p>Every part of HAX, every site in the HAX network and everyone who builds it, in one web. "
+         "Select a tile to see what it connects to, take a tour, or search everything from Travel anywhere at the top.</p>\n"
+         "<p>" + "".join(f'<simple-cta size="s" link="{html.escape(h)}" label="{html.escape(l)}" icon="{i}"></simple-cta>'
+                         for l, h, i in welcome_actions) + "</p>\n"),
+        # the web on every page: the theme routes it to each page's web, tile or tour
+        ("hax-cloud-web", "Ecosystem web", "contentTop", "everywhere", None, 1,
+         '<ecosystem-web src="ecosystem-webs.json"></ecosystem-web>\n'),
+        ("hax-cloud-footer", "Footer", "footerPrimary", "everywhere", None, 0,
+         "<p>Built from PRAW on every push to main.</p>\n<ul>\n"
+         + "".join(f'  <li><a href="{html.escape(h)}">{esc(l)}</a></li>\n' for l, h in footer_links) + "</ul>\n"),
+    ]
+    os.makedirs(os.path.join(OUT, "_config", "entities"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "_config", "regions"), exist_ok=True)
+    index = []
+    # (names of their own: this file's globals, like order, are still in use below)
+    for r_id, r_title, r_region, r_visibility, r_page, r_order, r_body in regions:
+        index.append({"id": r_id, "title": r_title, "location": f"regions/{r_id}.html", "order": r_order,
+                      "metadata": {"region": r_region, "visibility": r_visibility, "page": r_page}})
+        open(os.path.join(OUT, "_config", "regions", r_id + ".html"), "w").write(r_body)
+    json.dump({"items": index}, open(os.path.join(OUT, "_config", "entities", "regions.json"), "w"), indent=1,
+              ensure_ascii=False)
 shutil.copy(PLAYER, os.path.join(OUT, "ecosystem.html"))
 # the animated journey of a site (Kit, Workbench, Waypoints), one standalone file, embedded on the Site journey
 # page and shareable on its own

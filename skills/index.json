@@ -108,7 +108,7 @@
         },
         {
           "path": "references/demo-sites.md",
-          "digest": "sha256:2f8254ed391ea393b00b76b79f683fc0cf18fd103691d73339da8fc745077545"
+          "digest": "sha256:d72bc88bf216eb28deb431a68a1ec7ea07c15a4a109a6b9e0587db6253c12741"
         },
         {
           "path": "references/patterns.md",
@@ -589,11 +589,11 @@
         },
         {
           "path": "scripts/package-lock.json",
-          "digest": "sha256:d66d35821ede40b0e64030bfdf005d114b67059f01a8633405638eb1dcee73b4"
+          "digest": "sha256:8bedb347305446f9a2ed01b28dc01f31cf36ea26cbcc45a623943292d46a88d9"
         },
         {
           "path": "scripts/package.json",
-          "digest": "sha256:af097f8d7b4189fb14a87592ca1bb5a246a9c0c3d4535032b18d6f8792a8c51a"
+          "digest": "sha256:9b6073a6fbe94e7a96038bfd6e14a94722a44afa60b2655c56b9df25081debfc"
         }
       ]
     },

@@ -2,7 +2,7 @@ name: hax.cloud
 # Checks that hax.cloud still builds (https://github.com/haxtheweb/issues/issues/3310). Vercel builds and serves
 # the site (vercel.json at the repo root runs the same script); this workflow only builds it on pull requests
 # that touch ecosystem/, so a broken build shows here before it reaches Vercel. Nothing here writes or deploys.
-# It then runs an axe-core accessibility scan (WCAG 2.0 and 2.1 A and AA) of the built site's top two outline
+# It then runs an axe-core accessibility scan (WCAG 2.0, 2.1 and 2.2 A and AA) of the built site's top two outline
 # levels (--max-indent 1, about 200 pages; the ~1,650 below them are generated story pages on one template).
 # .github/a11y/baseline.json records the violations present when the scan was added; the job fails only when
 # a page gets a new kind of violation or more failing elements than the baseline (fixing things never fails
@@ -61,10 +61,11 @@ jobs:
         run: |
           npm ci --prefix .github/a11y --ignore-scripts --no-audit --no-fund
           cd .github/a11y && npx playwright install --with-deps chromium
-      - name: Accessibility (axe-core, WCAG 2.0/2.1 A and AA)
+      - name: Accessibility (axe-core, WCAG 2.0/2.1/2.2 A and AA)
         # Report only: findings go to the job summary and never fail the build. The scan covers the home
-        # page, each web's page and the pages one level under it (--max-indent 1, about 210 pages, the set
-        # the baseline was recorded on). The whole site is over 1,800 pages, which does not fit in this job.
+        # page, each web's page and the pages one level under it (--max-indent 1, about 220 pages). The
+        # baseline is empty: these pages passed WCAG 2.2 A and AA in full when the scan moved to 2.2
+        # (haxtheweb/issues#3522). The whole site is over 1,800 pages, which does not fit in this job.
         continue-on-error: true
         timeout-minutes: 25
         run: node .github/a11y/a11y-scan.mjs --root _site --site-json _site/site.json --max-indent 1 --baseline .github/a11y/baseline.json

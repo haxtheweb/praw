@@ -51,7 +51,7 @@ All skills below live in `skills/` in this repo. The machine-readable discovery 
   - Path: `/skills/audio-program-transcribe/SKILL.md`
 - **audio-program-hax**: Publish a transcribed audio/video program as a searchable HAXcms library site with inline playback
   - Path: `/skills/audio-program-hax/SKILL.md`
-- **hax-a11y-audit**: Read-only WCAG 2.0 AA audit of authored HAX pages with HAX remediation
+- **hax-a11y-audit**: Read-only WCAG 2.2 AA audit of authored HAX pages with HAX remediation
   - Path: `/skills/hax-a11y-audit/SKILL.md`
 - **hax-content-authoring**: Author HAX page content using HAX-capable web components, DDD attributes, and pages/ conventions
   - Path: `/skills/hax-content-authoring/SKILL.md`

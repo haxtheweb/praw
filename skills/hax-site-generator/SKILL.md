@@ -152,7 +152,7 @@ Rules HAX keeps, so you don't need to:
    (`npm start` in https://github.com/haxtheweb/haxcms-browser) and set `target` on the element
    to it. Allow, decline, a broken zip, and a site with a custom theme should each come back with
    the right result. For the receiving side's own tests, see `test/handoff.test.mjs` there.
-7. **Check accessibility.** The generator's own form and button must meet WCAG 2.0 AA (labels,
+7. **Check accessibility.** The generator's own form and button must meet WCAG 2.2 AA (labels,
    focus, contrast). Run `hax-a11y-audit` on a generated site too.
 8. **Check editing on a phone.** People open generated sites in browser.hax.cloud from their
    phones. If the generator makes a custom theme, follow the `hax-theme-builder` responsive and

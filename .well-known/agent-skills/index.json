@@ -203,7 +203,7 @@
       "type": "skill-md",
       "description": "Research a GitHub issue in the HAX ecosystem, propose a plan, and post it as a \"Plan Created\" comment. Use when given an issue URL to \"research\", \"scope\" or \"write a plan for\"; presents the plan for confirmation before posting.",
       "url": "hax-issue-research/SKILL.md",
-      "digest": "sha256:03ff0fc8dedfc266ae9dbe4f5bcfc911c697c67e02e302f130717ab4447da696"
+      "digest": "sha256:03b48897fef2dc25a77cc316a6867ccae2529021fbc487dddc5876b20bf5c6e9"
     },
     {
       "name": "hax-managed-files",
@@ -335,7 +335,7 @@
       "type": "skill-md",
       "description": "Build a site generator service (a wizard, converter or themed starter like the GeoCities Generator) that makes a real HAXcms site in the browser and opens it straight in browser.hax.cloud with the Open in HAX handoff, no download. Use when asked to make a generator, wizard or 'click to make a site' service for HAX, to add an Open in HAX button, or to hand a site to HAX from another website.",
       "url": "hax-site-generator/SKILL.md",
-      "digest": "sha256:47722ee48fe723bd1bb9db6bdd805b910ce75a8a7b44b353a4c9fce7c2e2bf61",
+      "digest": "sha256:8fc659186f3c2a64daee152bba27494a0e67686e716a2db607b9ab510f9271fa",
       "files": [
         {
           "path": "evals/evals.json",
@@ -368,7 +368,7 @@
       "type": "skill-md",
       "description": "Turn a screenshot, or a well known Hugo/Jekyll/Astro/Docusaurus theme, into an accessible, dark-mode-ready HAXcms theme extending HAXCMSLitElementTheme. Use for 'build a HAXcms theme', a site-layout image, or 'make a HAX theme like <SSG theme>'; adds a custom site theme or a monorepo package.",
       "url": "hax-theme-builder/SKILL.md",
-      "digest": "sha256:682b6b1ae8e4f05164071971add956e9aa0d8422aa7923f5d1f6ff3397ddef99",
+      "digest": "sha256:2159d4e1ab5fb68287489a6ec63c35e60ca53e50378f5683baa7bc3bc1184f06",
       "files": [
         {
           "path": "evals/evals.json",

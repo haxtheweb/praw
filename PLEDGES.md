@@ -11,7 +11,7 @@ HAX aims to empower as many people as possible, with a broader view of accessibi
 HAX accessibility principles:
 
 - Use as few resources as possible to deliver an experience, so people far away and on limited connections can still use it (see [Environmental impact](#environmental-impact)).
-- HAX itself meets WCAG 2.0 AA.
+- HAX itself meets WCAG 2.2 AA.
 - Within reason, HAX prevents and automatically removes the kinds of web code that lead to accessibility errors.
 - Accessible, audited base classes keep every block made with or for HAX consistent, visually and non-visually.
 

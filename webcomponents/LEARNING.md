@@ -205,7 +205,7 @@ render() {
 ### Emerging Component Patterns:
 - **Web Components v2**: Preparing for upcoming web standards changes
 - **AI Integration**: Components that leverage HAX's AI capabilities
-- **Advanced Accessibility**: Beyond WCAG 2.1 AA to more inclusive design
+- **Advanced Accessibility**: Beyond WCAG 2.2 AA to more inclusive design
 - **Performance Monitoring**: Built-in performance tracking for components
 
 ### Integration Evolution:

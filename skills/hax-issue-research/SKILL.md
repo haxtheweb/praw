@@ -181,7 +181,7 @@ When drafting the plan, actively check whether any of these apply to the issue a
 low quality:
 
 - **DDD design system** — prefer DDD tokens for sizing/colors/spacing; SimpleColors only as a fallback.
-- **Accessibility** — audit for WCAG 2.0 AA enhancements; don't assume issues exist, but look.
+- **Accessibility** — audit for WCAG 2.2 AA enhancements; don't assume issues exist, but look.
 - **HAXSchema / HAX capability** — if the issue touches a web component, check `haxProperties`.
 - **New elements** — must be created with `hax webcomponent` CLI, never by hand.
 - **Backend parity** — for `haxcms-nodejs`/`haxcms-php` issues, verify the fix in both backends.

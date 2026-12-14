@@ -29,7 +29,7 @@ Each documents the contract/data-shape for one HAX subsystem; the runtime that c
 - **`appstore-spec`** — the schema for HAX's media/app browser: external media provider definitions (`apps`), reusable content stacks (`stax`), and preloaded custom elements (`autoloader`). Backs the `generateAppStore`-style endpoints that feed the HAX editor's media tray.
 
 ## Pillars (one-liners)
-Accessible (WCAG 2.0 AA, minimal knowledge to maintain) · Extensible (web standards + microservices) · Free & Open (5Rs of OER) · Efficient (web standards over heavy libs, lazy loading, offline) · Platform Agnostic · Remixable (modular, semantic content) · Sustainable (environmental, technical, community).
+Accessible (WCAG 2.2 AA, minimal knowledge to maintain) · Extensible (web standards + microservices) · Free & Open (5Rs of OER) · Efficient (web standards over heavy libs, lazy loading, offline) · Platform Agnostic · Remixable (modular, semantic content) · Sustainable (environmental, technical, community).
 
 ## HAX CLI quick reference
 Install/update: `npm install @haxtheweb/create --global` · `hax update` · `hax start` (interactive) · `hax serve` (dev server at http://localhost).

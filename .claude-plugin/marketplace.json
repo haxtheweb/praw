@@ -152,7 +152,7 @@
       "name": "hax-content-audits",
       "source": "./",
       "strict": false,
-      "description": "Read-only audits for HAX content: WCAG 2.0 AA accessibility, UDL 3.0, cognitive-load chunking, Gagn\u00e9's events of instruction, Mayer's multimedia principles, OER Schema, and content rating. Each audit ends with HAX-specific remediation.",
+      "description": "Read-only audits for HAX content: WCAG 2.2 AA accessibility, UDL 3.0, cognitive-load chunking, Gagn\u00e9's events of instruction, Mayer's multimedia principles, OER Schema, and content rating. Each audit ends with HAX-specific remediation.",
       "version": "0.1.0",
       "category": "quality",
       "skills": [

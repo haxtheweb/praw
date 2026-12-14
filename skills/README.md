@@ -19,7 +19,7 @@ Reusable agent skills for the HAX (Headless Authoring eXperience) ecosystem. The
 | `audio-program-transcribe` | Transcribe and distill an owned audio/video program into a portable markdown staging tree | `npx skills add haxtheweb/praw --skill audio-program-transcribe` |
 | `audio-program-hax` | Publish a transcribed audio/video program as a searchable HAXcms library site with inline playback | `npx skills add haxtheweb/praw --skill audio-program-hax` |
 | `hax-tutorial-site` | Create a published HAXcms tutorial site from a YouTube video and a DOCX transcript (with screenshots and timestamps), plus LinkedIn / X posts and a YouTube SEO description | `npx skills add haxtheweb/praw --skill hax-tutorial-site` |
-| `hax-a11y-audit` | Read-only WCAG 2.0 AA audit of authored HAX pages with HAX remediation | `npx skills add haxtheweb/praw --skill hax-a11y-audit` |
+| `hax-a11y-audit` | Read-only WCAG 2.2 AA audit of authored HAX pages with HAX remediation | `npx skills add haxtheweb/praw --skill hax-a11y-audit` |
 | `hax-udl-audit` | Read-only UDL 3.0 audit (Engagement, Representation, Action & Expression) of a HAX page | `npx skills add haxtheweb/praw --skill hax-udl-audit` |
 | `haxcms-lrs-rater` | Run BookLooky's Looky Rating System (LRS) content rating and minimum-age recommendation on a HAXcms site's aggregated content | `npx skills add haxtheweb/praw --skill haxcms-lrs-rater` |
 | `hax-content-chunking-audit` | Audit a HAX page for cognitive load / chunking and recommend HAX remediation | `npx skills add haxtheweb/praw --skill hax-content-chunking-audit` |

@@ -320,7 +320,7 @@
     {
       "skill": "hax-a11y-audit",
       "family": "Universal design, accessibility and cognitive load",
-      "summary": "READ-ONLY WCAG 2.0 AA audit of authored HAX pages (alt text, headings, landmarks, contrast, captions, keyboard, ARIA) with HAX remediation.",
+      "summary": "READ-ONLY WCAG 2.2 AA audit of authored HAX pages (alt text, headings, landmarks, contrast, captions, keyboard, ARIA, target size) with HAX remediation.",
       "url": "https://github.com/haxtheweb/praw/blob/main/skills/hax-a11y-audit/SKILL.md",
       "elements": [
         "media-image",

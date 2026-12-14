@@ -483,7 +483,7 @@
    "kind": "skill"
   },
   "s_hax_a11y_audit": {
-   "desc": "READ-ONLY WCAG 2.0 AA audit of authored HAX pages (alt text, headings, landmarks, contrast, captions, keyboard, ARIA) with HAX remediation. Use for \\\"is this accessible\\\" or \\\"audit for WCAG\\\". Diagnoses only; hands off to hax-site-building.",
+   "desc": "READ-ONLY WCAG 2.2 AA audit of authored HAX pages (alt text, headings, landmarks, contrast, captions, keyboard, ARIA, target size) with HAX remediation. Use for \\\"is this accessible\\\" or \\\"audit for WCAG\\\". Diagnoses only; hands off to hax-site-building.",
    "links": {
     "repo": "https://github.com/haxtheweb/praw/blob/main/skills/hax-a11y-audit/SKILL.md"
    },

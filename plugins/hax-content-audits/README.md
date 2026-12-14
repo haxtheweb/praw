@@ -1,6 +1,6 @@
 # hax-content-audits
 
-Read-only audits for HAX content: WCAG 2.0 AA accessibility, UDL 3.0, cognitive-load chunking, Gagné's events of instruction, Mayer's multimedia principles, OER Schema, and content rating. Each audit ends with HAX-specific remediation.
+Read-only audits for HAX content: WCAG 2.2 AA accessibility, UDL 3.0, cognitive-load chunking, Gagné's events of instruction, Mayer's multimedia principles, OER Schema, and content rating. Each audit ends with HAX-specific remediation.
 
 **Who it is for:** You want to check existing HAX content for accessibility, learning design, and metadata quality.
 
@@ -15,7 +15,7 @@ Read-only audits for HAX content: WCAG 2.0 AA accessibility, UDL 3.0, cognitive-
 
 | Skill | What it does |
 |---|---|
-| `hax-a11y-audit` | Read-only WCAG 2.0 AA audit of authored HAX pages with HAX remediation. |
+| `hax-a11y-audit` | Read-only WCAG 2.2 AA audit of authored HAX pages with HAX remediation. |
 | `hax-udl-audit` | Read-only UDL 3.0 audit of a HAX page. |
 | `hax-content-chunking-audit` | Audit a page for cognitive load and chunking; recommend HAX remediation. |
 | `oerschema-audit` | Read-only OER Schema diagnostic of authored content. |

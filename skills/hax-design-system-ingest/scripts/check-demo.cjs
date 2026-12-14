@@ -1,5 +1,5 @@
 /**
- * Screenshot a theme's demo pages and run axe WCAG 2.1 A/AA on each.
+ * Screenshot a theme's demo pages and run axe WCAG 2.2 A/AA on each.
  *
  * Start a dev server for the theme from the webcomponents monorepo ROOT first, so
  * every block's import resolves (from the element folder, blocks stay "Loading..."):
@@ -89,7 +89,7 @@ fs.mkdirSync(out, { recursive: true });
       const violations = await page.evaluate(async () =>
         (
           await globalThis.axe.run(globalThis.document, {
-            runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+            runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"],
           })
         ).violations.map(
           (x) =>

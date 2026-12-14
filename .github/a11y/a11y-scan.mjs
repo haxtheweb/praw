@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Accessibility scan: serves a folder of static pages, opens each page in
- * headless Chromium and runs axe-core against WCAG 2.0 and 2.1 A and AA.
+ * headless Chromium and runs axe-core against WCAG 2.0, 2.1 and 2.2 A and AA.
  *
  *   node .github/a11y/a11y-scan.mjs --root <dir> [--entry <file>]
  *     [--site-json <file> [--max-indent <n>]] [--pages <file>]
@@ -36,7 +36,7 @@ import http from "node:http";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 const DEFAULT_HOSTS = ["127.0.0.1", "cdn.hax.cloud", "cdn.webcomponents.psu.edu"];
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -314,7 +314,7 @@ for (const [p, rules] of Object.entries(results)) {
   }
 }
 
-summary("### Accessibility scan (axe-core, WCAG 2.0/2.1 A and AA)\n");
+summary("### Accessibility scan (axe-core, WCAG 2.0/2.1/2.2 A and AA)\n");
 summary(`${Object.keys(results).length} of ${pages.length} page(s) scanned; ${known} known failing element(s) in the baseline.\n`);
 if (loadFailures.length) {
   summary(`**${loadFailures.length} page(s) failed to load**\n`);

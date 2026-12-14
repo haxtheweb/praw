@@ -91,7 +91,7 @@ fails to load and the page is empty. `check-demo.cjs` reports that as NOT RENDER
 passing the empty page.
 
 Start one dev server per theme from the monorepo root, then run `scripts/check-demo.cjs` over
-every slug. It screenshots light and dark at 1280px and light at 390px, runs axe WCAG 2.1 A/AA,
+every slug. It screenshots light and dark at 1280px and light at 390px, runs axe WCAG 2.2 A/AA (target size included),
 reports horizontal overflow on phones, and counts blocks still "Loading...". Look at the
 screenshots, not just the axe result: cramped cards, huge images and mid-word breaks pass axe.
 

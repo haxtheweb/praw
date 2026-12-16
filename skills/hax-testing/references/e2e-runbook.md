@@ -99,7 +99,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | C2 | Create from a Kit with questions | The dialog asks the Kit's questions; the answers show up in the new site | N P I | `kit-questions` | C |
 | C3 | Create the blank Kit; `?use-case=blank-site` link | Opens the blank Kit dialog; site has one page | N P I | none | H |
 | C4 | Create from a template | Site matches the template | N P | `create-from-template` | H |
-| C5 | Copy (clone) a site | New site with the same pages and files; site config comes along, private scopes stay behind | N P I | `clone-site` | C |
+| C5 | Copy (clone) a site | The confirm names the copy; new site "<title> (copy)" with the same pages and files, created now; site config comes along, private scopes stay behind | N P I | `clone-site` | C |
 | C6 | Archive, then view Archived | "Archive <name>?" confirm; card leaves Active; the last archived site leaves the dashboard cleanly | N P I | `archive-site` | C |
 | C7 | Download an archived site without restoring | A zip downloads; the site stays archived | N P I | none | H |
 | C8 | Restore an archived site | Back in Active, content intact | N P I | `restore-site` | C |
@@ -116,12 +116,13 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | D4 | Close the tab with unsaved edits, come back | The draft is offered with a resume button; a **blank** page is not offered (#3508) | N P I | `page-drafts` | C |
 | D5 | Press Save while offline / the API drops | The unsaved copy is kept; reconnect message; saving later works | N P | `page-drafts` | C |
 | D6 | Page break and page details | Content with several page breaks saves as separate pages (spec); title kept on a title-less page break; Page details form groups status controls | N P | `page-break-split` (split only) | H |
-| D7 | Drop a file on the page | "Pick how to present this…" asks; the choice is remembered per file type | N P I | none | H |
+| D7 | Drop a file on the page | An image goes straight in as an image, no question (the everyday case). Any other file that more than one block fits asks "What should this file become?" right where it landed; "Always do this" is remembered per file type (My Settings) | N P I | none | H |
 | D8 | Drop images on an image | Asks whether to make a gallery or replace | N P | none | M |
 | D9 | Files in the tray; Templates tab | Files tab uploads go to the library and the list refreshes; Templates tab has an empty state | N P | `files-phase2` | M |
 | D10 | Save as template; use it | The template carries its files; refuses the "user" scope on HAXiam | N P I | `save-template` | H |
 | D11 | Question elements | Answer attributes survive save and reload (spec); answers check; revealed answers styled | N P | `question-element` | M |
 | D12 | In-place editing in a theme (site title, logo, tags, author, license) | Each field saves on its own; the theme shows the new value before Save finishes | N P I | none | H |
+| D13 | Editor welcome on a person's first site | Opens on its own once per person (on their first site), not again on their next site; reopenable from Search and commands; "Don't show this welcome again" sticks | N P I | none | M |
 
 ### E. Structure (outline-designer) and page management
 

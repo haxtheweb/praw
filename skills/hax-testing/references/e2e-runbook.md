@@ -8,7 +8,9 @@ as features land.
 Three layers cover a row, from cheapest to dearest:
 
 1. **Automated e2e**: the haxcms-nodejs suite (`test/e2e/*.e2e.test.cjs`, blocks PRs) and the
-   haxcms-php suite (same helpers, DDEV, nightly report). A row's **Spec** column names its test.
+   haxcms-php suite, which runs the same spec files (copies kept in step; the backend differences
+   live in `helpers/flows.cjs`), on DDEV nightly or against any server. A row's **Spec** column
+   names its test.
 2. **Agent pass**: an agent drives a real browser through the rows with no spec, on each surface.
 3. **Person**: UX judgment, and anything that needs a real sign-in an agent may not enter.
 
@@ -130,10 +132,10 @@ the screen.
 |---|---|---|---|---|---|
 | E1 | Add a page at the top, save | "Save outline changes?" lists "1 new page will be created"; the new page has order 0 and top-level pages move down one; no order below 0 (#3508) | N P I | `outline-ops` | C |
 | E2 | Rename a page, save | Only that page changes; its slug follows the new title; history shows "Renamed", not "Moved" or "Published" | N P I | `outline-ops` | C |
-| E3 | Move, indent, outdent | Children move with the parent (specs); depth stops at 10 (not in a spec yet) | N P | `outline-ops`, `outline-fuzz` | C |
+| E3 | Move, indent, outdent | Children move with the parent; depth stops at 10 for a new page, a bulk create (#3520) and an outline save | N P | `outline-ops`, `outline-fuzz`, `outline-depth` | C |
 | E4 | Delete a parent | Only that page goes; sub-pages move up; the second press confirms | N P | `outline-fuzz` (random deletes) | C |
 | E5 | Trash: restore a deleted page | Page and content come back | N P I | `page-recovery` | C |
-| E6 | Locked page | Content and title can't change; the page can still move | N P | `page-recovery` (API: lock refuses content, still moves) | C |
+| E6 | Locked page | Content and title can't change; the page can still move; in the editor Edit is disabled and Unlock page takes its place | N P | `page-recovery` (API), `page-lock` (editor) | C |
 | E7 | Untouched pages keep their slugs and file paths across a save | Unchanged | N P | `outline-ops` | C |
 | E8 | Import structure (HTML page, docx) | Pages created; a docx's images saved to the page | N P | `outline-import`, `import-html-page` | C |
 | E9 | Page management from the editor (new, duplicate, delete) | Page appears / goes; menu updates | N P | `page-management` | C |
@@ -184,7 +186,7 @@ the screen.
 | I6 | Log plugin | Entries, filters, export, delete; trace mode records traces | N P | none | M |
 | I7 | Kits list, Blocks on/off for the install, Themes list | Changes apply on the dashboard and in the editor | N P | `admin-system` (themes and skeletons API only) | H |
 | I8 | Media settings | Values save; the upload size can't go past the server limit and says so | N P | `admin-system` (media API only) | H |
-| I9 | Importer plugins (Astro, Jekyll, Hugo, Grav, Common Cartridge, ELMS:LN) | Each one, when on, imports a sample into a new site; off, it's not offered | N P | `plugins-extend` (Astro only) | C |
+| I9 | Importer plugins (Astro, Jekyll, Hugo, Grav, Common Cartridge, ELMS:LN) | Each one, when on, imports a sample into a new site; off, it's not offered | N P | `plugins-extend` (Astro), `importers` (Jekyll, Hugo, Grav, Cartridge; ELMS:LN imports from an address only, so its plugin spec cases cover it) | C |
 
 ### J. Reading a site (visitor)
 
@@ -244,17 +246,23 @@ run the same specs (it runs 8 of them today). For each Critical row with "none" 
 3. Port it to haxcms-php `test/e2e/`.
 4. Put the spec name in this table.
 
-Every Critical row has a haxcms-nodejs spec (https://github.com/haxtheweb/haxcms-nodejs/pull/486).
-What is left:
+Every Critical row has a spec, and haxcms-php runs the haxcms-nodejs specs (#3520): the spec files
+are copies kept in step, and `helpers/flows.cjs` holds what differs (the editor at `/sites/<name>/`,
+no in-process server). Specs get the site token from the session API (`fetchSiteToken`), never from
+the server's own objects, so a new spec runs on both backends unchanged. What stays Node only:
 
-1. haxcms-php runs 8 of the Node specs. Its `test/e2e/helpers` lacks `flows.cjs`, the shared layer
-   (login, create site, role and test-ID locators, confirm dialogs) the newer specs use; port it,
-   then the specs. The PHP suite runs against any server with `HAXCMS_E2E_NO_DDEV=1
-   HAXCMS_E2E_BASE_URL=<url>` (the docroot must be the checkout).
-2. I9 covers one importer (Astro); the others run in the plugin spec's own cases.
-3. E3's depth cap and E6's lock in the editor UI have no spec yet.
+- `alt-save-reports` step 4 sets the block change rate limit on the running server's config, which
+  only an in-process server allows; it skips on PHP.
+- PHP keeps its own versions of the 8 specs it had before (login, invalid-login, create-site,
+  archive-site, edit-content, export-site, export-formats-auth, page-management).
+
+Run the PHP suite against any server with `HAXCMS_E2E_NO_DDEV=1 HAXCMS_E2E_BASE_URL=<url>` (the
+docroot must be the checkout). Each spec starts by clearing the sites the suite makes, since that
+install is shared by the run.
 
 ## Changes
 
 - 2026-12-10: First version, from the two #3508 passes on N, P and I.
 - 2026-12-10: Specs for the Critical rows C2, D4, D5, E1, E5, E6, E7, F5, I2, I3, I4, I9.
+- 2026-12-16: haxcms-php runs the Node specs; new specs `outline-depth` (E3), `page-lock` (E6 in the
+  editor) and `importers` (I9 beyond Astro) (#3520).

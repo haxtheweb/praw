@@ -10,8 +10,9 @@ Reads the same webs assemble.py does (web/*.mmd + web/*.json, in assemble.py's o
   ecosystem.html   today's player, embedded on every web page while the site uses clean-one. With ecosystem-theme
                    (HAX_CLOUD_THEME=ecosystem-theme, set by the workflow once the theme is on npm) every page has
                    <ecosystem-web>, placed as region content, routed by the page's metadata.ecosystem ({web, node, tour}).
-  _config/         with ecosystem-theme, the site's region records (entities/regions.json + regions/<id>.html): the
-                   home page's greeting and the web (contentTop) and the footer (footerPrimary).
+  _config/         the site's own plugin list (plugins/enabled.json: network-bar, so every page has the HAX network
+                   bar); with ecosystem-theme also the site's region records (entities/regions.json +
+                   regions/<id>.html): the home page's greeting and the web (contentTop) and the footer (footerPrimary).
   ecosystem-webs.json  the bundle <ecosystem-web> loads: every web's source, the slugs, the tile art and the tile glyphs.
   site-journey.html  the animated journey of a site (ecosystem/player/site-journey.html), standalone, embedded on the
                    Site journey page (hax.cloud/site-journey).
@@ -360,10 +361,10 @@ for it in items:
         it["metadata"]["relatedItems"] = list(dict.fromkeys(p for p in stops if p))
 THEME = {"element": "clean-one", "path": "@haxtheweb/clean-one/clean-one.js", "name": "Clean One", "variables": {}}
 if ECO_THEME:
-    # what is particular to hax.cloud is region content (haxtheweb/issues#3531), written to _config/ below: the
-    # theme only needs to know it is on the HAX network, so the network bar shows
+    # what is particular to hax.cloud is region content (haxtheweb/issues#3531), written to _config/ below; the
+    # network bar is the network-bar plugin's, whatever the theme (_config/plugins/enabled.json below)
     THEME = {"element": "ecosystem-theme", "path": "@haxtheweb/ecosystem-theme/ecosystem-theme.js", "name": "Ecosystem",
-             "variables": {"network": "hax"}}
+             "variables": {}}
 site = {"id": str(uuid.uuid5(NS, "hax.cloud")), "title": "hax.cloud", "author": "HAXTheWeb", "description": SITE_DESCRIPTION,
         "license": "by-sa",
         "metadata": {"author": {"name": "HAXTheWeb", "socialLink": "https://github.com/haxtheweb"},
@@ -373,6 +374,11 @@ site = {"id": str(uuid.uuid5(NS, "hax.cloud")), "title": "hax.cloud", "author": 
                      "build": {"structure": "ecosystem-web", "type": "praw"}, "node": {"fields": {}}},
         "items": [{k: v for k, v in it.items() if k != "_key"} for it in items]}
 json.dump(site, open(os.path.join(OUT, "site.json"), "w"), indent=1, ensure_ascii=False)
+# the site's own plugin list (haxtheweb/issues#3535): the static build turns on what it names, so every page
+# carries the HAX network bar above the theme. Same shape core writes when a site turns a plugin on.
+os.makedirs(os.path.join(OUT, "_config", "plugins"), exist_ok=True)
+json.dump({"enabled": ["network-bar"], "schemaVersion": 1},
+          open(os.path.join(OUT, "_config", "plugins", "enabled.json"), "w"), indent=2)
 if ECO_THEME:
     # hax.cloud's regions (haxtheweb/issues#3408, #3531), the site-level _config/ every HAXcms backend and static
     # build reads: the home page's greeting and the interactive web above every page (contentTop), and the

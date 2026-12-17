@@ -96,7 +96,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | ID | What to do | Expected | Surfaces | Spec | Pri |
 |---|---|---|---|---|---|
 | C1 | Create from a Kit card (e.g. Blog) | "Site Created Successfully!"; card appears; description is the skeleton's, not "<type> <structure>" (#3508) | N P I | `create-site` | C |
-| C2 | Create from a Kit with questions | The dialog asks the Kit's questions; the answers show up in the new site | N P I | `kit-questions` | C |
+| C2 | Create from a Kit with questions | The dialog asks the Kit's questions; the answers show up in the new site. No installed Kit asks questions yet, so this row can't be run in the UI: the `kit-questions` spec covers it by adding a Kit with questions to its own install (N and P). Mark it "covered by spec" in a pass, not as a failure | N P I | `kit-questions` | C |
 | C3 | Create the blank Kit; `?use-case=blank-site` link | Opens the blank Kit dialog; site has one page | N P I | none | H |
 | C4 | Create from a template | Site matches the template | N P | `create-from-template` | H |
 | C5 | Copy (clone) a site | The confirm names the copy; new site "<title> (copy)" with the same pages and files, created now; site config comes along, private scopes stay behind | N P I | `clone-site` | C |
@@ -104,7 +104,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | C7 | Download an archived site without restoring | A zip downloads; the site stays archived | N P I | none | H |
 | C8 | Restore an archived site | Back in Active, content intact | N P I | `restore-site` | C |
 | C9 | Download a site (job) | The job shows in the bell; the zip arrives when it finishes | N P I | none | H |
-| C10 | Remix lineage | A copy records where it came from; listSites reports it; the attribution notice shows only when opted in and links only http(s) | N P | none | M |
+| C10 | Remix lineage | A plain Copy records no lineage. Lineage comes from a site made from a Kit or imported from a site zip; listSites reports it. The attribution notice is opt-in: it shows only after it is turned on, and links only http(s) | N P | none | M |
 
 ### D. Editing a page
 
@@ -117,7 +117,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | D5 | Press Save while offline / the API drops | The unsaved copy is kept; reconnect message; saving later works | N P | `page-drafts` | C |
 | D6 | Page break and page details | Content with several page breaks saves as separate pages (spec); title kept on a title-less page break; Page details form groups status controls | N P | `page-break-split` (split only) | H |
 | D7 | Drop a file on the page | An image goes straight in as an image, no question (the everyday case). Any other file that more than one block fits asks "What should this file become?" right where it landed; "Always do this" is remembered per file type (My Settings) | N P I | none | H |
-| D8 | Drop images on an image | Asks whether to make a gallery or replace | N P | none | M |
+| D8 | Drop images on an image | Two images dropped on an image offer "Add them below" or "Make a gallery"; there is no replace | N P | none | M |
 | D9 | Files in the tray; Templates tab | Files tab uploads go to the library and the list refreshes; Templates tab has an empty state | N P | `files-phase2` | M |
 | D10 | Save as template; use it | The template carries its files; refuses the "user" scope on HAXiam | N P I | `save-template` | H |
 | D11 | Question elements | Answer attributes survive save and reload (spec); answers check; revealed answers styled | N P | `question-element` | M |
@@ -134,7 +134,7 @@ the screen.
 | E1 | Add a page at the top, save | "Save outline changes?" lists "1 new page will be created"; the new page has order 0 and top-level pages move down one; no order below 0 (#3508) | N P I | `outline-ops` | C |
 | E2 | Rename a page, save | Only that page changes; its slug follows the new title; history shows "Renamed", not "Moved" or "Published" | N P I | `outline-ops` | C |
 | E3 | Move, indent, outdent | Children move with the parent; depth stops at 10 for a new page, a bulk create (#3520) and an outline save | N P | `outline-ops`, `outline-fuzz`, `outline-depth` | C |
-| E4 | Delete a parent | Only that page goes; sub-pages move up; the second press confirms | N P | `outline-fuzz` (random deletes) | C |
+| E4 | Delete a parent | One press stages the delete and shows an Undo bar; the save question confirms it. Only that page goes; sub-pages move up | N P | `outline-fuzz` (random deletes) | C |
 | E5 | Trash: restore a deleted page | Page and content come back | N P I | `page-recovery` | C |
 | E6 | Locked page | Content and title can't change; the page can still move; in the editor Edit is disabled and Unlock page takes its place | N P | `page-recovery` (API), `page-lock` (editor) | C |
 | E7 | Untouched pages keep their slugs and file paths across a save | Unchanged | N P | `outline-ops` | C |
@@ -212,7 +212,7 @@ the screen.
 
 | ID | What to do | Expected | Surfaces | Spec | Pri |
 |---|---|---|---|---|---|
-| L1 | Future Traveler eras, TIMETRAVEL / FUTURETRAVELER codes, soundboard | Era changes look and sound; codes work | N P I S | none | M |
+| L1 | Future Traveler eras, TIMETRAVEL / FUTURETRAVELER codes, soundboard | Era changes look and sound; codes work. TIMETRAVEL and the other codes appear only after the ↑↑↓↓←→←→ B A unlock: run the "Cheat codes" developer command, or type `>cheat` in Search and commands, first | N P I S | none | M |
 | L2 | Goggles AR (camera, opt-in) | Asks before the camera; no telemetry requests | N P | none | M |
 
 ## System message audit

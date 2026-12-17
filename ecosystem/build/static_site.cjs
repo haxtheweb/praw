@@ -36,6 +36,10 @@ const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "hax-cloud-config-"));
 fs.mkdirSync(path.join(scratch, "_config"));
 fs.writeFileSync(path.join(scratch, "_config", ".isHAXcmsConfig"), "");
 process.chdir(scratch);
+// run as the HAX CLI does (haxcms_middleware=node-cli): a single-site deployment, the only kind that reads a
+// site's own plugin list (_config/plugins/enabled.json, haxtheweb/issues#3535), so hax.cloud's pages carry the
+// plugins it names (the network bar). Without it the scratch config above reads as a multi-site server.
+process.env.haxcms_middleware = "node-cli";
 const { HAXCMSSite } = require(path.join(lib, "HAXCMS.js"));
 const { renderStaticPages } = require(path.join(lib, "staticPages.js"));
 

@@ -212,7 +212,7 @@ the screen.
 
 | ID | What to do | Expected | Surfaces | Spec | Pri |
 |---|---|---|---|---|---|
-| L1 | Future Traveler eras, TIMETRAVEL / FUTURETRAVELER codes, soundboard | Era changes look and sound; codes work. TIMETRAVEL and the other codes appear only after the ↑↑↓↓←→←→ B A unlock: run the "Cheat codes" developer command, or type `>cheat` in Search and commands, first | N P I S | none | M |
+| L1 | Future Traveler eras, soundboard | Era changes look and sound | N P I S | none | M |
 | L2 | Goggles AR (camera, opt-in) | Asks before the camera; no telemetry requests | N P | none | M |
 
 ## System message audit

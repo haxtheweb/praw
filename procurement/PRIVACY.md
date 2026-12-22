@@ -38,8 +38,8 @@ HAX sets no tracking or advertising cookies. Site visitors who never sign in get
 
 - **No telemetry.** HAX ships no analytics and does not track site visitors.
 - **Consent before third parties.** Embeds that would contact a third party (YouTube, Vimeo, Google Maps, GitHub, other iframes, the browser speech service) are held back until the visitor allows that service. Google Analytics is an optional plugin, and when a site turns it on, a consent bar asks first; Allow and Don't allow carry the same weight. ([hax-consent](https://github.com/haxtheweb/webcomponents/blob/master/elements/utils/lib/hax-consent.js), [hax-consent-gate](https://github.com/haxtheweb/webcomponents/tree/master/elements/hax-consent-gate))
-- **Fonts.** The fonts HAX's design system and themes use are served from HAX's own build, not from Google. A font a theme names that HAX does not ship still loads from Google Fonts. ([fonts.js](https://github.com/haxtheweb/webcomponents/blob/master/elements/d-d-d/lib/fonts.js))
-- **Component CDN.** Browsers load HAX's components from the HAX CDN unless the host serves them itself. The request carries the visitor's IP address, like any web request; no content or account data is sent. A host that wants no outside requests serves the components from its own server.
+- **Fonts.** Every font HAX's design system, themes and components name is shipped in HAX's own build and served from the host or the HAX CDN, not from Google. A blocking check fails any change that names a font HAX does not ship. Only a custom theme a host writes itself, naming some other Google font, would load it from Google. ([fonts.js](https://github.com/haxtheweb/webcomponents/blob/master/elements/d-d-d/lib/fonts.js), [fonts-check.mjs](https://github.com/haxtheweb/webcomponents/blob/master/scripts/fonts-check.mjs))
+- **Component CDN.** Browsers load HAX's components from the HAX CDN unless the host serves them itself. The HAX CDN is a Penn State service hosted on Amazon Web Services, with a fallback on a separate Penn State cluster. The request carries the visitor's IP address, like any web request; no content or account data is sent. A host that wants no outside requests serves the components from its own server.
 - **Data subject requests** (access, correction, deletion, portability) go to the host. Content is plain files, so the host can find, export or delete a person's data directly. A site can be downloaded as a folder at any time.
 - **Data location and transfers** are wherever the host runs HAX.
 
@@ -64,7 +64,7 @@ HAX collects no personal information from site visitors. A host that publishes a
 
 ## Retention
 
-Content stays until the host deletes the site. Git history and backups follow the host's own retention policy. HAX keeps no logs of visitors; access logs come from the host's web server.
+Content stays until the host deletes the site. Git history and backups follow the host's own retention policy. The HAX software keeps no logs of visitors; access logs come from the host's web server.
 
 ## Related documents
 

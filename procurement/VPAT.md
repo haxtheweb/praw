@@ -41,7 +41,9 @@ Every remark below comes from the repos' accessibility statements and the audits
 - haxcms-browser host page: axe 2.2 A and AA, light and dark, Details open and closed; blocking.
 - haxcms-nodejs end-to-end suite: axe 2.2 A and AA on 27 of 41 files driving the real dashboard and editor. Reports but does not block, except the alt-text reports screen. haxcms-php mirrors it nightly.
 - Manual review: keyboard Tab walks of the editor (#3376); a review of every draggable control (2.5.7) and of consistent help, redundant entry and sign in (3.2.6, 3.3.7, 3.3.8) by reading and running the code (#3522).
-- Not done: testing with screen readers (NVDA, JAWS, VoiceOver, TalkBack) or by assistive technology users.
+- Recurring audits: a full accessibility pass over components, themes and the editor at least monthly, usually more often, alongside monthly security and translation passes. Each finding is fixed and gated. Recent rounds: a component deep dive ([#1538](https://github.com/haxtheweb/webcomponents/pull/1538), [#1545](https://github.com/haxtheweb/webcomponents/pull/1545), [#1549](https://github.com/haxtheweb/webcomponents/pull/1549)), the whole HAX network ([#1621](https://github.com/haxtheweb/webcomponents/pull/1621)), every block and theme against WCAG 2.2 ([#1830](https://github.com/haxtheweb/webcomponents/pull/1830), [#1844](https://github.com/haxtheweb/webcomponents/pull/1844)), the VPAT criteria ([#1857](https://github.com/haxtheweb/webcomponents/pull/1857)) and every demo page ([#1884](https://github.com/haxtheweb/webcomponents/pull/1884)).
+- Accessibility tree review: walking the tree the browser exposes to assistive technology to check roles, names, states and reading order, with tests that assert what it reports for the focused control ([ax-tree-plugin.mjs](https://github.com/haxtheweb/webcomponents/blob/master/scripts/lib/ax-tree-plugin.mjs)).
+- Not done: formal testing with screen readers (NVDA, JAWS, VoiceOver, TalkBack) or by assistive technology users.
 
 **Terms.** Supports: the functionality meets the criterion without known defects, or meets it with an equivalent facilitation. Partially Supports: some functionality does not meet the criterion. Does Not Support: the majority of functionality does not meet it. Not Applicable: the criterion is not relevant to the product.
 
@@ -84,7 +86,7 @@ Every remark below comes from the repos' accessibility statements and the audits
 | 3.3.2 Labels or Instructions | Supports | Fields use simple-fields with visible labels; 54 blank upload labels were fixed (#3376). |
 | 3.3.7 Redundant Entry | Supports | Site creation asks for each value once and keeps it when creation fails (#3522). |
 | 4.1.1 Parsing | Supports | Obsolete in WCAG 2.2 and treated as supported, per the VPAT 2.5 guidance. |
-| 4.1.2 Name, Role, Value | Supports | axe blocks on every PR. The active editing block is named ("Paragraph, editing"); simple-picker, simple-fields and outline-player ARIA fixed (#3376). Not yet tested with a screen reader. |
+| 4.1.2 Name, Role, Value | Supports | axe blocks on every PR. The active editing block is named ("Paragraph, editing"); simple-picker, simple-fields and outline-player ARIA fixed (#3376). Roles, names and states reviewed in the browser's accessibility tree. Not yet tested with a screen reader. |
 
 ### Editor: WCAG 2.x Level AA
 
@@ -128,7 +130,7 @@ Every remark below comes from the repos' accessibility statements and the audits
 
 **Notes.** This report covers what HAX controls: themes, blocks and the page shell. Text alternatives, captions, transcripts, heading order and link wording in a site depend on its authors. HAX gives authors the means (alt fields, caption and transcript fields, the built-in Accessibility report), and those means are what the remarks describe. Custom themes and code a site adds are not covered.
 
-**Evaluation methods.** Every HAX block on one page, light and dark, WCAG 2.2 A and AA, blocking (`test:all-blocks-a11y`). Element demo gates as in Report 1. `test:focus-obscured` on all 66 themes. 47 themes in light and dark with a 320px reflow check of every theme (#3376). Every site in the HAX network: 54 page scans in desktop light, desktop dark and 390px mobile, with a keyboard walk and pixel-sampled contrast (#3432). No screen reader testing yet.
+**Evaluation methods.** Every HAX block on one page, light and dark, WCAG 2.2 A and AA, blocking (`test:all-blocks-a11y`). Element demo gates as in Report 1. `test:focus-obscured` on all 66 themes. 47 themes in light and dark with a 320px reflow check of every theme (#3376). Every site in the HAX network: 54 page scans in desktop light, desktop dark and 390px mobile, with a keyboard walk and pixel-sampled contrast (#3432). The recurring audits and accessibility tree reviews in Report 1 cover published output too. No formal screen reader testing yet.
 
 ### Published output: WCAG 2.x Level A
 
@@ -165,7 +167,7 @@ Every remark below comes from the repos' accessibility statements and the audits
 | 3.3.2 Labels or Instructions | Supports | Quiz fields are labelled; the matching-question select was fixed (#3376). |
 | 3.3.7 Redundant Entry | Not Applicable | Published sites have no multi-step process asking for the same information. |
 | 4.1.1 Parsing | Supports | Obsolete in WCAG 2.2 and treated as supported, per the VPAT 2.5 guidance. |
-| 4.1.2 Name, Role, Value | Supports | All blocks pass axe in light and dark, blocking. Not yet tested with a screen reader. |
+| 4.1.2 Name, Role, Value | Supports | All blocks pass axe in light and dark, blocking. Roles, names and states reviewed in the browser's accessibility tree. Not yet tested with a screen reader. |
 
 ### Published output: WCAG 2.x Level AA
 
@@ -198,6 +200,6 @@ Every remark below comes from the repos' accessibility statements and the audits
 
 ## Known limitations
 
-- No screen reader pass yet (NVDA, JAWS, VoiceOver, TalkBack). 1.3.1, 4.1.2 and 4.1.3 rest on automated checks.
+- No screen reader pass yet (NVDA, JAWS, VoiceOver, TalkBack). 1.3.1, 4.1.2 and 4.1.3 rest on automated checks, recurring audits and accessibility tree reviews.
 - The scripted criteria checks (`scripts/vpat-criteria-check.mjs` in [webcomponents](https://github.com/haxtheweb/webcomponents)) report on every release tag but do not yet block pull requests.
 - The haxcms-nodejs end-to-end axe checks report but do not yet block.

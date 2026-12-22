@@ -81,7 +81,7 @@ HAX keeps all data on the host’s own disk as plain files, and learner activity
 | Private configuration | The config folder, archived sites, dotfiles and `.git` are never served over the web. Per-site private settings, such as publishing destinations and plugin records, are stored at the system level outside the site folder, and never contain credentials. | [SECURITY-AUDIT.md](https://github.com/haxtheweb/haxcms-nodejs/blob/main/SECURITY-AUDIT.md) |
 | Unpublished pages | Served to no one without signing in, in any format (HTML, Markdown, JSON). | [SECURITY-AUDIT.md](https://github.com/haxtheweb/haxcms-nodejs/blob/main/SECURITY-AUDIT.md) |
 | Third-party embeds and consent | Embeds that would contact a third party (YouTube, Google services) wait for the visitor’s consent. Fonts are served locally rather than from Google. | Release 26.12.0 |
-| Component CDN | Browsers load HAX components from the HAX CDN unless the host serves them itself. No user or content data is sent to the CDN. | [PRIVACY.md](https://github.com/haxtheweb/haxcms-nodejs/blob/main/PRIVACY.md) |
+| Component CDN | Browsers load HAX components from the HAX CDN unless the host serves them itself. The HAX CDN is a Penn State service hosted on Amazon Web Services, with a fallback on a separate Penn State cluster. No user or content data is sent to it. Its public health is at [status.hax.cloud](https://status.hax.cloud). | [PRIVACY.md](https://github.com/haxtheweb/haxcms-nodejs/blob/main/PRIVACY.md) |
 | Export and portability | A site is a folder that can be downloaded, moved or published anywhere at any time. | [PRIVACY.md](https://github.com/haxtheweb/haxcms-nodejs/blob/main/PRIVACY.md) |
 | Retention and deletion | Content persists until the site is deleted. Git history and backups follow the host’s own retention policy. | [PRIVACY.md](https://github.com/haxtheweb/haxcms-nodejs/blob/main/PRIVACY.md) |
 
@@ -101,6 +101,7 @@ Every change goes through a reviewed pull request with blocking tests, and vulne
 | Patch notification | Release notes, published advisories, a Discord announcement and a note on haxtheweb.org when site owners must act. | [INCIDENT\_RESPONSE.md](https://github.com/haxtheweb/issues/blob/master/INCIDENT_RESPONSE.md) |
 | Front-end patching | The public CDN always serves the latest build, so sites loading HAX from it get front-end fixes without republishing. | [Security policy](https://github.com/haxtheweb/issues/blob/master/SECURITY.md) |
 | Server upgrades | No self-updating over the web. Hosts upgrade with the CLI or the PHP upgrader. | [#1768](https://github.com/haxtheweb/issues/issues/1768) |
+| Service health | The project's hosted services (component CDN and hax.cloud sites) are checked every 15 minutes, with uptime and incidents public. HAXcms also has a signed-in system status endpoint for hosts. | [status.hax.cloud](https://status.hax.cloud) |
 | Release integrity | Release checksums and a CycloneDX SBOM per release. Moving npm publishing into CI with trusted publishing and signed provenance is in progress. | [#3543](https://github.com/haxtheweb/issues/issues/3543), [sbom.yml](https://github.com/haxtheweb/haxcms-nodejs/blob/main/.github/workflows/sbom.yml) |
 
 ## Third parties, dependencies and licensing
@@ -123,6 +124,7 @@ HAX’s only third parties are its open source dependencies and services a host 
 HAX targets WCAG 2.2 AA, and its two [accessibility conformance reports (VPAT 2.5Rev WCAG)](VPAT.md) answer the HECVAT’s accessibility questions: one for the HAXcms editor and one for published site output. Both are stamped with the same release version as this document.
 
 - Colour-contrast and axe accessibility checks block pull requests.
+- Accessibility, security and translation passes across the ecosystem run at least monthly; see Evaluation methods in the [VPAT](VPAT.md).
 - Each backend publishes an accessibility statement: [ACCESSIBILITY-STATEMENT.md](https://github.com/haxtheweb/haxcms-nodejs/blob/main/ACCESSIBILITY-STATEMENT.md).
 - The move to WCAG 2.2 AA was made in [#3522](https://github.com/haxtheweb/issues/issues/3522).
 

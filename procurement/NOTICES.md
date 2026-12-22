@@ -26,13 +26,15 @@ License texts ship with each component: in `node_modules/<package>/` for the Nod
 
 ## Release-wide component list
 
-[notices/HAX-26.12.0-third-party.md](notices/HAX-26.12.0-third-party.md) lists every third-party component and its license, built by [`scripts/build-release-notices.mjs`](../scripts/build-release-notices.mjs) from each repository's release SBOM. For 26.12.0:
+[notices/HAX-26.12.0-third-party.md](notices/HAX-26.12.0-third-party.md) lists every third-party component and its license, built by [`scripts/build-release-notices.mjs`](../scripts/build-release-notices.mjs) from each repository's release SBOM. A license the SBOM leaves out is looked up on the npm registry, or read from the package itself. For 26.12.0 **every component has a license recorded**:
 
-| Repository | Coverage |
-| --- | --- |
-| haxcms-php | Complete: 33 components, every one with its license. |
-| haxcms-nodejs | 314 components; two have no license recorded in the SBOM. |
-| webcomponents | The 26.12.1 SBOM lists 1,978 components by name and version but records no licenses; the dependency license check above still covers them. |
-| create | No GitHub release with an SBOM for 26.12.0. |
+| Repository | Third-party components | Source |
+| --- | --- | --- |
+| webcomponents (26.12.1) | 1,709, build and test tools included | Release SBOM for the list; licenses from the npm registry |
+| haxcms-nodejs | 314 | Release SBOM |
+| haxcms-php | 33 | Release SBOM |
+| create | 356 | SBOM built from the v26.12.0 tag, which has no GitHub release yet |
+
+From the next release, the webcomponents and create SBOMs carry the licenses themselves ([webcomponents#1889](https://github.com/haxtheweb/webcomponents/pull/1889), [create#253](https://github.com/haxtheweb/create/pull/253)).
 
 Each release regenerates the list with `node scripts/build-release-notices.mjs --version <version>`.

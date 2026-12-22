@@ -632,7 +632,8 @@
     "url": "https://github.com/haxtheweb/issues/security/advisories"
    },
    "links": {
-    "advisories": "https://github.com/haxtheweb/issues/security/advisories"
+    "advisories": "https://github.com/haxtheweb/issues/security/advisories",
+    "hecvat": "https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md"
    },
    "year": 2025,
    "yearNote": "CCSO's first audit; the first CVEs are published",
@@ -726,6 +727,16 @@
    },
    "always": true
   },
+  "procurement": {
+   "desc": "What an institution asks for before it adopts HAX, in one place: two accessibility conformance reports (VPAT 2.5Rev WCAG, editor and published sites) and a pre-filled open source HECVAT 4 (product and application security), both stamped with the release version. Open it to see every procurement document, ready or planned.",
+   "links": {
+    "folder": "https://github.com/haxtheweb/praw/blob/main/procurement/README.md",
+    "vpat": "https://github.com/haxtheweb/praw/blob/main/procurement/VPAT.md",
+    "hecvat": "https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md",
+    "issue": "https://github.com/haxtheweb/issues/issues/3470"
+   },
+   "always": true
+  },
   "booklooky": {
    "desc": "BookLooky, a fellow open source project. HAX's AI-run HEOSAT process helped it go through Apereo incubation more accurately, and PRAW's haxcms-lrs-rater skill runs its Looky Rating System.",
    "links": {
@@ -736,7 +747,8 @@
   "wcag": {
    "desc": "WCAG, the Web Content Accessibility Guidelines from the W3C. HAX elements are built to meet them by default; element test suites run axe accessibility checks where an element has tests, and the weekly accessibility sweep checks every demo.",
    "links": {
-    "spec": "https://www.w3.org/WAI/standards-guidelines/wcag/"
+    "spec": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+    "vpat": "https://github.com/haxtheweb/praw/blob/main/procurement/VPAT.md"
    },
    "always": true
   },

@@ -108,6 +108,7 @@ flowchart TB
     openapi["openapi"]
     php["php"]
     portfolio["portfolio"]
+    procurement["procurement"]
     psu["psu"]
     reclaim["reclaim"]
     remixable["remixable"]
@@ -258,11 +259,13 @@ flowchart TB
   hq_sr3 -.->|answered by| npm
   hq_sr4 -.->|answered by| haxcms
   hq_sr4 -.->|answered by| xapi
+  hq_sr4 -.->|answered by| procurement
   hq_sr5 -.->|answered by| security
   hq_as1 -.->|answered by| accessible
   hq_as1 -.->|answered by| testing
   hq_as1 -.->|answered by| ddd
   hq_as1 -.->|answered by| design
+  hq_as1 -.->|answered by| procurement
   hq_as2 -.->|answered by| xapi
   hq_as2 -.->|answered by| oerschema
   hq_as2 -.->|answered by| jos
@@ -286,6 +289,7 @@ flowchart TB
   hq_ai2 -.->|answered by| psu
   hq_ai3 -.->|partly answered by| security
   hq_ai3 -.->|partly answered by| apereo
+  hq_ai3 -.->|partly answered by| procurement
   hq_ai4 -.->|partly answered by| reclaim
   hq_ai4 -.->|partly answered by| haxiam
   hq_ai4 -.->|partly answered by| deploy
@@ -406,6 +410,7 @@ flowchart TB
   %%@ node openapi portal
   %%@ node php portal
   %%@ node portfolio portal
+  %%@ node procurement portal
   %%@ node psu portal
   %%@ node reclaim portal
   %%@ node remixable portal

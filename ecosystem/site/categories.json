@@ -68,6 +68,7 @@
     "release": "health",
     "community": "health",
     "heosat": "health",
+    "procurement": "health",
     "sdgs": "health",
     "history": "story",
     "presentations": "story",

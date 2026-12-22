@@ -5,6 +5,7 @@ Data that ties the HAX ecosystem web to the evidence and skills behind it. Each 
 | File | What it maps |
 | --- | --- |
 | [`heosat-evidence-map.json`](heosat-evidence-map.json) | Every HEOSAT question to the nodes and public files that answer it, with a status: evidenced, partial or gap. |
+| [`build/data/procurement.json`](build/data/procurement.json) | Every procurement document an institution may ask for (the VPAT, the open source HECVAT, security, privacy, licensing, support and browser documents, the HEOSAT self-assessment), its status (ready, partial or planned), standard, edition and audience. `build/build_procurement.py` draws the Procurement sub-web from it. |
 | [`id-skills-map.json`](id-skills-map.json) | Each instructional design skill in `skills/` to the elements it recommends or checks, the pillars it upholds and its nodes. |
 | [`docs-inventory.json`](docs-inventory.json) · [`.md`](docs-inventory.md) | All 156 pages of the retired haxtheweb/docs, each with a summary, its elements, stale-link flags and the web nodes it maps to, so nothing is lost now that it is archived. Content PRAW cites from it is carried into PRAW itself (the pledges are in [`PLEDGES.md`](../PLEDGES.md)), never linked. |
 

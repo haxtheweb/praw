@@ -486,13 +486,15 @@
    }
   },
   "hq_ai3": {
-   "desc": "The project supports evaluation, pilots, and procurement due diligence. hax.cloud offers a no-install demo, but there are no HECVAT-style procurement answers or a pilot guide.",
+   "desc": "The project supports evaluation, pilots, and procurement due diligence. hax.cloud offers a no-install demo, and procurement answers are published (a pre-filled HECVAT and two VPATs); there is no pilot guide yet.",
    "status": "in-progress",
    "kind": "partial",
    "note": "Partly evidenced. Section: Adoption, Impact & Institutional Fit.",
    "links": {
     "SECURITY-AUDIT.md (haxcms-php)": "https://github.com/haxtheweb/haxcms-php/blob/HEAD/SECURITY-AUDIT.md",
-    "HEOSAT follow-ups #3091": "https://github.com/haxtheweb/issues/issues/3091"
+    "HEOSAT follow-ups #3091": "https://github.com/haxtheweb/issues/issues/3091",
+    "Open source HECVAT": "https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md",
+    "Accessibility conformance reports (VPAT)": "https://github.com/haxtheweb/praw/blob/main/procurement/VPAT.md"
    }
   },
   "hq_ai4": {

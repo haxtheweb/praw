@@ -12,3 +12,5 @@ If you need to discuss first, contact the core team:
 - Email: hax@psu.edu
 
 Please do not open public issues for unpatched security vulnerabilities.
+
+For procurement reviews, the pre-filled HECVAT (product and application security) and the accessibility conformance reports are in [procurement/](procurement/README.md).

@@ -10,6 +10,10 @@ If you need help with PRAW, please use the following resources:
 - **Documentation**: This repo's [README](README.md) and [skills catalog](skills/README.md), plus [Learn HAX](https://learn.hax.cloud) for tutorials and [hax.cloud](https://www.hax.cloud) for the ecosystem web
 - **Issues**: For bug reports and feature requests, please use our unified issue queue and pick **Other** as the project: [HAXTheWeb Issues](https://github.com/haxtheweb/issues/issues)
 
+### Procurement
+
+- Accessibility conformance reports (VPAT 2.5Rev WCAG) and a pre-filled open source HECVAT: [procurement/](procurement/README.md)
+
 ### Getting Started
 
 - New to HAX? Follow the [Quick Start](README.md#quick-start---new-to-hax)

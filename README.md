@@ -416,6 +416,7 @@ Using these rules provides:
 - Unified issue queue - https://github.com/haxtheweb/issues/issues
 - Contribute with the goggles: in any HAX space open Merlin (Search and commands) and pick "Contribute with the goggles" to see how HAX is made, who made it, and report a bug or idea pointed right at the piece
 - Security vulnerabilities: report privately, see [SECURITY.md](SECURITY.md)
+- Procurement: accessibility conformance reports (VPAT) and a pre-filled HECVAT, see [procurement/](procurement/README.md)
 - More ways to get help: [SUPPORT.md](SUPPORT.md); how to contribute: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Watch and Learn more about HAX here:

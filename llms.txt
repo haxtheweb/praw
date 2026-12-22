@@ -205,6 +205,11 @@ npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill x
 - DDD Design System: https://github.com/haxtheweb/webcomponents/tree/master/elements/d-d-d
 - HAX CLI: https://www.npmjs.com/package/@haxtheweb/create
 
+## Procurement
+
+- **Accessibility conformance reports** (VPAT 2.5Rev WCAG, editor and published sites): https://github.com/haxtheweb/praw/blob/main/procurement/VPAT.md
+- **Open source HECVAT** (product and application security, HECVAT 4): https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md
+
 ## Community
 
 - Discord: https://discord.gg/aCGxmRHEJP

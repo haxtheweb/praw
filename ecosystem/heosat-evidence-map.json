@@ -997,9 +997,17 @@
         {
           "label": "HEOSAT follow-ups #3091",
           "url": "https://github.com/haxtheweb/issues/issues/3091"
+        },
+        {
+          "label": "Open source HECVAT",
+          "url": "https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md"
+        },
+        {
+          "label": "Accessibility conformance reports (VPAT)",
+          "url": "https://github.com/haxtheweb/praw/blob/main/procurement/VPAT.md"
         }
       ],
-      "note": "hax.cloud offers a no-install demo, but there are no HECVAT-style procurement answers or a pilot guide."
+      "note": "hax.cloud offers a no-install demo, and procurement answers are published (a pre-filled HECVAT and two VPATs); there is no pilot guide yet."
     },
     {
       "id": "AI4",

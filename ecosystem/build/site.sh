@@ -55,8 +55,18 @@ python3 -I "$ROOT/ecosystem/build/build_recent.py" "$OUT" || echo "recent: skipp
 # came from: the published CLI's backend can lag the boilerplate on main, and shipped them unrendered.
 # The build fails if a template is left unrendered. It runs before the compiled build/ and its loader
 # scripts go in, so those stay the ones shipped here.
+# The home page and the other top-level pages also get the theme drawn into them, so they paint before any
+# JavaScript runs (https://github.com/haxtheweb/issues/issues/3550). The HAX CLI's renderer draws them, from
+# create main, with the elements compiled here, so what is drawn is what then loads. That needs webcomponents
+# first; its build/ still goes into the site below. A renderer that can't be built leaves those pages as the
+# rest are (static_site.cjs says so), and the hax.cloud workflow fails on it.
+bash "$ROOT/ecosystem/build/compile-webcomponents.sh" "$TMP/wc"
+if ! (git clone -q --depth 1 https://github.com/haxtheweb/create "$TMP/create" && cd "$TMP/create" &&
+  HUSKY=0 npm install --ignore-scripts --no-audit --no-fund --loglevel=error && npm run --silent build); then
+  echo "theme renderer: haxtheweb/create didn't build" >&2
+fi
 cd "$ROOT"
-node "$ROOT/ecosystem/build/static_site.cjs" "$TMP/hn" "$OUT"
+node "$ROOT/ecosystem/build/static_site.cjs" "$TMP/hn" "$OUT" "$TMP/create" "$TMP/wc"
 # the rebuild brings back the boilerplate's server-only files; a static host doesn't run them
 rm -rf "$OUT/docker" "$OUT/Dockerfile" "$OUT/index.php" "$OUT/config.php" "$OUT/.htaccess" "$OUT/files/.htaccess" \
   "$OUT/netlify.toml" "$OUT/.hax-static-build"
@@ -71,7 +81,6 @@ printf '\n## MCP server\n\n- [haxcms-mcp](https://github.com/haxtheweb/haxcms-mc
 
 # build/: the compiled front end, shipped with the site. The magic script finds ./build/ and loads from it,
 # so nothing comes from cdn.hax.cloud; the registry files sit at the top of the site where HAXcms looks.
-bash "$ROOT/ecosystem/build/compile-webcomponents.sh" "$TMP/wc"
 mkdir -p "$OUT/build/es6"
 mv "$TMP/wc/build/es6/node_modules" "$OUT/build/es6/node_modules"
 cp "$TMP/wc/build/THIRD_PARTY_LICENSES" "$OUT/build/THIRD_PARTY_LICENSES"

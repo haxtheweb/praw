@@ -364,7 +364,8 @@ if ECO_THEME:
     # what is particular to hax.cloud is region content (haxtheweb/issues#3531), written to _config/ below; the
     # network bar is the network-bar plugin's, whatever the theme (_config/plugins/enabled.json below)
     THEME = {"element": "ecosystem-theme", "path": "@haxtheweb/ecosystem-theme/ecosystem-theme.js", "name": "Ecosystem",
-             "variables": {}}
+             # web: a region below places the web, so the theme lays out for it before it arrives (haxtheweb/issues#3550)
+             "variables": {"web": True}}
 site = {"id": str(uuid.uuid5(NS, "hax.cloud")), "title": "hax.cloud", "author": "HAXTheWeb", "description": SITE_DESCRIPTION,
         "license": "by-sa",
         "metadata": {"author": {"name": "HAXTheWeb", "socialLink": "https://github.com/haxtheweb"},

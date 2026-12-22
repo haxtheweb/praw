@@ -42,6 +42,38 @@
       ]
     },
     {
+      "id": "vpatint",
+      "group": "accessibility",
+      "title": "VPAT, International edition",
+      "status": "ready",
+      "answers": "The same two reports against WCAG 2.2, Revised Section 508 and EN 301 549. Use without vision, format conversion, PDF export and caption settings are rated Partially Supports or Does Not Support.",
+      "standard": "ITI VPAT 2.5Rev INT",
+      "edition": "HAX 26.12.0",
+      "audience": "US federal and state, and EU, accessibility reviewers",
+      "links": {
+        "VPAT-INT.md": "https://github.com/haxtheweb/praw/blob/main/procurement/VPAT-INT.md"
+      },
+      "nodes": [
+        "wcag"
+      ]
+    },
+    {
+      "id": "a11yroadmap",
+      "group": "accessibility",
+      "title": "Accessibility roadmap",
+      "status": "ready",
+      "answers": "What is planned to close the gaps the conformance reports name: a screen reader pass, blocking the scripted criteria and end-to-end checks, conversion and PDF testing, caption settings, and an independent audit.",
+      "standard": "",
+      "edition": "HAX 26.12.0",
+      "audience": "Accessibility reviewers",
+      "links": {
+        "ACCESSIBILITY-ROADMAP.md": "https://github.com/haxtheweb/praw/blob/main/procurement/ACCESSIBILITY-ROADMAP.md"
+      },
+      "nodes": [
+        "wcag"
+      ]
+    },
+    {
       "id": "a11ystatements",
       "group": "accessibility",
       "title": "Accessibility statements",
@@ -113,13 +145,14 @@
     {
       "id": "privacy",
       "group": "security",
-      "title": "Privacy and data handling",
-      "status": "partial",
-      "answers": "What HAXcms stores and where, no telemetry, learner data kept in the browser. Each backend has a privacy statement; a single data-processing statement for FERPA and GDPR reviews is not written yet.",
-      "standard": "FERPA, GDPR",
-      "edition": "Kept current in each backend",
+      "title": "Privacy and data-processing statement",
+      "status": "ready",
+      "answers": "Who controls the data (the host), what HAX stores and where, cookies and browser storage, consent before third parties, and the FERPA, GDPR and COPPA posture. The project processes no one's data, so it signs no data processing agreement.",
+      "standard": "FERPA, GDPR, COPPA",
+      "edition": "HAX 26.12.0",
       "audience": "Privacy officers",
       "links": {
+        "PRIVACY.md": "https://github.com/haxtheweb/praw/blob/main/procurement/PRIVACY.md",
         "PRIVACY.md (haxcms-nodejs)": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/PRIVACY.md",
         "PRIVACY.md (haxcms-php)": "https://github.com/haxtheweb/haxcms-php/blob/master/PRIVACY.md"
       },
@@ -148,15 +181,34 @@
       "id": "notices",
       "group": "legal",
       "title": "License and third-party notices",
-      "status": "partial",
-      "answers": "HAX is Apache-2.0 in every repository; dependency licenses are checked on every pull request that changes them. Third-party notices exist for haxcms-nodejs and dual-licensed picks for webcomponents; a single notices file for the whole release is not assembled yet.",
+      "status": "ready",
+      "answers": "Apache-2.0 in every repository, the CLA, how dependency licenses are checked, dual-license elections and weak-copyleft notices, and a release-wide component list built from each release's SBOM. The webcomponents SBOM records no licenses yet, and create has no release SBOM.",
       "standard": "Apache-2.0",
-      "edition": "Kept current on each repository's default branch",
+      "edition": "HAX 26.12.0",
       "audience": "Legal and procurement",
       "links": {
+        "NOTICES.md": "https://github.com/haxtheweb/praw/blob/main/procurement/NOTICES.md",
+        "Component list 26.12.0": "https://github.com/haxtheweb/praw/blob/main/procurement/notices/HAX-26.12.0-third-party.md",
+        "build-release-notices.mjs": "https://github.com/haxtheweb/praw/blob/main/scripts/build-release-notices.mjs",
         "NOTICES.md (haxcms-nodejs)": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/NOTICES.md",
-        "DUAL-LICENSE-SELECTIONS.md (webcomponents)": "https://github.com/haxtheweb/webcomponents/blob/master/DUAL-LICENSE-SELECTIONS.md",
-        "TRADEMARK.md": "https://github.com/haxtheweb/issues/blob/master/TRADEMARK.md"
+        "NOTICES (haxcms-php)": "https://github.com/haxtheweb/haxcms-php/blob/master/NOTICES",
+        "DUAL-LICENSE-SELECTIONS.md (webcomponents)": "https://github.com/haxtheweb/webcomponents/blob/master/DUAL-LICENSE-SELECTIONS.md"
+      },
+      "nodes": [
+        "quality"
+      ]
+    },
+    {
+      "id": "export",
+      "group": "legal",
+      "title": "Export control statement",
+      "status": "ready",
+      "answers": "Published open source HAX is not subject to the EAR (15 CFR 734.7); HAX uses only standard cryptography from its runtimes.",
+      "standard": "US EAR",
+      "edition": "HAX 26.12.0",
+      "audience": "Export control and procurement offices",
+      "links": {
+        "EXPORT.md": "https://github.com/haxtheweb/praw/blob/main/procurement/EXPORT.md"
       },
       "nodes": [
         "quality"

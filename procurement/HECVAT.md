@@ -8,6 +8,7 @@ This document pre-answers the product and application-security side of the EDUCA
 
 - **Who answers what.** HAX is Apache-2.0 open source software maintained by the HAXTheWeb project at Penn State. The project does not host customer data. An institution that runs HAX itself, or a provider that runs it for them, completes the hosting, datacenter, staffing and business-continuity sections.
 - **Version.** This edition is stamped HAX 26.12.0, alongside the accessibility conformance reports (VPAT 2.5Rev WCAG). Answers were checked against the main branch of each repository on December 22, 2026, which is what the HAX CDN and hax.psu.edu run. Each release re-checks and re-stamps it.
+- **Workbook.** The same answers are in EDUCAUSE's official HECVAT 4.1.6 spreadsheet: [HAX-HECVAT-4.1.6-26.12.0.xlsx](HAX-HECVAT-4.1.6-26.12.0.xlsx). It answers as a self-hosted, non-cloud product, so the Product and Infrastructure tabs are marked as not applying, and the On-Premises section is filled in.
 - **Evidence.** Every answer points to a public repository, workflow or issue so a reviewer can check it. Where something is not in place, the answer says so.
 
 ## Product and project

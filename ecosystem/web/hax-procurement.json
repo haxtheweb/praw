@@ -9,7 +9,7 @@
    "partial": "partly ready",
    "planned": "planned"
   },
-  "about": "The documents an institution asks for before it adopts HAX, generated from build/data/procurement.json: 8 ready (green), 2 partly ready (amber) and 1 planned (ghosted). Each links to its source, and the VPAT and HECVAT are stamped with the release version.",
+  "about": "The documents an institution asks for before it adopts HAX, generated from build/data/procurement.json: 9 ready (green), 2 partly ready (amber) and 0 planned (ghosted). Each links to its source, and the VPAT and HECVAT are stamped with the release version.",
   "kindLabels": {
    "rel": "groups and documents",
    "schema": "speaks for"
@@ -71,16 +71,17 @@
    "kind": "ready",
    "note": "Ready to give.",
    "links": {
-    "HECVAT.md": "https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md"
+    "HECVAT.md": "https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md",
+    "HECVAT 4.1.6 workbook (xlsx)": "https://github.com/haxtheweb/praw/blob/main/procurement/HAX-HECVAT-4.1.6-26.12.0.xlsx"
    }
   },
   "pd_hecvatxlsx": {
    "desc": "The same answers in EDUCAUSE's own HECVAT 4.1.6 workbook, the form campus security offices import. Standard: EDUCAUSE HECVAT 4.1.6. Edition: HAX 26.12.0. For: Campus information security offices.",
-   "status": "planned",
-   "kind": "planned",
-   "note": "Planned.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
    "links": {
-    "issue": "https://github.com/haxtheweb/issues/issues/3470"
+    "HAX-HECVAT-4.1.6-26.12.0.xlsx": "https://github.com/haxtheweb/praw/blob/main/procurement/HAX-HECVAT-4.1.6-26.12.0.xlsx"
    }
   },
   "pd_securitypolicy": {
@@ -161,7 +162,7 @@
    "id": "procurement",
    "label": "What to give an institution",
    "kind": "story",
-   "message": "11 documents: 8 ready, 2 partly ready, 1 planned.",
+   "message": "11 documents: 9 ready, 2 partly ready, 0 planned.",
    "scenes": [
     {
      "caption": "An institution reviews accessibility, security, licensing and support before it adopts HAX. Everything it asks for is gathered here.",
@@ -216,11 +217,12 @@
      ]
     },
     {
-     "caption": "Ready to give today: VPAT (accessibility conformance reports); Accessibility statements; HECVAT (open source, pre-filled); Security policy and incident response; Software bill of materials; Support and version policy; Browser and platform support; HEOSAT self-assessment.",
+     "caption": "Ready to give today: VPAT (accessibility conformance reports); Accessibility statements; HECVAT (open source, pre-filled); HECVAT 4 spreadsheet; Security policy and incident response; Software bill of materials; Support and version policy; Browser and platform support; HEOSAT self-assessment.",
      "nodes": [
       "pd_vpat",
       "pd_a11ystatements",
       "pd_hecvat",
+      "pd_hecvatxlsx",
       "pd_securitypolicy",
       "pd_sbom",
       "pd_support",
@@ -229,9 +231,8 @@
      ]
     },
     {
-     "caption": "Still to do: HECVAT 4 spreadsheet; Privacy and data handling; License and third-party notices.",
+     "caption": "Still to do: Privacy and data handling; License and third-party notices.",
      "nodes": [
-      "pd_hecvatxlsx",
       "pd_privacy",
       "pd_notices"
      ]

@@ -174,6 +174,7 @@ the screen.
 | H6 | Site dashboard reports (accessibility, links, media, instructional, learning, cadence, freshness, metadata, components) | Each loads; long reports scroll inside their panel; alt text saved from a report is restorable and skips locked pages (spec); the editor page check opens a finding on first click (spec) | N P I | `alt-save-reports`, `page-check-open-finding` | M |
 | H7 | Export (HTML, zip, pdf, docx, epub) | Exports download; whole-site pdf, docx and epub run as jobs | N P | `export-site`, `export-formats-auth` | H |
 | H8 | Navigation in the site, prev/next, preload on intent | Pages load without a full reload | N P | `site-navigation`, `site-reads` | M |
+| H9 | Plugins (Advanced): turn on remix-button and pick where it goes, use it, turn it off; open one plugin's Configure and save a setting | The list has only plugins this site can turn on (no importers, nothing blocked or not offered); one the system runs shows "On for every site" and can't be changed; the button appears in the footer spot picked and goes on turning it off; page content and other plugins' states are unchanged; secrets are never shown back | N P I | none (`plugins-extend` covers the system screen) | H |
 
 ### I. System settings (not on I)
 
@@ -267,3 +268,4 @@ install is shared by the run.
 - 2026-12-10: Specs for the Critical rows C2, D4, D5, E1, E5, E6, E7, F5, I2, I3, I4, I9.
 - 2026-12-16: haxcms-php runs the Node specs; new specs `outline-depth` (E3), `page-lock` (E6 in the
   editor) and `importers` (I9 beyond Astro) (#3520).
+- 2026-12-22: Row H9, plugins for one site (haxtheweb/issues#3506; called D27 there).

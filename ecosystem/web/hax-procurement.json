@@ -9,7 +9,7 @@
    "partial": "partly ready",
    "planned": "planned"
   },
-  "about": "The documents an institution asks for before it adopts HAX, generated from build/data/procurement.json: 9 ready (green), 2 partly ready (amber) and 0 planned (ghosted). Each links to its source, and the VPAT and HECVAT are stamped with the release version.",
+  "about": "The documents an institution asks for before it adopts HAX, generated from build/data/procurement.json: 14 ready (green), 0 partly ready (amber) and 0 planned (ghosted). Each links to its source, and the VPAT and HECVAT are stamped with the release version.",
   "kindLabels": {
    "rel": "groups and documents",
    "schema": "speaks for"
@@ -25,15 +25,15 @@
    "always": true
   },
   "pg_accessibility": {
-   "desc": "Accessibility: VPAT (accessibility conformance reports), Accessibility statements.",
+   "desc": "Accessibility: VPAT (accessibility conformance reports), VPAT, International edition, Accessibility roadmap, Accessibility statements.",
    "kind": "group"
   },
   "pg_security": {
-   "desc": "Security and privacy: HECVAT (open source, pre-filled), HECVAT 4 spreadsheet, Security policy and incident response, Privacy and data handling.",
+   "desc": "Security and privacy: HECVAT (open source, pre-filled), HECVAT 4 spreadsheet, Security policy and incident response, Privacy and data-processing statement.",
    "kind": "group"
   },
   "pg_legal": {
-   "desc": "Licensing: Software bill of materials, License and third-party notices.",
+   "desc": "Licensing: Software bill of materials, License and third-party notices, Export control statement.",
    "kind": "group"
   },
   "pg_operations": {
@@ -51,6 +51,24 @@
    "note": "Ready to give.",
    "links": {
     "VPAT.md": "https://github.com/haxtheweb/praw/blob/main/procurement/VPAT.md"
+   }
+  },
+  "pd_vpatint": {
+   "desc": "The same two reports against WCAG 2.2, Revised Section 508 and EN 301 549. Use without vision, format conversion, PDF export and caption settings are rated Partially Supports or Does Not Support. Standard: ITI VPAT 2.5Rev INT. Edition: HAX 26.12.0. For: US federal and state, and EU, accessibility reviewers.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "VPAT-INT.md": "https://github.com/haxtheweb/praw/blob/main/procurement/VPAT-INT.md"
+   }
+  },
+  "pd_a11yroadmap": {
+   "desc": "What is planned to close the gaps the conformance reports name: a screen reader pass, blocking the scripted criteria and end-to-end checks, conversion and PDF testing, caption settings, and an independent audit. Edition: HAX 26.12.0. For: Accessibility reviewers.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "ACCESSIBILITY-ROADMAP.md": "https://github.com/haxtheweb/praw/blob/main/procurement/ACCESSIBILITY-ROADMAP.md"
    }
   },
   "pd_a11ystatements": {
@@ -95,11 +113,12 @@
    }
   },
   "pd_privacy": {
-   "desc": "What HAXcms stores and where, no telemetry, learner data kept in the browser. Each backend has a privacy statement; a single data-processing statement for FERPA and GDPR reviews is not written yet. Standard: FERPA, GDPR. Edition: Kept current in each backend. For: Privacy officers.",
-   "status": "in-progress",
-   "kind": "partial",
-   "note": "Partly ready.",
+   "desc": "Who controls the data (the host), what HAX stores and where, cookies and browser storage, consent before third parties, and the FERPA, GDPR and COPPA posture. The project processes no one's data, so it signs no data processing agreement. Standard: FERPA, GDPR, COPPA. Edition: HAX 26.12.0. For: Privacy officers.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
    "links": {
+    "PRIVACY.md": "https://github.com/haxtheweb/praw/blob/main/procurement/PRIVACY.md",
     "PRIVACY.md (haxcms-nodejs)": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/PRIVACY.md",
     "PRIVACY.md (haxcms-php)": "https://github.com/haxtheweb/haxcms-php/blob/master/PRIVACY.md"
    }
@@ -115,14 +134,26 @@
    }
   },
   "pd_notices": {
-   "desc": "HAX is Apache-2.0 in every repository; dependency licenses are checked on every pull request that changes them. Third-party notices exist for haxcms-nodejs and dual-licensed picks for webcomponents; a single notices file for the whole release is not assembled yet. Standard: Apache-2.0. Edition: Kept current on each repository's default branch. For: Legal and procurement.",
-   "status": "in-progress",
-   "kind": "partial",
-   "note": "Partly ready.",
+   "desc": "Apache-2.0 in every repository, the CLA, how dependency licenses are checked, dual-license elections and weak-copyleft notices, and a release-wide component list built from each release's SBOM. The webcomponents SBOM records no licenses yet, and create has no release SBOM. Standard: Apache-2.0. Edition: HAX 26.12.0. For: Legal and procurement.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
    "links": {
+    "NOTICES.md": "https://github.com/haxtheweb/praw/blob/main/procurement/NOTICES.md",
+    "Component list 26.12.0": "https://github.com/haxtheweb/praw/blob/main/procurement/notices/HAX-26.12.0-third-party.md",
+    "build-release-notices.mjs": "https://github.com/haxtheweb/praw/blob/main/scripts/build-release-notices.mjs",
     "NOTICES.md (haxcms-nodejs)": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/NOTICES.md",
-    "DUAL-LICENSE-SELECTIONS.md (webcomponents)": "https://github.com/haxtheweb/webcomponents/blob/master/DUAL-LICENSE-SELECTIONS.md",
-    "TRADEMARK.md": "https://github.com/haxtheweb/issues/blob/master/TRADEMARK.md"
+    "NOTICES (haxcms-php)": "https://github.com/haxtheweb/haxcms-php/blob/master/NOTICES",
+    "DUAL-LICENSE-SELECTIONS.md (webcomponents)": "https://github.com/haxtheweb/webcomponents/blob/master/DUAL-LICENSE-SELECTIONS.md"
+   }
+  },
+  "pd_export": {
+   "desc": "Published open source HAX is not subject to the EAR (15 CFR 734.7); HAX uses only standard cryptography from its runtimes. Standard: US EAR. Edition: HAX 26.12.0. For: Export control and procurement offices.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "EXPORT.md": "https://github.com/haxtheweb/praw/blob/main/procurement/EXPORT.md"
    }
   },
   "pd_support": {
@@ -162,7 +193,7 @@
    "id": "procurement",
    "label": "What to give an institution",
    "kind": "story",
-   "message": "11 documents: 9 ready, 2 partly ready, 0 planned.",
+   "message": "14 documents: 14 ready, 0 partly ready, 0 planned.",
    "scenes": [
     {
      "caption": "An institution reviews accessibility, security, licensing and support before it adopts HAX. Everything it asks for is gathered here.",
@@ -180,6 +211,8 @@
      "nodes": [
       "pg_accessibility",
       "pd_vpat",
+      "pd_vpatint",
+      "pd_a11yroadmap",
       "pd_a11ystatements"
      ]
     },
@@ -198,7 +231,8 @@
      "nodes": [
       "pg_legal",
       "pd_sbom",
-      "pd_notices"
+      "pd_notices",
+      "pd_export"
      ]
     },
     {
@@ -217,24 +251,22 @@
      ]
     },
     {
-     "caption": "Ready to give today: VPAT (accessibility conformance reports); Accessibility statements; HECVAT (open source, pre-filled); HECVAT 4 spreadsheet; Security policy and incident response; Software bill of materials; Support and version policy; Browser and platform support; HEOSAT self-assessment.",
+     "caption": "Ready to give today: VPAT (accessibility conformance reports); VPAT, International edition; Accessibility roadmap; Accessibility statements; HECVAT (open source, pre-filled); HECVAT 4 spreadsheet; Security policy and incident response; Privacy and data-processing statement; Software bill of materials; License and third-party notices; Export control statement; Support and version policy; Browser and platform support; HEOSAT self-assessment.",
      "nodes": [
       "pd_vpat",
+      "pd_vpatint",
+      "pd_a11yroadmap",
       "pd_a11ystatements",
       "pd_hecvat",
       "pd_hecvatxlsx",
       "pd_securitypolicy",
+      "pd_privacy",
       "pd_sbom",
+      "pd_notices",
+      "pd_export",
       "pd_support",
       "pd_browsers",
       "pd_heosatreport"
-     ]
-    },
-    {
-     "caption": "Still to do: Privacy and data handling; License and third-party notices.",
-     "nodes": [
-      "pd_privacy",
-      "pd_notices"
      ]
     },
     {

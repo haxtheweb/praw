@@ -14,13 +14,16 @@ flowchart TB
   end
   subgraph docs ["Documents"]
     pd_vpat["VPAT (accessibility conformance reports)"]
+    pd_vpatint["VPAT, International edition"]
+    pd_a11yroadmap["Accessibility roadmap"]
     pd_a11ystatements["Accessibility statements"]
     pd_hecvat["HECVAT (open source, pre-filled)"]
     pd_hecvatxlsx["HECVAT 4 spreadsheet"]
     pd_securitypolicy["Security policy and incident response"]
-    pd_privacy["Privacy and data handling"]
+    pd_privacy["Privacy and data-processing statement"]
     pd_sbom["Software bill of materials"]
     pd_notices["License and third-party notices"]
+    pd_export["Export control statement"]
     pd_support["Support and version policy"]
     pd_browsers["Browser and platform support"]
     pd_heosatreport["HEOSAT self-assessment"]
@@ -39,6 +42,10 @@ flowchart TB
   procurement -->|gathers| pg_assessment
   pg_accessibility -->|holds| pd_vpat
   pd_vpat -.->|speaks for| wcag
+  pg_accessibility -->|holds| pd_vpatint
+  pd_vpatint -.->|speaks for| wcag
+  pg_accessibility -->|holds| pd_a11yroadmap
+  pd_a11yroadmap -.->|speaks for| wcag
   pg_accessibility -->|holds| pd_a11ystatements
   pd_a11ystatements -.->|speaks for| wcag
   pg_security -->|holds| pd_hecvat
@@ -47,12 +54,14 @@ flowchart TB
   pd_hecvatxlsx -.->|speaks for| security
   pg_security -->|holds| pd_securitypolicy
   pd_securitypolicy -.->|speaks for| security
-  pg_security -->|is filling in| pd_privacy
+  pg_security -->|holds| pd_privacy
   pd_privacy -.->|speaks for| security
   pg_legal -->|holds| pd_sbom
   pd_sbom -.->|speaks for| security
-  pg_legal -->|is filling in| pd_notices
+  pg_legal -->|holds| pd_notices
   pd_notices -.->|speaks for| quality
+  pg_legal -->|holds| pd_export
+  pd_export -.->|speaks for| quality
   pg_operations -->|holds| pd_support
   pd_support -.->|speaks for| quality
   pg_operations -->|holds| pd_browsers
@@ -71,13 +80,16 @@ flowchart TB
   %%@ node pg_operations color=beaverBlue motion=pop
   %%@ node pg_assessment color=beaverBlue motion=pop
   %%@ node pd_vpat icon=icons:assignment-turned-in color=forestGreen motion=nudge
+  %%@ node pd_vpatint icon=icons:assignment-turned-in color=forestGreen motion=nudge
+  %%@ node pd_a11yroadmap icon=icons:assignment-turned-in color=forestGreen motion=nudge
   %%@ node pd_a11ystatements icon=icons:assignment-turned-in color=forestGreen motion=nudge
   %%@ node pd_hecvat icon=icons:assignment-turned-in color=forestGreen motion=nudge
   %%@ node pd_hecvatxlsx icon=icons:assignment-turned-in color=forestGreen motion=nudge
   %%@ node pd_securitypolicy icon=icons:assignment-turned-in color=forestGreen motion=nudge
-  %%@ node pd_privacy icon=icons:assignment-turned-in color=roarGolden motion=nudge
+  %%@ node pd_privacy icon=icons:assignment-turned-in color=forestGreen motion=nudge
   %%@ node pd_sbom icon=icons:assignment-turned-in color=forestGreen motion=nudge
-  %%@ node pd_notices icon=icons:assignment-turned-in color=roarGolden motion=nudge
+  %%@ node pd_notices icon=icons:assignment-turned-in color=forestGreen motion=nudge
+  %%@ node pd_export icon=icons:assignment-turned-in color=forestGreen motion=nudge
   %%@ node pd_support icon=icons:assignment-turned-in color=forestGreen motion=nudge
   %%@ node pd_browsers icon=icons:assignment-turned-in color=forestGreen motion=nudge
   %%@ node pd_heosatreport icon=icons:assignment-turned-in color=forestGreen motion=nudge

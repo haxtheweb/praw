@@ -107,7 +107,7 @@ async function fillLicenses(rows) {
   async function worker() {
     for (let row = queue.shift(); row; row = queue.shift()) {
       if (row.npm) {
-        const url = `https://registry.npmjs.org/${row.name.replace("/", "%2f")}/${encodeURIComponent(row.version)}`;
+        const url = `https://registry.npmjs.org/${encodeURIComponent(row.name)}/${encodeURIComponent(row.version)}`;
         const res = await fetch(url);
         if (res.ok) row.license = registryLicense(await res.json());
         else if (res.status !== 404) throw new Error(`npm registry ${res.status} for ${row.name}@${row.version}`);

@@ -71,7 +71,12 @@ function licenseOf(c) {
   return [...new Set(names)].join(" AND ");
 }
 
-const cell = (s) => String(s || "").replace(/\|/g, "\\|");
+// Markdown table cell: escape backslashes first, then pipes, and keep it on one line.
+const cell = (s) =>
+  String(s || "")
+    .replace(/\\/g, "\\\\")
+    .replace(/\|/g, "\\|")
+    .replace(/[\r\n]+/g, " ");
 
 async function main() {
   const o = args(process.argv.slice(2));

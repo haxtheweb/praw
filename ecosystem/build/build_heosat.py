@@ -66,7 +66,7 @@ tours = [{"id": "heosat", "label": "HEOSAT, question by question", "kind": "stor
           "message": f"{len(QS)} questions in {len(SECS)} sections: {count['evidenced']} evidenced, {count['partial']} partial, {count['gap']} gaps.",
           "scenes": [S("Apereo publishes HEOSAT. HAX runs it with AI through the heosat skill in PRAW, a process worked out with Apereo.", "heosat", "apereo", "s_heosat", "praw", "traveler")] +
                     [S(f"{s['title']}.", sid(s["id"]), *[qid(i) for i in s["questions"]], *sorted({n for i in s["questions"] for n in QS[i]["nodes"]})) for s in SECS] +
-                    [S("Partly evidenced: mostly docs mid-rebuild, procurement answers, and reviews documented but not yet held.", *[qid(q["id"]) for q in partial]),
+                    [S("Partly evidenced: " + "; ".join(f"{q['id']}, {q['text'].rstrip('.')}" for q in partial) + ".", *[qid(q["id"]) for q in partial]),
                      S("The gaps: " + "; ".join(f"{q['id']}, {q['text'].rstrip('.')}" for q in gaps) + ".", *[qid(q["id"]) for q in gaps]),
                      S("A win: HAX's HEOSAT work helped fellow project BookLooky go through Apereo incubation more accurately.", "booklooky", "heosat", "apereo", "wins"),
                      S("The whole assessment.")]}]

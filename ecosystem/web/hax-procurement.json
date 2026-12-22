@@ -1,0 +1,246 @@
+{
+ "meta": {
+  "name": "Procurement",
+  "parent": "main",
+  "noTimeline": true,
+  "sectionLabels": {
+   "group": "kinds of document",
+   "ready": "ready",
+   "partial": "partly ready",
+   "planned": "planned"
+  },
+  "about": "The documents an institution asks for before it adopts HAX, generated from build/data/procurement.json: 8 ready (green), 2 partly ready (amber) and 1 planned (ghosted). Each links to its source, and the VPAT and HECVAT are stamped with the release version.",
+  "kindLabels": {
+   "rel": "groups and documents",
+   "schema": "speaks for"
+  },
+  "links": {
+   "folder": "https://github.com/haxtheweb/praw/blob/main/procurement/README.md",
+   "data": "https://github.com/haxtheweb/praw/blob/main/ecosystem/build/data/procurement.json",
+   "issue": "https://github.com/haxtheweb/issues/issues/3470"
+  }
+ },
+ "nodes": {
+  "procurement": {
+   "always": true
+  },
+  "pg_accessibility": {
+   "desc": "Accessibility: VPAT (accessibility conformance reports), Accessibility statements.",
+   "kind": "group"
+  },
+  "pg_security": {
+   "desc": "Security and privacy: HECVAT (open source, pre-filled), HECVAT 4 spreadsheet, Security policy and incident response, Privacy and data handling.",
+   "kind": "group"
+  },
+  "pg_legal": {
+   "desc": "Licensing: Software bill of materials, License and third-party notices.",
+   "kind": "group"
+  },
+  "pg_operations": {
+   "desc": "Support and operations: Support and version policy, Browser and platform support.",
+   "kind": "group"
+  },
+  "pg_assessment": {
+   "desc": "Assessments: HEOSAT self-assessment.",
+   "kind": "group"
+  },
+  "pd_vpat": {
+   "desc": "Two accessibility conformance reports against WCAG 2.2 A and AA: the HAXcms editor, and published site output. 112 rows, all Supports or Not Applicable. Standard: ITI VPAT 2.5Rev, WCAG edition. Edition: HAX 26.12.0. For: Accessibility and IT procurement reviewers.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "VPAT.md": "https://github.com/haxtheweb/praw/blob/main/procurement/VPAT.md"
+   }
+  },
+  "pd_a11ystatements": {
+   "desc": "Each repository's accessibility statement: the standard it targets, how it is tested and known limitations. Standard: WCAG 2.2 AA. Edition: Kept current on each repository's default branch. For: Accessibility reviewers, site visitors.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "webcomponents": "https://github.com/haxtheweb/webcomponents/blob/master/ACCESSIBILITY-STATEMENT.md",
+    "haxcms-nodejs": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/ACCESSIBILITY-STATEMENT.md",
+    "haxcms-php": "https://github.com/haxtheweb/haxcms-php/blob/master/ACCESSIBILITY-STATEMENT.md",
+    "create": "https://github.com/haxtheweb/create/blob/main/ACCESSIBILITY-STATEMENT.md"
+   }
+  },
+  "pd_hecvat": {
+   "desc": "The product and application-security side of EDUCAUSE's HECVAT 4, with evidence for every answer. Hosting, network, backup, staffing and data-location sections are left for whoever runs HAX. Standard: EDUCAUSE HECVAT 4.1.6. Edition: HAX 26.12.0. For: Campus information security offices.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "HECVAT.md": "https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md"
+   }
+  },
+  "pd_hecvatxlsx": {
+   "desc": "The same answers in EDUCAUSE's own HECVAT 4.1.6 workbook, the form campus security offices import. Standard: EDUCAUSE HECVAT 4.1.6. Edition: HAX 26.12.0. For: Campus information security offices.",
+   "status": "planned",
+   "kind": "planned",
+   "note": "Planned.",
+   "links": {
+    "issue": "https://github.com/haxtheweb/issues/issues/3470"
+   }
+  },
+  "pd_securitypolicy": {
+   "desc": "How to report a vulnerability privately, response times, supported versions, and how incidents are handled and disclosed. Edition: Kept current in haxtheweb/issues. For: Information security offices.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "SECURITY.md": "https://github.com/haxtheweb/issues/blob/master/SECURITY.md",
+    "INCIDENT_RESPONSE.md": "https://github.com/haxtheweb/issues/blob/master/INCIDENT_RESPONSE.md"
+   }
+  },
+  "pd_privacy": {
+   "desc": "What HAXcms stores and where, no telemetry, learner data kept in the browser. Each backend has a privacy statement; a single data-processing statement for FERPA and GDPR reviews is not written yet. Standard: FERPA, GDPR. Edition: Kept current in each backend. For: Privacy officers.",
+   "status": "in-progress",
+   "kind": "partial",
+   "note": "Partly ready.",
+   "links": {
+    "PRIVACY.md (haxcms-nodejs)": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/PRIVACY.md",
+    "PRIVACY.md (haxcms-php)": "https://github.com/haxtheweb/haxcms-php/blob/master/PRIVACY.md"
+   }
+  },
+  "pd_sbom": {
+   "desc": "A CycloneDX SBOM generated for each repository and attached to each GitHub release. Standard: CycloneDX. Edition: Per release. For: Supply-chain and security reviewers.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "sbom.yml (haxcms-nodejs)": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/.github/workflows/sbom.yml",
+    "sbom.yml (webcomponents)": "https://github.com/haxtheweb/webcomponents/blob/master/.github/workflows/sbom.yml"
+   }
+  },
+  "pd_notices": {
+   "desc": "HAX is Apache-2.0 in every repository; dependency licenses are checked on every pull request that changes them. Third-party notices exist for haxcms-nodejs and dual-licensed picks for webcomponents; a single notices file for the whole release is not assembled yet. Standard: Apache-2.0. Edition: Kept current on each repository's default branch. For: Legal and procurement.",
+   "status": "in-progress",
+   "kind": "partial",
+   "note": "Partly ready.",
+   "links": {
+    "NOTICES.md (haxcms-nodejs)": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/NOTICES.md",
+    "DUAL-LICENSE-SELECTIONS.md (webcomponents)": "https://github.com/haxtheweb/webcomponents/blob/master/DUAL-LICENSE-SELECTIONS.md",
+    "TRADEMARK.md": "https://github.com/haxtheweb/issues/blob/master/TRADEMARK.md"
+   }
+  },
+  "pd_support": {
+   "desc": "HAX is evergreen: only the latest release is supported, fixes ship as point releases, and longer support comes from service providers. Edition: Kept current in haxtheweb/issues. For: IT service owners.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "SUPPORT.md": "https://github.com/haxtheweb/issues/blob/master/SUPPORT.md",
+    "policy issue #3469": "https://github.com/haxtheweb/issues/issues/3469"
+   }
+  },
+  "pd_browsers": {
+   "desc": "Which browsers, devices and server runtimes each part of HAX supports and tests. Edition: Kept current on each repository's default branch. For: IT service owners.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "webcomponents": "https://github.com/haxtheweb/webcomponents/blob/master/BROWSER-SUPPORT-MATRIX.md",
+    "haxcms-nodejs": "https://github.com/haxtheweb/haxcms-nodejs/blob/main/BROWSER-SUPPORT-MATRIX.md",
+    "haxcms-php": "https://github.com/haxtheweb/haxcms-php/blob/master/BROWSER-SUPPORT-MATRIX.md"
+   }
+  },
+  "pd_heosatreport": {
+   "desc": "Apereo's Higher Education Open Source Assessment Toolkit as a standing self-assessment: 47 questions, each linked to its evidence. Standard: Apereo HEOSAT. Edition: Kept current in PRAW. For: Open source program offices, Apereo.",
+   "status": "deployed",
+   "kind": "ready",
+   "note": "Ready to give.",
+   "links": {
+    "evidence map": "https://github.com/haxtheweb/praw/blob/main/ecosystem/heosat-evidence-map.json"
+   }
+  }
+ },
+ "evidence": {},
+ "tours": [
+  {
+   "id": "procurement",
+   "label": "What to give an institution",
+   "kind": "story",
+   "message": "11 documents: 8 ready, 2 partly ready, 1 planned.",
+   "scenes": [
+    {
+     "caption": "An institution reviews accessibility, security, licensing and support before it adopts HAX. Everything it asks for is gathered here.",
+     "nodes": [
+      "procurement",
+      "pg_accessibility",
+      "pg_security",
+      "pg_legal",
+      "pg_operations",
+      "pg_assessment"
+     ]
+    },
+    {
+     "caption": "Accessibility.",
+     "nodes": [
+      "pg_accessibility",
+      "pd_vpat",
+      "pd_a11ystatements"
+     ]
+    },
+    {
+     "caption": "Security and privacy.",
+     "nodes": [
+      "pg_security",
+      "pd_hecvat",
+      "pd_hecvatxlsx",
+      "pd_securitypolicy",
+      "pd_privacy"
+     ]
+    },
+    {
+     "caption": "Licensing.",
+     "nodes": [
+      "pg_legal",
+      "pd_sbom",
+      "pd_notices"
+     ]
+    },
+    {
+     "caption": "Support and operations.",
+     "nodes": [
+      "pg_operations",
+      "pd_support",
+      "pd_browsers"
+     ]
+    },
+    {
+     "caption": "Assessments.",
+     "nodes": [
+      "pg_assessment",
+      "pd_heosatreport"
+     ]
+    },
+    {
+     "caption": "Ready to give today: VPAT (accessibility conformance reports); Accessibility statements; HECVAT (open source, pre-filled); Security policy and incident response; Software bill of materials; Support and version policy; Browser and platform support; HEOSAT self-assessment.",
+     "nodes": [
+      "pd_vpat",
+      "pd_a11ystatements",
+      "pd_hecvat",
+      "pd_securitypolicy",
+      "pd_sbom",
+      "pd_support",
+      "pd_browsers",
+      "pd_heosatreport"
+     ]
+    },
+    {
+     "caption": "Still to do: HECVAT 4 spreadsheet; Privacy and data handling; License and third-party notices.",
+     "nodes": [
+      "pd_hecvatxlsx",
+      "pd_privacy",
+      "pd_notices"
+     ]
+    },
+    {
+     "caption": "The whole set.",
+     "nodes": []
+    }
+   ]
+  }
+ ]
+}

@@ -229,9 +229,13 @@
         {
           "label": "LICENSE (create)",
           "url": "https://github.com/haxtheweb/create/blob/HEAD/LICENSE.md"
+        },
+        {
+          "label": "License header check (webcomponents)",
+          "url": "https://github.com/haxtheweb/webcomponents/blob/HEAD/.github/workflows/license-check.yml"
         }
       ],
-      "note": "License files ship in every core repo. Per-file headers are not checked yet; a weekly license compliance job that would check them is planned."
+      "note": "License files ship in every core repo. webcomponents checks on every pull request that each element source file opens with the Apache-2.0 header; the backends and the CLI don't check per-file headers yet. A weekly license sweep checks LICENSE.md and package.json in webcomponents, haxcms-nodejs and create."
     },
     {
       "id": "LL3",
@@ -255,9 +259,17 @@
         {
           "label": "Dual-license selections (webcomponents)",
           "url": "https://github.com/haxtheweb/webcomponents/blob/HEAD/DUAL-LICENSE-SELECTIONS.md"
+        },
+        {
+          "label": "Dependency license gate (haxcms-nodejs)",
+          "url": "https://github.com/haxtheweb/haxcms-nodejs/blob/HEAD/.github/workflows/license-check.yml"
+        },
+        {
+          "label": "Dependency license gate (haxcms-php)",
+          "url": "https://github.com/haxtheweb/haxcms-php/blob/HEAD/.github/workflows/dependency-license.yml"
         }
       ],
-      "note": "A blocking PR-time dependency license check is planned, not yet in CI."
+      "note": "A dependency license gate blocks pull requests that change dependencies in webcomponents, haxcms-nodejs, haxcms-php and create, with a weekly full-tree sweep; each release has a CycloneDX SBOM."
     },
     {
       "id": "LL4",
@@ -528,9 +540,13 @@
         {
           "label": "CONTRIBUTING.md: Prerequisites",
           "url": "https://github.com/haxtheweb/issues/blob/master/CONTRIBUTING.md#prerequisites"
+        },
+        {
+          "label": "HAX CLI README: hax platform upgrade",
+          "url": "https://github.com/haxtheweb/create/blob/main/README.md"
         }
       ],
-      "note": "Install and setup are documented; upgrade documentation is thin while the docs site is being rebuilt."
+      "note": "Install and setup are documented. Upgrading has CLI commands (hax platform upgrade, verify, rollback) documented in the CLI README; an end-user upgrade guide waits on the docs site rebuild."
     },
     {
       "id": "DO2",
@@ -607,9 +623,13 @@
         {
           "label": "Release notes workflow (haxcms-nodejs)",
           "url": "https://github.com/haxtheweb/haxcms-nodejs/blob/HEAD/.github/workflows/release-notes.yml"
+        },
+        {
+          "label": "Weekly docs report (webcomponents)",
+          "url": "https://github.com/haxtheweb/webcomponents/blob/HEAD/.github/workflows/docs-weekly.yml"
         }
       ],
-      "note": "A weekly docs drift pass is planned but not running yet."
+      "note": "A weekly docs report runs in webcomponents (walkthrough status, docs drift), report only; documentation is not yet a release gate."
     },
     {
       "id": "PO1",
@@ -729,6 +749,10 @@
         {
           "label": "SECURITY.md",
           "url": "https://github.com/haxtheweb/issues/blob/master/SECURITY.md"
+        },
+        {
+          "label": "Open source HECVAT",
+          "url": "https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md"
         }
       ],
       "note": ""
@@ -785,9 +809,13 @@
         {
           "label": "Supply-chain issue #3092",
           "url": "https://github.com/haxtheweb/issues/issues/3092"
+        },
+        {
+          "label": "Open source HECVAT",
+          "url": "https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md"
         }
       ],
-      "note": "Confirm signed tags are in place in every core repo."
+      "note": "Each release gets a CycloneDX SBOM and release checksums, and actions are pinned to commit SHAs. Release tags are not signed yet, and npm publishing with signed provenance (trusted publishing) is set up but not yet used for a release."
     },
     {
       "id": "SR4",
@@ -796,7 +824,8 @@
       "status": "evidenced",
       "nodes": [
         "haxcms",
-        "xapi"
+        "xapi",
+        "procurement"
       ],
       "evidence": [
         {
@@ -806,9 +835,13 @@
         {
           "label": "PRIVACY.md (haxcms-nodejs)",
           "url": "https://github.com/haxtheweb/haxcms-nodejs/blob/HEAD/PRIVACY.md"
+        },
+        {
+          "label": "Open source HECVAT",
+          "url": "https://github.com/haxtheweb/praw/blob/main/procurement/HECVAT.md"
         }
       ],
-      "note": ""
+      "note": "The open source HECVAT answers the product and application-security side of EDUCAUSE's HECVAT 4, including data handling and privacy."
     },
     {
       "id": "SR5",
@@ -835,7 +868,8 @@
         "accessible",
         "testing",
         "ddd",
-        "design"
+        "design",
+        "procurement"
       ],
       "evidence": [
         {
@@ -845,9 +879,21 @@
         {
           "label": "hax-a11y-audit skill",
           "url": "https://github.com/haxtheweb/praw/blob/main/skills/hax-a11y-audit/SKILL.md"
+        },
+        {
+          "label": "Accessibility conformance reports (VPAT)",
+          "url": "https://github.com/haxtheweb/praw/blob/main/procurement/VPAT.md"
+        },
+        {
+          "label": "Contrast gate (webcomponents)",
+          "url": "https://github.com/haxtheweb/webcomponents/blob/HEAD/.github/workflows/contrast.yml"
+        },
+        {
+          "label": "All blocks a11y gate (webcomponents)",
+          "url": "https://github.com/haxtheweb/webcomponents/blob/HEAD/.github/workflows/all-blocks-a11y.yml"
         }
       ],
-      "note": "Element suites include axe checks; contrast, dark mode and reduced-motion gates are planned as blocking."
+      "note": "WCAG 2.2 A and AA. Blocking pull request gates in webcomponents: axe on every touched element's demos (light and dark), color contrast, dark mode and reduced motion, forced colors, focus visibility, 320px reflow and target size, plus every HAX block on one page. Two accessibility conformance reports (VPAT 2.5Rev WCAG) are published, for the editor and for published sites; no screen reader pass yet."
     },
     {
       "id": "AS2",
@@ -987,7 +1033,8 @@
       "status": "partial",
       "nodes": [
         "security",
-        "apereo"
+        "apereo",
+        "procurement"
       ],
       "evidence": [
         {

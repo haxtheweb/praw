@@ -74,6 +74,7 @@ flowchart TB
     sdgs[("UN Sustainable Development Goals")]
     rules["Rules and guarantees"]
     heosat["HEOSAT"]
+    procurement["Procurement"]
     wcstandard["Web component standard"]
     security["Security"]
     quality["Quality control"]
@@ -426,6 +427,9 @@ flowchart TB
   wins -->|records progress on| sdgs
   wins -->|records a win for| booklooky
   heosat -->|helped| booklooky
+  procurement -->|publishes the HECVAT for| security
+  procurement -->|publishes the VPAT for| wcag
+  heosat -->|asks for| procurement
   booklooky --o|went through incubation at| apereo
   apereo --o|supports| human
   apereo --o|supports| traveler
@@ -859,6 +863,7 @@ flowchart TB
   %%@ node meaningchannels icon=icons:report color=wonderPurple motion=glow
   %%@ node rules icon=icons:gavel color=slateGray motion=strike web=rules
   %%@ node heosat icon=icons:verified-user color=beaverBlue motion=pop web=heosat
+  %%@ node procurement icon=icons:assignment-turned-in color=beaverBlue motion=pop web=procurement
   %%@ node github mono=GH color=coalyGray motion=pop
   %%@ node npm mono=npm color=discoveryCoral motion=nudge
   %%@ node duke mono=DUKE color=slateGray motion=lift

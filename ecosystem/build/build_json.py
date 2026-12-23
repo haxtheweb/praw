@@ -227,7 +227,7 @@ person("drewronk", "student", "8-bit video game aesthetic and site creation flow
 person("edelor", "student", "8-bit video game aesthetic and site creation flow (spring 2022).", link="https://github.com/elizabeth-delor", src=HL, year=2022)
 person("liz", "student", "HAX Camp 2022 planning committee.", link="https://www.linkedin.com/in/lizblake17/", src=HL, year=2022)
 person("taylor", "student", "HAX Camp 2022 planning committee.", link="https://www.linkedin.com/in/taylor-bracone/", src=HL, year=2022)
-person("andrew", "student", "HAX Camp 2022 planning; JWT policy review and a headless login prototype (2023).", link="https://www.linkedin.com/in/maier-andrew/", src=HL, year=2022)
+person("andrew", "student", "Suggested in September 2022 that HAX read pages aloud; it merged in December 2026, four years later. Also helped plan HAX Camp 2022, reviewed JWT policy and prototyped headless login (2023).", link="https://www.linkedin.com/in/maier-andrew/", src=HL, year=2022)
 person("kcharlton", "student", "Turned a class project into the DDD design system (spring 2024).", link="https://github.com/kchar601", src=L("hax-lab README; WINS.md", W["ddd"]), year=2024)
 person("zach", "student", "AI chat agent (summer 2024); sent the pull request that added the DDD audit to the CLI.", link="https://github.com/zdodson21", src=L("hax-lab README; WINS.md", W["ddd"]), year=2024)
 person("kai", "student", "Audited DDD usage and QA'd elements in the monorepo (fall 2024).", link="https://github.com/klh6157", src=HL, year=2024)
@@ -329,6 +329,8 @@ ev("rmanelius>drupalcon", "DrupalCon Nashville 2018: Webcomponents, Polymer and 
 WCPR = GH + "/webcomponents/pull/"
 ev("mcollins>themes", "Issue #2820: bold word starts for easier reading", ISS + "2820")
 ev("mcollins>themes", "webcomponents #1758: Ways to read", WCPR + "1758")
+ev("andrew>themes", "Issue #1042: a button that reads the page aloud", ISS + "1042")
+ev("andrew>themes", "webcomponents #1758: Ways to read", WCPR + "1758")
 ev("peter>themes", "Issue #3532: read aloud restarts when it is changed", ISS + "3532")
 ev("peter>themes", "webcomponents #1829: read aloud keeps its place", WCPR + "1829")
 ev("peter>issues", "Issues filed by Peter12G", REPORTED + "Peter12G")
@@ -550,7 +552,8 @@ STORIES += [
    S("Nikki asked for accessible footnotes in 2020. They merged in November 2026.", "nikkimk", "components"),
    S("Deb asked for image maps, because Art History faculty would use them in their courses.", "deb", "components"),
    S("Brendan asked for a wide, narrow, wide layout in September 2026. It merged in November.", "brendan", "components"),
-   S("Michael found bold word starts helped him read and asked for them in May 2026. They merged in December, together with read aloud, a suggestion from 2022.", "mcollins", "themes"),
+   S("Andrew, a student, suggested in 2022 that HAX read pages aloud. It merged in December 2026.", "andrew", "themes"),
+   S("Michael found bold word starts helped him read and asked for them in May 2026. They merged together with read aloud.", "mcollins", "themes"),
    S("That same week Peter noticed read aloud started over when the speed changed. The fix merged three days later.", "peter", "themes"),
    S("Peter has filed 61 issues, Deb 11 and Brendan 8. Every one is closed.", "peter", "deb", "brendan", "issues"),
    S("You don't have to write code to shape HAX. Say what you need.", "human", "issues", "accessible"),

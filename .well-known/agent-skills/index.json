@@ -335,11 +335,11 @@
       "type": "skill-md",
       "description": "Build a site generator service (a wizard, converter or themed starter like the GeoCities Generator) that makes a real HAXcms site in the browser and opens it straight in browser.hax.cloud with the Open in HAX handoff, no download. Use when asked to make a generator, wizard or 'click to make a site' service for HAX, to add an Open in HAX button, or to hand a site to HAX from another website.",
       "url": "hax-site-generator/SKILL.md",
-      "digest": "sha256:8fc659186f3c2a64daee152bba27494a0e67686e716a2db607b9ab510f9271fa",
+      "digest": "sha256:60c4e04fb6266f484c7d0a2d4894095b1fa17d6890bef6518c047a4678cfd4c0",
       "files": [
         {
           "path": "evals/evals.json",
-          "digest": "sha256:c066ca254c3a6830f8592d43e8850341f96f9862a969229c500e6918c031e980"
+          "digest": "sha256:028f656df5e93e5c1f9dc46c95af76d82931e66ac77609ec2c4982447bec4240"
         }
       ]
     },

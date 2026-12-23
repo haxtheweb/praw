@@ -43,6 +43,11 @@ W = {k: anchor(v) for k, v in {
     "since2020": "Every site since 2020 still works",
     "cd101": "Customer Discovery 101: Invent Penn State LaunchBox",
     "dbf": "Digital Beaumont & Fletcher: students edit the rarely taught plays",
+    "rick": "Rick Manelius: from a DrupalCon talk to the first generator for HAX (2026)",
+    "asked": "You asked, it reads aloud (2022–2026)",
+    "reporters": "Peter, Brendan and Deb: shaping HAX without a commit",
+    "nikki": "Nikki Massaro: the code under every form",
+    "waypoints": "Dave Fusco: from funder to builder (2026)",
 }.items()}
 
 def L(label, url):
@@ -67,7 +72,7 @@ N("editor", desc="HAX, the Headless Authoring eXperience: \"a WYSIWYG unlike any
 N("merlin", desc="HAX's command program, marked by the wand: search for and run actions while editing. HAX Tips will surface here.", source=L("haxtheweb/issues #3172", ISS + "3172"), status="released")
 N("dashboard", desc="app-hax, where people create and manage sites. Three generations were built by student teams from 2022 to 2026.", source=L("WINS.md: Site Dashboard", W["dashboard"]), links={"npm": "https://www.npmjs.com/package/@haxtheweb/app-hax"}, release="npm:@haxtheweb/app-hax", status="released", year=2022, yearNote="Dashboard 1.0 built by a student team in one semester", yearSource=L("WINS.md", W["dashboard"]))
 N("files", desc="", status="released")
-N("themes", desc="Ways to theme HAXcms matched to skill set: skin a site with CSS, or build a theme from web components. Themes grew from 14 at the end of 2024 to more than 30.", source=L("haxtheweb.org: Theming; WINS.md: Reach", W["reach"]), links={"npm": "https://www.npmjs.com/package/@haxtheweb/haxcms-elements"}, release="npm:@haxtheweb/haxcms-elements", status="released")
+N("themes", desc="Ways to theme HAXcms matched to skill set: skin a site with CSS, or build a theme from web components. Themes grew from 14 at the end of 2024 to 69 by the end of November 2026.", source=L("PRAW growth data: themes", "https://github.com/haxtheweb/praw/blob/main/ecosystem/build/data/growth/themes.json"), links={"npm": "https://www.npmjs.com/package/@haxtheweb/haxcms-elements"}, release="npm:@haxtheweb/haxcms-elements", status="released")
 
 # ---- backends and identity
 N("php", desc="HAXcms on PHP. Kept in step with the Node.js backend through a shared OpenAPI contract; powers haxtheweb.org through HAXiam.", source=L("haxtheweb.org", HTW), links={"repo": GH + "/haxcms-php"}, release="git:haxtheweb/haxcms-php", status="released")
@@ -91,7 +96,7 @@ N("learnhax", desc="Learn HAX: tutorials, reference and onboarding for the HAX e
 N("deploy", desc="Publish targets for HAX sites: surge, Netlify, Vercel, GitHub Pages, GitLab Pages and Codeberg Pages, as static files, from the CLI or straight from Make, HAXcms in the browser.", status="released")
 N("ai", desc="AI features inside HAX: Dave Fusco's AI integration from the AI and HAX grant, and Zach Dodson's AI chat agent.", status="in-progress", year=2025, yearNote="AI arrives inside HAX")
 N("agents", desc="Agent skills for HAX, split between PRAW (community and administration) and create (using HAX). With PRAW's context, closed issues per month rose about 90%, then 211%.", source=L("WINS.md: Agents with context", W["agents"]), links={"repo": GH + "/praw"}, status="released")
-N("mcp", desc="An MCP server so agents can work with HAXcms sites. It connects to the Node.js and PHP backends and the CLI; it is not enabled on HAXiam deployments.", source=L("haxtheweb/haxcms-mcp", GH + "/haxcms-mcp"), links={"repo": GH + "/haxcms-mcp"}, release="git:haxtheweb/haxcms-mcp", status="prerelease")
+N("mcp", desc="An MCP server so agents can work with HAXcms sites. It connects to the Node.js and PHP backends and the CLI; it is not enabled on HAXiam deployments.", source=L("haxtheweb/haxcms-mcp", GH + "/haxcms-mcp"), links={"repo": GH + "/haxcms-mcp", "PyPI": "https://pypi.org/project/haxcms-mcp/", "MCP Registry": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.haxtheweb/haxcms-mcp"}, release="git:haxtheweb/haxcms-mcp", status="released")
 N("praw", desc="Patterns, Rules, Agents, Worldview: HAX's networked brain, the worldview, voice, wins and skills that keep agents and contributors consistent.", source=L("PRAW README", GH + "/praw"), links={"repo": GH + "/praw", "Growth": "https://hax.cloud/growth"}, status="living")
 N("issues", desc="The unified HAX issue queue for every project, including published security advisories.", links={"repo": GH + "/issues"}, status="living")
 N("wins", desc="\"Sourced stories that prove the worldview works.\" A good win has a person, a before and after, and a source.", source=L("PRAW WINS.md", WINS), links={"repo": WINS}, status="living")
@@ -99,7 +104,7 @@ N("haxcamp", desc="Gatherings to learn web components. The first, hosted by Duke
 
 # ---- content and design
 N("components", desc="About 640 web components open sourced by May 2026; 289 @haxtheweb packages on npm, downloaded about 49,000 times a month. Open the Web components web to see the 60 blocks in the HAX app store.", source=L("WINS.md: 640+ open HTML tags", W["tags"]), links={"repo": GH + "/webcomponents"}, release="git:haxtheweb/webcomponents", status="released", year=2017, yearNote="The first web component brick", yearSource=L("WINS.md SIIP timeline", WINS))
-N("ddd", desc="DDD (Design, Develop, Deliver), the HAX design system. It began as Keith Charlton Jr's class project and now spans 60+ elements: \"PSU-esque designs by PSU.\"", source=L("WINS.md: Students built the design system", W["ddd"]), links={"npm": "https://www.npmjs.com/package/@haxtheweb/d-d-d", "repo": GH + "/webcomponents"}, release="npm:@haxtheweb/d-d-d", status="released", year=2024, yearNote="Keith Charlton creates DDD", yearSource=L("hax-lab README", HAXLAB))
+N("ddd", desc="DDD (Design, Develop, Deliver), the HAX design system. It began as Keith Charlton Jr's class project and is now built into more than 150 element packages: \"PSU-esque designs by PSU.\"", source=L("WINS.md: Students built the design system", W["ddd"]), links={"npm": "https://www.npmjs.com/package/@haxtheweb/d-d-d", "repo": GH + "/webcomponents"}, release="npm:@haxtheweb/d-d-d", status="released", year=2024, yearNote="Keith Charlton creates DDD", yearSource=L("hax-lab README", HAXLAB))
 N("plugins", desc="A plugin architecture in progress: spec and plugins in haxcms-plugins, while core keeps the evolving baseline (SEO, accessibility, sitemaps).", source=L("haxtheweb/issues #3176", ISS + "3176"), links={"repo": GH + "/haxcms-plugins", "issue": ISS + "3176"}, status="in-progress")
 N("languages", desc="Internationalization for any web component, plus one canonical registry of 102 supported languages shared by the installer, system settings and site settings.", source=L("haxtheweb/issues #3165", ISS + "3165"), links={"issue": ISS + "3165"}, status="released")
 N("insights", desc="Site Insights: an admin dashboard of reports computed from site content, including content, live outside link status, accessibility and where to add activities.", source=L("haxtheweb/issues #3167", ISS + "3167"), links={"issue": ISS + "3167", "pr": "https://github.com/haxtheweb/webcomponents/pull/1146"}, status="released")
@@ -193,10 +198,18 @@ person("billrose", "staff", "HAX product owner: the course ontology, cognitive a
 person("keithbailey", "staff", "Mentor who hired Bryan into online learning at Penn State and championed the work that led to HAX (1970–2020).", src=L("WORLDVIEW.md: People who shaped it", WORLDVIEW))
 person("mikepotter", "community", "One of Bryan's best friends and a member of the ELMS:LN core team; pointed him to the web component standard in 2016 and co-presented the first HAX talks, starting at DrupalCon Baltimore 2017.", src=L("WORLDVIEW.md: People who shaped it", WORLDVIEW), year=2016, yearNote="Mike Potter points Bryan to the web component standard")
 person("mcollins", "faculty", "Faculty member in Arts and Architecture who taught with ELMS:LN and now HAX, and builds his own flavor on it: the admin dashboard UI and the updated outline designer.", src=L("WINS.md: Michael Collins", W["collins"]), year=2026, yearNote="Michael Collins' admin dashboard and outline designer")
-person("fusco", "faculty", "xAPI and AI integration (fall 2016); later funded Canvas AI analysis built by students through the HAX CLI.", src=L("hax-lab README; WINS.md: faculty grants", W["grants"]), link="https://github.com/djfusco", year=2016, yearNote="Dave Fusco: xAPI and AI integration")
+person("fusco", "faculty", "Faculty member in IST who went from funding HAX to building it. xAPI and AI integration (fall 2016), then a grant for Canvas AI analysis built by students through the HAX CLI, and since November 2026 his own code in Waypoints, the places a HAX site can go: previews before launch, the tests a Waypoint has to pass and the choice of where a new site goes.", src=L("WINS.md: Dave Fusco, from funder to builder", W["waypoints"]), link="https://github.com/djfusco", year=2016, yearNote="Dave Fusco: xAPI and AI integration")
+nodes["fusco"]["yearSource"] = L("hax-lab README; WINS.md: faculty grants", W["grants"])
+NASH18 = "https://events.drupal.org/nashville2018/sessions/webcomponents-polymer-and-hax-decoupling-authoring-drupal-and-beyond"
+person("rmanelius", "community", "Drupal community member who first saw HAX in the HAX talk at DrupalCon Nashville 2018 and tested it informally in 2025. In 2026 he built the GeoCities Generator, the first site generator to hand its sites straight to HAXcms in the browser with Open in HAX, and his transcription skill became PRAW's audio program skills.", src=L("WINS.md: Rick Manelius", W["rick"]), year=2018, yearNote="Rick Manelius sees HAX at DrupalCon Nashville", yearSource=L("DrupalCon Nashville 2018 session", NASH18), github="rickmanelius", links={"profile": "https://github.com/rickmanelius", "site": "https://geocities-generator.net/", "repo": "https://github.com/rickmanelius/geocities-haxcms", "issue": ISS + "3405"})
 person("jfrank", "faculty", "Funded the International Student Portfolio, so HAX grew into portfolios students can take with them.", src=L("WINS.md: HAX Lab faculty grants", W["grants"]))
 person("blake", "faculty", "Director of the Learn to Flourish Hub in Health and Human Development; the Hub's faculty and students built its public site on HAX. Also on the HHD games and platform grant.", src=L("WINS.md: Learn to Flourish Hub", W["flourish"]), year=2026, yearNote="Learn to Flourish Hub site launches")
-person("nikkimk", "contributor", "The second-largest contributor to the webcomponents monorepo (1,885 commits); co-presented HAX at DrupalCon Nashville 2018.", link="https://github.com/nikkimk", src=L("webcomponents contributors", "https://github.com/haxtheweb/webcomponents/graphs/contributors"), github="nikkimk")
+person("nikkimk", "contributor", "Made 1,885 commits to webcomponents from 2018 to 2022, more than anyone but Bryan in those years, and co-presented HAX at DrupalCon Nashville 2018. 22 of the element packages Nikki started still ship, including simple-fields, the element every field in HAX's admin screens has to use. The accessible footnote Nikki asked for in 2020 merged in November 2026.", link="https://github.com/nikkimk", src=L("WINS.md: Nikki Massaro", W["nikki"]), github="nikkimk")
+# people who shape HAX by saying what it needs: they filed the issues, someone else wrote the code
+REPORTED = ISS[:-1] + "?q=is%3Aissue+author%3A"
+person("peter", "contributor", "Works on HAX by using it and saying what's wrong: 61 issues filed from January 2023 to December 2026, all closed, half of them within five days. The week read aloud landed, Peter caught it starting over when the speed changed, and the fix merged three days later.", src=L("WINS.md: Peter, Brendan and Deb", W["reporters"]), link=REPORTED + "Peter12G", github="Peter12G", year=2023, yearNote="Peter files his first HAX issue")
+person("brendan", "contributor", "Works on HAX by asking for what a page needs: 8 issues from 2019 to 2026, all closed, from tracing where information comes from to the wide, narrow, wide column layout that merged in November 2026.", src=L("WINS.md: Peter, Brendan and Deb", W["reporters"]), link=REPORTED + "beb5040", github="beb5040", year=2019, yearNote="Brendan files his first HAX issue")
+person("deb", "contributor", "Works on HAX by bringing it what courses need: 11 issues from 2020 to 2025, all closed, including image maps for Art History faculty and a template for poems.", src=L("WINS.md: Peter, Brendan and Deb", W["reporters"]), link=REPORTED + "deb-g", github="deb-g", year=2020, yearNote="Deb files a first HAX issue")
 GH_PEOPLE = [("cgldevel", "Chuck Lavera", "webcomponents and haxcms-php"), ("JAlbert2", "Jonah Albert", "webcomponents"), ("SanikaA3", "Sanika Ainchwar", "webcomponents, haxcms-php, haxcms-nodejs and create"), ("ChristianMurphy", "Christian Murphy", "webcomponents and haxcms-php"), ("aam198", "Allie Martz", "webcomponents"), ("firaol4", "Firaol Tulu", "webcomponents and haxcms-nodejs")]
 for _l, _name, _repos in GH_PEOPLE:
     person("gh_" + _l.lower().replace("-", "_"), "community", f"{_name} (@{_l}), a contributor to {_repos}.", link=f"https://github.com/{_l}", src=L("GitHub contributors", "https://github.com/haxtheweb/webcomponents/graphs/contributors"), github=_l)
@@ -305,6 +318,31 @@ ev("winston>skeletons", "WINS: Winston White", W["winston"])
 ev("jfrank>portfolio", "WINS: HAX Lab faculty grants", W["grants"])
 ev("fusco>cli", "WINS: HAX Lab faculty grants", W["grants"])
 ev("mcollins>dashboard", "WINS: Michael Collins", W["collins"])
+ev("psu>haxpsu", "hax.psu.edu", "https://hax.psu.edu")
+ev("github>open", "The haxtheweb organization on GitHub", GH)
+ev("npm>open", "WINS: 289 packages", W["npm"])
+ev("rmanelius>browser", "haxtheweb/issues #3405: Open in HAX", ISS + "3405")
+ev("rmanelius>browser", "GeoCities Generator", "https://geocities-generator.net/")
+ev("rmanelius>agents", "skills/audio-program-transcribe (adapted from Rick Manelius's skill)", GH + "/praw/tree/main/skills/audio-program-transcribe")
+ev("rmanelius>drupalcon", "DrupalCon Nashville 2018: Webcomponents, Polymer and HAX", NASH18)
+# what people asked for: the issue, then the pull request that answered it
+WCPR = GH + "/webcomponents/pull/"
+ev("mcollins>themes", "Issue #2820: bold word starts for easier reading", ISS + "2820")
+ev("mcollins>themes", "webcomponents #1758: Ways to read", WCPR + "1758")
+ev("peter>themes", "Issue #3532: read aloud restarts when it is changed", ISS + "3532")
+ev("peter>themes", "webcomponents #1829: read aloud keeps its place", WCPR + "1829")
+ev("peter>issues", "Issues filed by Peter12G", REPORTED + "Peter12G")
+ev("brendan>components", "Issue #3013: a wide, narrow, wide column layout", ISS + "3013")
+ev("brendan>components", "webcomponents #1123: the 2-1-2 layout in grid-plate", WCPR + "1123")
+ev("brendan>issues", "Issues filed by beb5040", REPORTED + "beb5040")
+ev("deb>components", "Issue #1492: image maps for Art History", ISS + "1492")
+ev("deb>issues", "Issues filed by deb-g", REPORTED + "deb-g")
+ev("nikkimk>components", "Issue #280: accessible footnotes", ISS + "280")
+ev("nikkimk>components", "webcomponents #1447: a11y-footnote", WCPR + "1447")
+ev("fusco>waypointspec", "waypoint-schema #7: a preview endpoint", GH + "/waypoint-schema/pull/7")
+ev("fusco>waypointspec", "waypoint-schema #8: conformance suite for live Waypoints", GH + "/waypoint-schema/pull/8")
+ev("fusco>browser", "haxcms-browser #58: a Preview button before launch", GH + "/haxcms-browser/pull/58")
+ev("fusco>dashboard", "webcomponents #1845: where a new site goes", WCPR + "1845")
 ev("andrew>haxcms", "Headless login prototype", ISS + "1007")
 ev("hanna>components", "Vocab web component", ISS + "848")
 ev("collin>themes", "Bootstrap theme for HAXcms", ISS + "212")
@@ -350,7 +388,8 @@ tours = [
    S("Schemas are the contracts that keep every part portable.", "jos", "haxschema", "appstore", "oerschema", "openapi", "xapi"),
    S("Skeletons make courses, blogs, portfolios and department sites reusable.", "skeletons", "course", "portfolio", "dept", "textbook"),
    S("HAX Lab and student clubs bring design and security; HAX Camp and DrupalCon grow the community.", "haxlab", "ccso", "uxdc", "design", "security", "haxcamp", "duke", "drupalcon"),
-   S("Students and faculty built much of what you see.", "mcollins", "fusco", "jfrank", "blake", "mark", "tom", "tevin", "sara", "collin", "hanna", "jimmykane", "drewronk", "edelor", "liz", "taylor", "andrew", "kcharlton", "zach", "kai", "ashley", "winston", "skyler", "isabella", "josh", "aarya", "nazman", "chloe", "alyssa", "jskeete", "liam", "asa", "robert", "maguire", "owen", "nicholas", "kekoa", "miles"),
+   S("Students and faculty built much of what you see.", "mcollins", "fusco", "jfrank", "blake", "mark", "tom", "tevin", "sara", "collin", "hanna", "jimmykane", "drewronk", "edelor", "liz", "taylor", "andrew", "kcharlton", "zach", "kai", "ashley", "winston", "skyler", "isabella", "josh", "aarya", "nazman", "chloe", "alyssa", "jskeete", "liam", "asa", "robert", "maguire", "owen", "nicholas", "kekoa", "miles", "nikkimk"),
+   S("And people who never committed a line of code said what it needed.", "peter", "brendan", "deb", "issues"),
    S("The traveler learns from PRAW, skills, the MCP and the issue queue, checked by automated tests.", "praw", "agents", "mcp", "issues", "testing"),
    S("IST 256 turns students into contributors; grants fund the work.", "ist256", "grants", "g_fusco", "g_frank", "g_hhd", "games"),
    S("Apereo, GitHub and npm connect HAX to the open source world; Buttercups Training contributed from the UK.", "apereo", "github", "npm", "buttercups", "jackdavis", "innovationhub"),
@@ -378,7 +417,7 @@ tours = [
    S("The web component standard is the foundation.", "wcstandard", "efficient", "agnostic"),
    S("Components, DDD and HAXSchema make every block editable by people and machines.", "components", "ddd", "haxschema", "appstore", "editor"),
    S("Two backends, one OpenAPI contract, plus the CLI and HAX11ty.", "haxcms", "php", "nodejs", "openapi", "cli", "hax11ty", "jos"),
-   S("The MCP (pre-release), PRAW and skills let agents work the same way.", "traveler", "mcp", "praw", "agents", "extensible"),
+   S("The MCP, PRAW and skills let agents work the same way.", "traveler", "mcp", "praw", "agents", "extensible"),
    S("Ubiquity, SSR, tests and deploy targets ship it.", "ubiquity", "ssr", "testing", "deploy", "plugins"),
    S("Everything is on GitHub and npm, with one issue queue.", "github", "npm", "issues", "security"),
  ]},
@@ -395,7 +434,7 @@ tours = [
    S("HAXiam runs hundreds of sites from one core behind your login.", "haxiam", "haxcms", "psu"),
    S("Security is audited in public, with student auditors and automated tests.", "security", "ccso", "testing", "issues", "sustainable"),
    S("Publish static sites anywhere.", "deploy", "hax11ty", "libraries", "efficient"),
-   S("The MCP is pre-release and not enabled on HAXiam.", "mcp"),
+   S("The MCP lets agents work with your sites. It is not enabled on HAXiam.", "mcp"),
  ]},
 ]
 
@@ -446,7 +485,7 @@ STORIES = [
    S("A person.", "human"),
    S("Works alongside the Future Traveler.", "traveler", "bryan"),
    S("Who learns the conventions from PRAW and its agent skills.", "praw", "agents"),
-   S("And reaches HAXcms through the MCP (pre-release), the same OpenAPI contract people use.", "mcp", "openapi"),
+   S("And reaches HAXcms through the MCP, the same OpenAPI contract people use.", "mcp", "openapi"),
    S("The HAX CLI is how both get work done.", "cli", "accessible"),
  ]},
  {"id": "origins", "label": "Where it came from", "kind": "story", "message": "The human story behind the project. The Over time tour has the full year-by-year version.", "scenes": [
@@ -470,11 +509,11 @@ STORIES = [
    S("A working HAXcms site, yours to publish anywhere.", "haxcms", "deploy", "agnostic"),
  ]},
  {"id": "roadmap", "label": "What's coming", "kind": "story", "message": "The Future Traveler is from the future. Planned and in-progress parts show as ghosted tiles, each tied to its issue in the unified queue.", "scenes": [
-   S("Landed from this roadmap in 2026: static export and publish-time SSR in core, one-time login links, Site Insights and one language registry.", "staticpub", "ssr", "magiclink", "insights", "languages", "cli"),
+   S("Landed from this roadmap in 2026: static export and publish-time SSR in core, one-time login links, Site Insights, one language registry and the MCP server for agents.", "staticpub", "ssr", "magiclink", "insights", "languages", "cli", "mcp"),
    S("A plugin architecture, from HAXiam system plugins down to site plugins.", "plugins", "haxiam", "haxcms"),
    S("What's New and Tips tell people about new features in the dashboard and in Merlin; open HAXcms for them.", "dashboard", "merlin", "haxcms"),
-   S("AI inside HAX and the MCP leave pre-release.", "ai", "mcp", "agents"),
-   S("Everything still coming, at once.", "plugins", "haxcms", "ai", "mcp"),
+   S("AI inside HAX, in progress now.", "ai"),
+   S("Everything still coming, at once.", "plugins", "haxcms", "ai"),
  ]},
 ]
 # tours as pages (https://github.com/haxtheweb/issues/issues/3258): how work travels (Napkin to PR), the two roles
@@ -503,11 +542,21 @@ STORIES += [
    S("It finds HAX's skills through the discovery index that every HAXcms deployment and every site carries.", "skillsindex", "agents"),
    S("PRAW gives it the rules, voice and worldview that keep its work consistent.", "praw", "rules"),
    S("The HAX CLI is how it does the work: creating sites and components, auditing and publishing.", "cli"),
-   S("The MCP (pre-release) reaches HAXcms through the same OpenAPI contract people use.", "mcp", "openapi"),
+   S("The MCP reaches HAXcms through the same OpenAPI contract people use.", "mcp", "openapi"),
    S("Its changes go through the issue queue and the same pull request checks as a person's.", "issues", "github", "quality", "testing"),
  ]},
- {"id": "start-cloud", "label": "Start from hax.cloud", "kind": "story", "message": "Five ways in from hax.cloud: the playground, the magic script, the element browser, RPG me and the desktop app.", "scenes": [
-   S("The playground: HAXcms in a browser tab, with no install and no server.", "browser"),
+ {"id": "you-asked", "label": "You asked", "kind": "story", "message": "What HAX does because someone said they needed it. Each step is an issue a person filed and the work that answered it.", "scenes": [
+   S("It starts with someone who notices, and says so in the issue queue.", "human", "issues"),
+   S("Nikki asked for accessible footnotes in 2020. They merged in November 2026.", "nikkimk", "components"),
+   S("Deb asked for image maps, because Art History faculty would use them in their courses.", "deb", "components"),
+   S("Brendan asked for a wide, narrow, wide layout in September 2026. It merged in November.", "brendan", "components"),
+   S("Michael found bold word starts helped him read and asked for them in May 2026. They merged in December, together with read aloud, a suggestion from 2022.", "mcollins", "themes"),
+   S("That same week Peter noticed read aloud started over when the speed changed. The fix merged three days later.", "peter", "themes"),
+   S("Peter has filed 61 issues, Deb 11 and Brendan 8. Every one is closed.", "peter", "deb", "brendan", "issues"),
+   S("You don't have to write code to shape HAX. Say what you need.", "human", "issues", "accessible"),
+ ]},
+ {"id": "start-cloud", "label": "Start from hax.cloud", "kind": "story", "message": "Five ways in from hax.cloud: Make, the magic script, the element browser, RPG me and the desktop app.", "scenes": [
+   S("Make: HAXcms in a browser tab, with no install and no server.", "browser"),
    S("The magic script: two lines that load any HAX web component the moment it appears on a page, found through the registry.", "registry", "wcstandard"),
    S("The element browser: every HAX element, with live demos.", "components", "ddd"),
    S("RPG me: make the character that is you across HAX.", "games"),

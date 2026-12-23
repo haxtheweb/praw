@@ -42,7 +42,7 @@
    "always": true
   },
   "accessible": {
-   "desc": "Built for everyone, by everyone. Everything HAX makes meets accessibility standards by default, so authors don't need to be experts to publish work everyone can use. Blocks are tested for contrast, keyboard use and screen readers before they ship, and meaning never depends on color alone. HAX also reaches a global audience, with an interface in over 100 languages. And since you don't need to know what the web is to use it, anyone can contribute.",
+   "desc": "Built for everyone, by everyone. Everything HAX makes meets accessibility standards by default, so authors don't need to be experts to publish work everyone can use. Blocks are checked for contrast, keyboard use and the names and roles screen readers rely on before they ship, and meaning never depends on color alone. HAX also reaches a global audience, with an interface in over 100 languages. And since you don't need to know what the web is to use it, anyone can contribute.",
    "source": {
     "label": "PRAW ecosystem/build/data/pillars.json",
     "url": "https://github.com/haxtheweb/praw/blob/main/ecosystem/build/data/pillars.json"
@@ -164,10 +164,10 @@
    "version": "26.12.0"
   },
   "themes": {
-   "desc": "Ways to theme HAXcms matched to skill set: skin a site with CSS, or build a theme from web components. Themes grew from 14 at the end of 2024 to more than 30.",
+   "desc": "Ways to theme HAXcms matched to skill set: skin a site with CSS, or build a theme from web components. Themes grew from 14 at the end of 2024 to 69 by the end of November 2026.",
    "source": {
-    "label": "haxtheweb.org: Theming; WINS.md: Reach",
-    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#reach-by-early-2026"
+    "label": "PRAW growth data: themes",
+    "url": "https://github.com/haxtheweb/praw/blob/main/ecosystem/build/data/growth/themes.json"
    },
    "links": {
     "npm": "https://www.npmjs.com/package/@haxtheweb/haxcms-elements"
@@ -352,10 +352,10 @@
   },
   "concepts": {
    "desc": "How the parts of HAX fit together: a site is a package that starts from a Kit, is assembled on a Workbench running HAXcms core, is extended by plugins that keep their settings through config entities, is drawn by web components loaded from the CDN, and goes out through Waypoints offered by Waypoint suppliers. Open it and press Play, or watch a site's journey (hax.cloud/site-journey).",
-   "always": true,
    "links": {
     "journey": "https://hax.cloud/site-journey"
-   }
+   },
+   "always": true
   },
   "flows": {
    "desc": "Three paths through HAX in order: how a page loads, how a page is added, and how a site is restructured with the outline designer. Open it and press Play.",
@@ -472,7 +472,7 @@
    "version": "26.12.0"
   },
   "ddd": {
-   "desc": "DDD (Design, Develop, Deliver), the HAX design system. It began as Keith Charlton Jr's class project and now spans 60+ elements: \"PSU-esque designs by PSU.\"",
+   "desc": "DDD (Design, Develop, Deliver), the HAX design system. It began as Keith Charlton Jr's class project and is now built into more than 150 element packages: \"PSU-esque designs by PSU.\"",
    "source": {
     "label": "WINS.md: Students built the design system",
     "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#students-built-the-design-system"
@@ -1177,14 +1177,14 @@
    "github": "michael-collins"
   },
   "fusco": {
-   "desc": "xAPI and AI integration (fall 2016); later funded Canvas AI analysis built by students through the HAX CLI.",
+   "desc": "Faculty member in IST who went from funding HAX to building it. xAPI and AI integration (fall 2016), then a grant for Canvas AI analysis built by students through the HAX CLI, and since November 2026 his own code in Waypoints, the places a HAX site can go: previews before launch, the tests a Waypoint has to pass and the choice of where a new site goes.",
    "role": "faculty",
    "links": {
     "profile": "https://github.com/djfusco"
    },
    "source": {
-    "label": "hax-lab README; WINS.md: faculty grants",
-    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#hax-lab-faculty-grants"
+    "label": "WINS.md: Dave Fusco, from funder to builder",
+    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#dave-fusco-from-funder-to-builder-2026"
    },
    "year": 2016,
    "yearNote": "Dave Fusco: xAPI and AI integration",
@@ -1197,12 +1197,6 @@
   "rmanelius": {
    "desc": "Drupal community member who first saw HAX in the HAX talk at DrupalCon Nashville 2018 and tested it informally in 2025. In 2026 he built the GeoCities Generator, the first site generator to hand its sites straight to HAXcms in the browser with Open in HAX, and his transcription skill became PRAW's audio program skills.",
    "role": "community",
-   "links": {
-    "profile": "https://github.com/rickmanelius",
-    "site": "https://geocities-generator.net/",
-    "repo": "https://github.com/rickmanelius/geocities-haxcms",
-    "issue": "https://github.com/haxtheweb/issues/issues/3405"
-   },
    "source": {
     "label": "WINS.md: Rick Manelius",
     "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#rick-manelius-from-a-drupalcon-talk-to-the-first-generator-for-hax-2026"
@@ -1213,7 +1207,13 @@
     "label": "DrupalCon Nashville 2018 session",
     "url": "https://events.drupal.org/nashville2018/sessions/webcomponents-polymer-and-hax-decoupling-authoring-drupal-and-beyond"
    },
-   "github": "rickmanelius"
+   "github": "rickmanelius",
+   "links": {
+    "profile": "https://github.com/rickmanelius",
+    "site": "https://geocities-generator.net/",
+    "repo": "https://github.com/rickmanelius/geocities-haxcms",
+    "issue": "https://github.com/haxtheweb/issues/issues/3405"
+   }
   },
   "jfrank": {
    "desc": "Funded the International Student Portfolio, so HAX grew into portfolios students can take with them.",
@@ -1238,16 +1238,70 @@
    }
   },
   "nikkimk": {
-   "desc": "The second-largest contributor to the webcomponents monorepo (1,885 commits); co-presented HAX at DrupalCon Nashville 2018.",
+   "desc": "Made 1,885 commits to webcomponents from 2018 to 2022, more than anyone but Bryan in those years, and co-presented HAX at DrupalCon Nashville 2018. 22 of the element packages Nikki started still ship, including simple-fields, the element every field in HAX's admin screens has to use. The accessible footnote Nikki asked for in 2020 merged in November 2026.",
    "role": "contributor",
    "links": {
     "profile": "https://github.com/nikkimk"
    },
    "source": {
-    "label": "webcomponents contributors",
-    "url": "https://github.com/haxtheweb/webcomponents/graphs/contributors"
+    "label": "WINS.md: Nikki Massaro",
+    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#nikki-massaro-the-code-under-every-form"
    },
    "github": "nikkimk"
+  },
+  "peter": {
+   "desc": "Works on HAX by using it and saying what's wrong: 61 issues filed from January 2023 to December 2026, all closed, half of them within five days. The week read aloud landed, Peter caught it starting over when the speed changed, and the fix merged three days later.",
+   "role": "contributor",
+   "links": {
+    "profile": "https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3APeter12G"
+   },
+   "source": {
+    "label": "WINS.md: Peter, Brendan and Deb",
+    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#peter-brendan-and-deb-shaping-hax-without-a-commit"
+   },
+   "year": 2023,
+   "yearNote": "Peter files his first HAX issue",
+   "yearSource": {
+    "label": "WINS.md: Peter, Brendan and Deb",
+    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#peter-brendan-and-deb-shaping-hax-without-a-commit"
+   },
+   "github": "Peter12G"
+  },
+  "brendan": {
+   "desc": "Works on HAX by asking for what a page needs: 8 issues from 2019 to 2026, all closed, from tracing where information comes from to the wide, narrow, wide column layout that merged in November 2026.",
+   "role": "contributor",
+   "links": {
+    "profile": "https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3Abeb5040"
+   },
+   "source": {
+    "label": "WINS.md: Peter, Brendan and Deb",
+    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#peter-brendan-and-deb-shaping-hax-without-a-commit"
+   },
+   "year": 2019,
+   "yearNote": "Brendan files his first HAX issue",
+   "yearSource": {
+    "label": "WINS.md: Peter, Brendan and Deb",
+    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#peter-brendan-and-deb-shaping-hax-without-a-commit"
+   },
+   "github": "beb5040"
+  },
+  "deb": {
+   "desc": "Works on HAX by bringing it what courses need: 11 issues from 2020 to 2025, all closed, including image maps for Art History faculty and a template for poems.",
+   "role": "contributor",
+   "links": {
+    "profile": "https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3Adeb-g"
+   },
+   "source": {
+    "label": "WINS.md: Peter, Brendan and Deb",
+    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#peter-brendan-and-deb-shaping-hax-without-a-commit"
+   },
+   "year": 2020,
+   "yearNote": "Deb files a first HAX issue",
+   "yearSource": {
+    "label": "WINS.md: Peter, Brendan and Deb",
+    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#peter-brendan-and-deb-shaping-hax-without-a-commit"
+   },
+   "github": "deb-g"
   },
   "gh_cgldevel": {
    "desc": "Chuck Lavera (@cgldevel), a contributor to webcomponents and haxcms-php.",
@@ -2295,6 +2349,136 @@
     "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#faculty-building-on-hax-michael-collins"
    }
   ],
+  "psu>haxpsu": [
+   {
+    "label": "hax.psu.edu",
+    "url": "https://hax.psu.edu"
+   }
+  ],
+  "github>open": [
+   {
+    "label": "The haxtheweb organization on GitHub",
+    "url": "https://github.com/haxtheweb"
+   }
+  ],
+  "npm>open": [
+   {
+    "label": "WINS: 289 packages",
+    "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#289-packages-about-49000-downloads-a-month"
+   }
+  ],
+  "rmanelius>browser": [
+   {
+    "label": "haxtheweb/issues #3405: Open in HAX",
+    "url": "https://github.com/haxtheweb/issues/issues/3405"
+   },
+   {
+    "label": "GeoCities Generator",
+    "url": "https://geocities-generator.net/"
+   }
+  ],
+  "rmanelius>agents": [
+   {
+    "label": "skills/audio-program-transcribe (adapted from Rick Manelius's skill)",
+    "url": "https://github.com/haxtheweb/praw/tree/main/skills/audio-program-transcribe"
+   }
+  ],
+  "rmanelius>drupalcon": [
+   {
+    "label": "DrupalCon Nashville 2018: Webcomponents, Polymer and HAX",
+    "url": "https://events.drupal.org/nashville2018/sessions/webcomponents-polymer-and-hax-decoupling-authoring-drupal-and-beyond"
+   }
+  ],
+  "mcollins>themes": [
+   {
+    "label": "Issue #2820: bold word starts for easier reading",
+    "url": "https://github.com/haxtheweb/issues/issues/2820"
+   },
+   {
+    "label": "webcomponents #1758: Ways to read",
+    "url": "https://github.com/haxtheweb/webcomponents/pull/1758"
+   }
+  ],
+  "peter>themes": [
+   {
+    "label": "Issue #3532: read aloud restarts when it is changed",
+    "url": "https://github.com/haxtheweb/issues/issues/3532"
+   },
+   {
+    "label": "webcomponents #1829: read aloud keeps its place",
+    "url": "https://github.com/haxtheweb/webcomponents/pull/1829"
+   }
+  ],
+  "peter>issues": [
+   {
+    "label": "Issues filed by Peter12G",
+    "url": "https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3APeter12G"
+   }
+  ],
+  "brendan>components": [
+   {
+    "label": "Issue #3013: a wide, narrow, wide column layout",
+    "url": "https://github.com/haxtheweb/issues/issues/3013"
+   },
+   {
+    "label": "webcomponents #1123: the 2-1-2 layout in grid-plate",
+    "url": "https://github.com/haxtheweb/webcomponents/pull/1123"
+   }
+  ],
+  "brendan>issues": [
+   {
+    "label": "Issues filed by beb5040",
+    "url": "https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3Abeb5040"
+   }
+  ],
+  "deb>components": [
+   {
+    "label": "Issue #1492: image maps for Art History",
+    "url": "https://github.com/haxtheweb/issues/issues/1492"
+   }
+  ],
+  "deb>issues": [
+   {
+    "label": "Issues filed by deb-g",
+    "url": "https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3Adeb-g"
+   }
+  ],
+  "nikkimk>components": [
+   {
+    "label": "Issue #280: accessible footnotes",
+    "url": "https://github.com/haxtheweb/issues/issues/280"
+   },
+   {
+    "label": "webcomponents #1447: a11y-footnote",
+    "url": "https://github.com/haxtheweb/webcomponents/pull/1447"
+   },
+   {
+    "label": "webcomponents contributors: nikkimk",
+    "url": "https://github.com/haxtheweb/webcomponents/graphs/contributors"
+   }
+  ],
+  "fusco>waypointspec": [
+   {
+    "label": "waypoint-schema #7: a preview endpoint",
+    "url": "https://github.com/haxtheweb/waypoint-schema/pull/7"
+   },
+   {
+    "label": "waypoint-schema #8: conformance suite for live Waypoints",
+    "url": "https://github.com/haxtheweb/waypoint-schema/pull/8"
+   }
+  ],
+  "fusco>browser": [
+   {
+    "label": "haxcms-browser #58: a Preview button before launch",
+    "url": "https://github.com/haxtheweb/haxcms-browser/pull/58"
+   }
+  ],
+  "fusco>dashboard": [
+   {
+    "label": "webcomponents #1845: where a new site goes",
+    "url": "https://github.com/haxtheweb/webcomponents/pull/1845"
+   }
+  ],
   "andrew>haxcms": [
    {
     "label": "Headless login prototype",
@@ -2365,12 +2549,6 @@
    {
     "label": "WINS: HAXcms announced at DrupalCon",
     "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#haxcms-announced-at-drupalcon"
-   }
-  ],
-  "nikkimk>components": [
-   {
-    "label": "webcomponents contributors: nikkimk",
-    "url": "https://github.com/haxtheweb/webcomponents/graphs/contributors"
    }
   ],
   "traveler>components": [
@@ -2662,28 +2840,6 @@
     "label": "WINS: First hax-camp, 40+ people",
     "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md#first-hax-camp-40-people"
    }
-  ],
-  "rmanelius>browser": [
-   {
-    "label": "haxtheweb/issues #3405: Open in HAX",
-    "url": "https://github.com/haxtheweb/issues/issues/3405"
-   },
-   {
-    "label": "GeoCities Generator",
-    "url": "https://geocities-generator.net/"
-   }
-  ],
-  "rmanelius>agents": [
-   {
-    "label": "skills/audio-program-transcribe (adapted from Rick Manelius's skill)",
-    "url": "https://github.com/haxtheweb/praw/tree/main/skills/audio-program-transcribe"
-   }
-  ],
-  "rmanelius>drupalcon": [
-   {
-    "label": "DrupalCon Nashville 2018: Webcomponents, Polymer and HAX",
-    "url": "https://events.drupal.org/nashville2018/sessions/webcomponents-polymer-and-hax-decoupling-authoring-drupal-and-beyond"
-   }
   ]
  },
  "tours": [
@@ -2841,7 +2997,17 @@
       "owen",
       "nicholas",
       "kekoa",
-      "miles"
+      "miles",
+      "nikkimk"
+     ]
+    },
+    {
+     "caption": "And people who never committed a line of code said what it needed.",
+     "nodes": [
+      "peter",
+      "brendan",
+      "deb",
+      "issues"
      ]
     },
     {
@@ -3072,7 +3238,7 @@
      ]
     },
     {
-     "caption": "The MCP (pre-release), PRAW and skills let agents work the same way.",
+     "caption": "The MCP, PRAW and skills let agents work the same way.",
      "nodes": [
       "traveler",
       "mcp",
@@ -3213,7 +3379,7 @@
      ]
     },
     {
-     "caption": "The MCP is pre-release and not enabled on HAXiam.",
+     "caption": "The MCP lets agents work with your sites. It is not enabled on HAXiam.",
      "nodes": [
       "mcp"
      ]
@@ -3516,7 +3682,7 @@
      ]
     },
     {
-     "caption": "And reaches HAXcms through the MCP (pre-release), the same OpenAPI contract people use.",
+     "caption": "And reaches HAXcms through the MCP, the same OpenAPI contract people use.",
      "nodes": [
       "mcp",
       "openapi"
@@ -3668,14 +3834,15 @@
    "message": "The Future Traveler is from the future. Planned and in-progress parts show as ghosted tiles, each tied to its issue in the unified queue.",
    "scenes": [
     {
-     "caption": "Landed from this roadmap in 2026: static export and publish-time SSR in core, one-time login links, Site Insights and one language registry.",
+     "caption": "Landed from this roadmap in 2026: static export and publish-time SSR in core, one-time login links, Site Insights, one language registry and the MCP server for agents.",
      "nodes": [
       "staticpub",
       "ssr",
       "magiclink",
       "insights",
       "languages",
-      "cli"
+      "cli",
+      "mcp"
      ]
     },
     {
@@ -3695,11 +3862,9 @@
      ]
     },
     {
-     "caption": "AI inside HAX and the MCP leave pre-release.",
+     "caption": "AI inside HAX, in progress now.",
      "nodes": [
-      "ai",
-      "mcp",
-      "agents"
+      "ai"
      ]
     },
     {
@@ -3707,8 +3872,7 @@
      "nodes": [
       "plugins",
       "haxcms",
-      "ai",
-      "mcp"
+      "ai"
      ]
     }
    ]
@@ -3863,7 +4027,7 @@
      ]
     },
     {
-     "caption": "The MCP (pre-release) reaches HAXcms through the same OpenAPI contract people use.",
+     "caption": "The MCP reaches HAXcms through the same OpenAPI contract people use.",
      "nodes": [
       "mcp",
       "openapi"
@@ -3881,13 +4045,80 @@
    ]
   },
   {
+   "id": "you-asked",
+   "label": "You asked",
+   "kind": "story",
+   "message": "What HAX does because someone said they needed it. Each step is an issue a person filed and the work that answered it.",
+   "scenes": [
+    {
+     "caption": "It starts with someone who notices, and says so in the issue queue.",
+     "nodes": [
+      "human",
+      "issues"
+     ]
+    },
+    {
+     "caption": "Nikki asked for accessible footnotes in 2020. They merged in November 2026.",
+     "nodes": [
+      "nikkimk",
+      "components"
+     ]
+    },
+    {
+     "caption": "Deb asked for image maps, because Art History faculty would use them in their courses.",
+     "nodes": [
+      "deb",
+      "components"
+     ]
+    },
+    {
+     "caption": "Brendan asked for a wide, narrow, wide layout in September 2026. It merged in November.",
+     "nodes": [
+      "brendan",
+      "components"
+     ]
+    },
+    {
+     "caption": "Michael found bold word starts helped him read and asked for them in May 2026. They merged in December, together with read aloud, a suggestion from 2022.",
+     "nodes": [
+      "mcollins",
+      "themes"
+     ]
+    },
+    {
+     "caption": "That same week Peter noticed read aloud started over when the speed changed. The fix merged three days later.",
+     "nodes": [
+      "peter",
+      "themes"
+     ]
+    },
+    {
+     "caption": "Peter has filed 61 issues, Deb 11 and Brendan 8. Every one is closed.",
+     "nodes": [
+      "peter",
+      "deb",
+      "brendan",
+      "issues"
+     ]
+    },
+    {
+     "caption": "You don't have to write code to shape HAX. Say what you need.",
+     "nodes": [
+      "human",
+      "issues",
+      "accessible"
+     ]
+    }
+   ]
+  },
+  {
    "id": "start-cloud",
    "label": "Start from hax.cloud",
    "kind": "story",
-   "message": "Five ways in from hax.cloud: the playground, the magic script, the element browser, RPG me and the desktop app.",
+   "message": "Five ways in from hax.cloud: Make, the magic script, the element browser, RPG me and the desktop app.",
    "scenes": [
     {
-     "caption": "The playground: HAXcms in a browser tab, with no install and no server.",
+     "caption": "Make: HAXcms in a browser tab, with no install and no server.",
      "nodes": [
       "browser"
      ]

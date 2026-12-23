@@ -23,7 +23,7 @@ cd my-site &amp;&amp; hax serve</template>
 <h2>Connect to a HAX site</h2>
 <ul>
   <li><strong>Site API.</strong> Every running HAXcms site describes its own API at <code>x/api/openapi.json</code>; add <code>?profile=public</code> for what anyone can read without logging in (pages, outline, search). The spec lives in <a href="https://github.com/haxtheweb/haxcms-nodejs/blob/main/src/openapi/site-spec.yaml">haxcms-nodejs</a>.</li>
-  <li><strong>MCP.</strong> <a href="https://github.com/haxtheweb/haxcms-mcp">haxcms-mcp</a> connects an AI agent to a HAX site (pre-release).</li>
+  <li><strong>MCP.</strong> <a href="https://github.com/haxtheweb/haxcms-mcp">haxcms-mcp</a> connects an AI agent to a HAX site.</li>
   <li><strong>WebMCP.</strong> HAX sites register read-only tools (search the site, read a page, see what may be remixed) for agents in the visitor's browser.</li>
   <li><strong>Files any agent can read.</strong> Every published HAX site has <code>llms.txt</code>, a markdown copy of each page, <code>site.json</code> (its outline as JSON Outline Schema), a sitemap and feeds. Portable by design: the files are the site.</li>
 </ul>

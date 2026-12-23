@@ -61,6 +61,26 @@ Only list wins that have happened. Proposals and pilots in progress stay out unt
 - Why it matters: non-technical authors produce accessible, creative work (pillars 5 and 2).
 - Source: [Open Community Pedagogy](https://btopro.com/work/open-community-pedagogy)
 
+### You asked, it reads aloud (2022–2026)
+- Who: readers of every HAXcms site, and the people who asked: **Michael Collins**, **Peter** and @mayormaier.
+- Before → after: reading a page aloud was suggested in 2022. In May 2026 Michael found that bolding the start of each word let him read faster without going back over a paragraph, and asked for it. Both merged in December 2026 as **Ways to read**, in the menu where readers already set text size. That same week Peter reported that changing the speed started the reading over. The fix merged three days later.
+- Why it matters: accessibility that came from people saying what helps them read, and it reached authors' existing pages without anyone editing them (Accessible, Sustainable; pillar 5).
+- Permission: Michael is already featured here; Peter agreed to be named, through Bryan, in December 2026.
+- Source: [haxtheweb/issues#1042](https://github.com/haxtheweb/issues/issues/1042), [haxtheweb/issues#2820](https://github.com/haxtheweb/issues/issues/2820), [webcomponents#1758](https://github.com/haxtheweb/webcomponents/pull/1758), [haxtheweb/issues#3532](https://github.com/haxtheweb/issues/issues/3532), [webcomponents#1829](https://github.com/haxtheweb/webcomponents/pull/1829)
+
+### Peter, Brendan and Deb: shaping HAX without a commit
+- Who: **Peter**, **Brendan** and **Deb**, who work on the project by using it and filing what it needs.
+- Before → after: 80 issues between them from 2019 to 2026 (Peter 61, Deb 11, Brendan 8), and every one is closed. Half of Peter's were closed within five days. Brendan asked for a wide, narrow, wide column layout in September 2026 and it merged in November. Deb asked for image maps because Art History faculty would use them in their courses.
+- Why it matters: you don't have to write code to shape HAX. The people closest to the courses decide what gets better next (pillars 5 and 6; Sustainable).
+- Permission: named at Bryan's direction, December 2026; Peter confirmed through him.
+- Source: issues filed by [Peter](https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3APeter12G), [Brendan](https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3Abeb5040) and [Deb](https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3Adeb-g); [webcomponents#1123](https://github.com/haxtheweb/webcomponents/pull/1123), [haxtheweb/issues#1492](https://github.com/haxtheweb/issues/issues/1492)
+
+### Nikki Massaro: the code under every form
+- Who: **Nikki Massaro**, who co-presented HAX at DrupalCon Nashville in 2018.
+- Before → after: 1,885 commits to webcomponents from 2018 to 2022. 22 of the element packages Nikki started still ship, among them the rich text editor, accessible tabs and `simple-fields`, which is now the required element for every field in HAX's admin screens. In 2020 Nikki asked for accessible footnotes; `a11y-footnote` merged in November 2026.
+- Why it matters: good foundations keep paying off after the person who laid them moves on (Accessible, Sustainable; pillar 7).
+- Source: [webcomponents contributors](https://github.com/haxtheweb/webcomponents/graphs/contributors), [`simple-fields`](https://github.com/haxtheweb/webcomponents/tree/master/elements/simple-fields), [haxtheweb/issues#280](https://github.com/haxtheweb/issues/issues/280), [webcomponents#1447](https://github.com/haxtheweb/webcomponents/pull/1447)
+
 ### From HAX Lab to industry
 - Who: former HAX Lab students and HAX contributors.
 - Before → after: they now work at **Red Hat, Adobe, IBM, Ford and PennDOT**, using web component skills in their daily work. Two in their own words: Jimmy Kane is now an iOS engineer at Ford Motor Credit and says the mobile-first constraints from HAX Lab still apply in Swift. Winston White interned at Comcast and NASA before an IBM site reliability role and calls HAX "one of the single most impactful things for my career."
@@ -115,6 +135,12 @@ Only list wins that have happened. Proposals and pilots in progress stay out unt
 - Why it matters: faculty fund real student work that solves their own problems, and HAX gains capability (pillars 4, 6 and 8). Grant sizes are deliberately left out: it isn't a competition, and this work doesn't need much money.
 - Source: [SIIP talk, Apereo microconference, May 2026](https://www.youtube.com/watch?v=TNF0uzYi9Kk), [FOSSY25](https://btopro.com/work/fossy25)
 
+### Dave Fusco: from funder to builder (2026)
+- Who: **Dr. David Fusco**, faculty in IST.
+- Before → after: from funding student work on HAX (above) to writing it. Since November 2026 his pull requests have added previews before launch, tests that check a live Waypoint (a place a HAX site can go) and the choice of where a new site goes when it is made.
+- Why it matters: faculty become contributors, not just funders (Extensible, Sustainable; pillar 6).
+- Source: [waypoint-schema#7](https://github.com/haxtheweb/waypoint-schema/pull/7), [waypoint-schema#8](https://github.com/haxtheweb/waypoint-schema/pull/8), [haxcms-browser#58](https://github.com/haxtheweb/haxcms-browser/pull/58), [webcomponents#1845](https://github.com/haxtheweb/webcomponents/pull/1845)
+
 ## Doing more with less
 
 ### One maintainer, more rockets (SIIP)
@@ -168,9 +194,9 @@ In the talks, yellow marks events (courses, collaborations, HAX Camps, adoptions
 
 ### Every site since 2020 still works
 - Who: everyone who has ever published with HAX.
-- Before → after: because HAX saves HTML and ships the tag definitions separately, every site made since about 2020 still works; it just looks better and is easier to edit, because the definitions were upgraded underneath it. The 2018 save button and today's are the same asset. Fixes travel the same way: a release improved `simple-cta`'s accessibility on every existing site without a developer or content author going to any site to change its HTML.
+- Before → after: because HAX saves HTML and ships the tag definitions separately, every site made since about 2020 still works; it just looks better and is easier to edit, because the definitions were upgraded underneath it. The 2018 save button and today's are the same asset. Fixes travel the same way: a release improved `simple-cta`'s accessibility on every existing site without a developer or content author going to any site to change its HTML. Since November 2026 this is tested, not just observed: one site per year from 2021 to 2026, each made by the HAX code as it stood that January, is upgraded to the latest code every week and on every release, then edited the way an author would.
 - Why it matters: content outlives the tool's redesigns (Sustainable, Platform agnostic).
-- Source: [Nothing is intentional, until it is, Mar 2026](https://www.youtube.com/watch?v=wkdW2EjkwZ4), [The case for HAX: Sustainable web development](https://oer.hax.psu.edu/bto108/sites/web-ubiquity/sustainable-web-development)
+- Source: [Nothing is intentional, until it is, Mar 2026](https://www.youtube.com/watch?v=wkdW2EjkwZ4), [The case for HAX: Sustainable web development](https://oer.hax.psu.edu/bto108/sites/web-ubiquity/sustainable-web-development), [old-site compatibility check](https://github.com/haxtheweb/create/tree/main/test/old-sites)
 
 ### 289 packages, about 49,000 downloads a month
 - Who: developers and sites pulling HAX web components from npm.

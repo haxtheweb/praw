@@ -121,13 +121,21 @@ once the site is made.
 
 - **Order them so a plugin comes after what it needs**, and name what it needs too. HAX never
   adds one the Kit didn't name.
-- **Only plugins that HAX already has can turn on.** A Kit never installs code. So far Make ships
-  only its site importers and its own notifications, not comments, polls or anything else a site
-  would use, so a Kit's plugins don't turn on there yet. Check
-  [the current list](https://github.com/haxtheweb/haxcms-browser/blob/main/src/runtime/plugins.cjs)
-  before you promise one. A HAXcms server has the optional plugins.
-- **The site has to work without them.** Any plugin that can't turn on is listed with the reason
-  after the site opens, and the site is kept. Don't build a page that is empty when its plugin
+- **Only plugins that HAX already has can turn on.** A Kit never installs code. Make ships the
+  optional plugins that can do something in a browser, such as comments, polls, feedback, feeds
+  and media sources
+  ([the list](https://github.com/haxtheweb/haxcms-browser/blob/main/src/runtime/plugins.cjs)).
+  Newer ones arrive with each HAX release.
+- **Some are limited in Make.** Comments, polls and feedback can be set up there, but nobody else
+  can reach a site in someone's browser, so they collect nothing until the site is on a HAXcms
+  server. One that can't run in a browser at all (rsync deploy) is shown off, with the reason.
+  The prompt says both before the person agrees.
+- **Turning on in Make doesn't carry to every place a site goes.** The site keeps a list of its
+  plugins. A HAXcms that serves just that site reads it; one that serves many sites doesn't, so
+  its owner turns them on again there. A static host (GitHub Pages, Surge) has no backend to
+  collect with.
+- **The site has to work without them.** Any plugin that can't turn on is shown with the reason,
+  and the site is made without it. Don't build a page that is empty when its plugin
   is off, and don't tell people a feature is there until they have the site.
 
 A Kit someone installs into HAXcms instead of opening from your site names its plugins in the

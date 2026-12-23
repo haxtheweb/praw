@@ -1598,7 +1598,7 @@
    }
   },
   "andrew": {
-   "desc": "HAX Camp 2022 planning; JWT policy review and a headless login prototype (2023).",
+   "desc": "Suggested in September 2022 that HAX read pages aloud; it merged in December 2026, four years later. Also helped plan HAX Camp 2022, reviewed JWT policy and prototyped headless login (2023).",
    "role": "student",
    "links": {
     "profile": "https://www.linkedin.com/in/maier-andrew/"
@@ -1608,7 +1608,7 @@
     "url": "https://github.com/haxtheweb/lab"
    },
    "year": 2022,
-   "yearNote": "HAX Camp 2022 planning; JWT policy review and a headless login prototype (2023).",
+   "yearNote": "Suggested in September 2022 that HAX read pages aloud; it merged in December 2026, four years later. Also helped plan HAX Camp 2022, reviewed JWT policy and prototyped headless login (2023).",
    "yearSource": {
     "label": "hax-lab README",
     "url": "https://github.com/haxtheweb/lab"
@@ -2393,6 +2393,16 @@
    {
     "label": "Issue #2820: bold word starts for easier reading",
     "url": "https://github.com/haxtheweb/issues/issues/2820"
+   },
+   {
+    "label": "webcomponents #1758: Ways to read",
+    "url": "https://github.com/haxtheweb/webcomponents/pull/1758"
+   }
+  ],
+  "andrew>themes": [
+   {
+    "label": "Issue #1042: a button that reads the page aloud",
+    "url": "https://github.com/haxtheweb/issues/issues/1042"
    },
    {
     "label": "webcomponents #1758: Ways to read",
@@ -4079,7 +4089,14 @@
      ]
     },
     {
-     "caption": "Michael found bold word starts helped him read and asked for them in May 2026. They merged in December, together with read aloud, a suggestion from 2022.",
+     "caption": "Andrew, a student, suggested in 2022 that HAX read pages aloud. It merged in December 2026.",
+     "nodes": [
+      "andrew",
+      "themes"
+     ]
+    },
+    {
+     "caption": "Michael found bold word starts helped him read and asked for them in May 2026. They merged together with read aloud.",
      "nodes": [
       "mcollins",
       "themes"

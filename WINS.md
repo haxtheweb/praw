@@ -62,17 +62,17 @@ Only list wins that have happened. Proposals and pilots in progress stay out unt
 - Source: [Open Community Pedagogy](https://btopro.com/work/open-community-pedagogy)
 
 ### You asked, it reads aloud (2022–2026)
-- Who: readers of every HAXcms site, and the people who asked: **Michael Collins**, **Peter** and @mayormaier.
-- Before → after: reading a page aloud was suggested in 2022. In May 2026 Michael found that bolding the start of each word let him read faster without going back over a paragraph, and asked for it. Both merged in December 2026 as **Ways to read**, in the menu where readers already set text size. That same week Peter reported that changing the speed started the reading over. The fix merged three days later.
+- Who: readers of every HAXcms site, and the people who asked: **Andrew Maier**, **Michael Collins** and **Peter**.
+- Before → after: Andrew, a student who worked on HAX, suggested in September 2022 that it read pages aloud. In May 2026 Michael found that bolding the start of each word let him read faster without going back over a paragraph, and asked for it. Both merged in December 2026 as **Ways to read**, in the menu where readers already set text size. That same week Peter reported that changing the speed started the reading over. The fix merged three days later.
 - Why it matters: accessibility that came from people saying what helps them read, and it reached authors' existing pages without anyone editing them (Accessible, Sustainable; pillar 5).
-- Permission: Michael is already featured here; Peter agreed to be named, through Bryan, in December 2026.
+- Permission: Michael and Andrew are already featured in PRAW; Peter agreed to be named, through Bryan, in December 2026.
 - Source: [haxtheweb/issues#1042](https://github.com/haxtheweb/issues/issues/1042), [haxtheweb/issues#2820](https://github.com/haxtheweb/issues/issues/2820), [webcomponents#1758](https://github.com/haxtheweb/webcomponents/pull/1758), [haxtheweb/issues#3532](https://github.com/haxtheweb/issues/issues/3532), [webcomponents#1829](https://github.com/haxtheweb/webcomponents/pull/1829)
 
 ### Peter, Brendan and Deb: shaping HAX without a commit
 - Who: **Peter**, **Brendan** and **Deb**, who work on the project by using it and filing what it needs.
 - Before → after: 80 issues between them from 2019 to 2026 (Peter 61, Deb 11, Brendan 8), and every one is closed. Half of Peter's were closed within five days. Brendan asked for a wide, narrow, wide column layout in September 2026 and it merged in November. Deb asked for image maps because Art History faculty would use them in their courses.
 - Why it matters: you don't have to write code to shape HAX. The people closest to the courses decide what gets better next (pillars 5 and 6; Sustainable).
-- Permission: named at Bryan's direction, December 2026; Peter confirmed through him.
+- Permission: all three agreed to be named by first name, through Bryan, in December 2026.
 - Source: issues filed by [Peter](https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3APeter12G), [Brendan](https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3Abeb5040) and [Deb](https://github.com/haxtheweb/issues/issues?q=is%3Aissue+author%3Adeb-g); [webcomponents#1123](https://github.com/haxtheweb/webcomponents/pull/1123), [haxtheweb/issues#1492](https://github.com/haxtheweb/issues/issues/1492)
 
 ### Nikki Massaro: the code under every form

@@ -21,6 +21,13 @@
       "expected_output": "Explains that haxcms-nodejs and haxcms-php take the same zip at POST /system/api/v1/site/import/haxcms for a logged-in user, but only when the operator turns site zip import on (security.siteZipImport: true or HAXCMS_SITE_ZIP_IMPORT=true), because a zip can carry the site's own JavaScript; browser.hax.cloud has it on because it serves only the person in their own tab. Does not tell people to turn it on for a shared server without that trade-off, and still recommends checking the site with hax-site-check.js first.",
       "baseline_behavior": "Without the skill, agents tell people to point the button at any HAXcms server or to enable the setting without mentioning that the zip can carry code that runs for every visitor and editor.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Our generator makes club websites and we want every one to start with comments turned on. How do we do that with Open in HAX?",
+      "expected_output": "Publishes a kit-schema supplier definition at /.well-known/kit-supplier.json on the generator's own origin with capabilities.plugins.available true and the plugin ids in that Kit's includes.plugins, and adds kit: { supplier, id } to the offer. Explains that the person sees them as checkboxes that start checked and can uncheck them, that a Kit never installs code so only plugins that HAX has can turn on (and to check what Make ships), that plugins it depends on must be named too and come first, and that the site is kept and must still work when one can't be turned on.",
+      "baseline_behavior": "Without the skill, agents put plugin settings or plugin code in the zip, call the plugin API from the generator's page, or promise that comments will always be on.",
+      "files": []
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 name: hax-site-generator
 description: "Build a site generator service (a wizard, converter or themed starter like the GeoCities Generator) that makes a real HAXcms site in the browser and opens it straight in browser.hax.cloud with the Open in HAX handoff, no download. Use when asked to make a generator, wizard or 'click to make a site' service for HAX, to add an Open in HAX button, or to hand a site to HAX from another website."
-version: 1.0.0
+version: 1.1.0
 license: Apache-2.0
 metadata:
   author: haxtheweb
@@ -90,6 +90,50 @@ another platform's export into HAX (use `hax-importer-dev`), or building a theme
 3. **Keep the download too.** People without a browser that can run HAX, or who want the files,
    still need it.
 
+### Ask HAX to turn on plugins
+
+A site can start with HAXcms plugins on, such as comments or a poll. The generator doesn't turn
+them on itself, and nothing in the zip does. It says which ones its Kit uses, and the person
+agrees in the Open in HAX prompt.
+
+1. **Publish a supplier definition** at `/.well-known/kit-supplier.json` on the generator's own
+   origin ([kit-schema](https://github.com/haxtheweb/kit-schema)). Two places have to agree, or
+   HAX offers no plugins:
+
+   ```json
+   {
+     "capabilities": { "plugins": { "available": true } },
+     "kits": [
+       { "id": "club", "includes": { "plugins": ["comments", "quick-poll"] } }
+     ]
+   }
+   ```
+
+   Those are only the parts about plugins. Start from
+   [a full example](https://github.com/haxtheweb/kit-schema/blob/main/examples/suppliers/example-campus-kits.json)
+   and check yours against the schema.
+2. **Name the Kit in the offer:** `kit: { supplier: location.origin +
+   "/.well-known/kit-supplier.json", id: "club" }` with `openInHax`, or `kit-supplier` and
+   `kit-id` on the element.
+
+Then Make shows each plugin as a checkbox that starts checked, and turns on the ones left checked
+once the site is made.
+
+- **Order them so a plugin comes after what it needs**, and name what it needs too. HAX never
+  adds one the Kit didn't name.
+- **Only plugins that HAX already has can turn on.** A Kit never installs code. So far Make ships
+  only its site importers and its own notifications, not comments, polls or anything else a site
+  would use, so a Kit's plugins don't turn on there yet. Check
+  [the current list](https://github.com/haxtheweb/haxcms-browser/blob/main/src/runtime/plugins.cjs)
+  before you promise one. A HAXcms server has the optional plugins.
+- **The site has to work without them.** Any plugin that can't turn on is listed with the reason
+  after the site opens, and the site is kept. Don't build a page that is empty when its plugin
+  is off, and don't tell people a feature is there until they have the site.
+
+A Kit someone installs into HAXcms instead of opening from your site names its plugins in the
+skeleton, as `site.plugins`. The dashboard offers them as the same checkboxes; `hax site` takes
+`--kit-plugins`, and haxcms-mcp's `create_site_from_skeleton` takes `plugins`.
+
 ### The protocol, for anyone writing their own sender
 
 Every message is `{ protocol: "hax-handoff", version: 1, type, ... }`:
@@ -151,7 +195,9 @@ Rules HAX keeps, so you don't need to:
 6. **Test against a real HAX.** Open browser.hax.cloud, or run haxcms-browser locally
    (`npm start` in https://github.com/haxtheweb/haxcms-browser) and set `target` on the element
    to it. Allow, decline, a broken zip, and a site with a custom theme should each come back with
-   the right result. For the receiving side's own tests, see `test/handoff.test.mjs` there.
+   the right result. If your Kit names plugins, also uncheck one, and name one Make doesn't have:
+   the site should open either way. For the receiving side's own tests, see
+   `test/handoff.test.mjs` there.
 7. **Check accessibility.** The generator's own form and button must meet WCAG 2.2 AA (labels,
    focus, contrast). Run `hax-a11y-audit` on a generated site too.
 8. **Check editing on a phone.** People open generated sites in browser.hax.cloud from their

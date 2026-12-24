@@ -111,6 +111,13 @@ def portal_home(w, nid):
 # ---------- the outline ----------
 items, page_of = [], {}  # page_of[(web, tile)] = item id; page_of[("web", w)] = item id
 SITE_DESCRIPTION = "The HAX ecosystem: every part, the people behind it, and how it all connects."
+# the site's keywords: its main subjects, written to <meta name="keywords"> and the home page's JSON-LD
+# (WebSite keywords, Organization knowsAbout) by the HAXcms backend. At most 12, plain text.
+SITE_KEYWORDS = ["PRAW", "HAX ecosystem", "HAXTheWeb", "HAX developers", "HAXcms", "accessible web components",
+                 "HAX documentation", "open web publishing"]
+# the MCP servers hax.cloud lists for agents: each gets a server card under .well-known/mcp/, an entry in
+# .well-known/ard.json and a line in llms.txt
+SITE_MCP_SERVERS = ["https://mcp.hax.cloud/mcp"]
 def web_name(w): return WEBS[w]["data"].get("meta", {}).get("name") or ("Ecosystem web" if w == "main" else w)
 def web_parent(w):
     p = WEBS[w]["data"].get("meta", {}).get("parent")
@@ -370,6 +377,9 @@ site = {"id": str(uuid.uuid5(NS, "hax.cloud")), "title": "hax.cloud", "author": 
         "license": "by-sa",
         "metadata": {"author": {"name": "HAXTheWeb", "socialLink": "https://github.com/haxtheweb"},
                      "site": {"name": "hax-cloud", "domain": "https://hax.cloud", "lang": "en", "created": int(time.time()), "updated": int(time.time()),
+                              # the site's SEO settings (haxtheweb/issues#3550): what hax.cloud is about, for search
+                              # engines and agents, and the MCP server it lists for agents (the public HAX one)
+                              "keywords": SITE_KEYWORDS, "mcp": SITE_MCP_SERVERS,
                               "settings": {"pathauto": False, "publishPagesOn": True, "sw": False, "lang": "en"}},
                      "theme": THEME,
                      "build": {"structure": "ecosystem-web", "type": "praw"}, "node": {"fields": {}}},

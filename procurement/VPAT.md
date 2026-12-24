@@ -15,7 +15,7 @@ There are two reports:
 
 The HAX CLI ([create](https://github.com/haxtheweb/create)) is not a web interface and has its own statement; it is out of scope here. Site exports other than HTML (PDF, DOCX, EPUB) are not web content and are also out of scope.
 
-Every remark below comes from the repos' accessibility statements and the audits behind them: [#3376](https://github.com/haxtheweb/issues/issues/3376), [#3432](https://github.com/haxtheweb/issues/issues/3432), [#3522](https://github.com/haxtheweb/issues/issues/3522) and [webcomponents#1844](https://github.com/haxtheweb/webcomponents/pull/1844). Of the 112 rows, five in Report 2 are Partially Supports, each with the pull request that fixes it: 2.1.1, 2.4.3, 1.4.10, 2.4.6 and 4.1.3. They were found on 23 and 24 December 2026, testing the released version by screen reader ([#3562](https://github.com/haxtheweb/issues/issues/3562)), by keyboard and at phone width. The rest are Supports or Not Applicable.
+Every remark below comes from the repos' accessibility statements and the audits behind them: [#3376](https://github.com/haxtheweb/issues/issues/3376), [#3432](https://github.com/haxtheweb/issues/issues/3432), [#3522](https://github.com/haxtheweb/issues/issues/3522) and [webcomponents#1844](https://github.com/haxtheweb/webcomponents/pull/1844). Of the 112 rows, six in Report 2 are Partially Supports, each with the pull request that fixes it: 2.1.1, 2.4.3, 4.1.2, 1.4.10, 2.4.6 and 4.1.3. They were found on 23 and 24 December 2026, testing the released version by screen reader ([#3562](https://github.com/haxtheweb/issues/issues/3562)), by keyboard and at phone width. The rest are Supports or Not Applicable.
 
 **Regenerating each release.** Re-run the gates named under Evaluation methods, update the version and date, and change only the rows whose evidence moved. Known exceptions come from the shrink-only baselines and each statement's Known Limitations.
 
@@ -168,7 +168,7 @@ Every remark below comes from the repos' accessibility statements and the audits
 | 3.3.2 Labels or Instructions | Supports | Quiz fields are labelled; the matching-question select was fixed (#3376). |
 | 3.3.7 Redundant Entry | Not Applicable | Published sites have no multi-step process asking for the same information. |
 | 4.1.1 Parsing | Supports | Obsolete in WCAG 2.2 and treated as supported, per the VPAT 2.5 guidance. |
-| 4.1.2 Name, Role, Value | Supports | All blocks pass axe in light and dark, blocking. Roles, names and states reviewed in the browser's accessibility tree. Not yet tested with NVDA, JAWS, VoiceOver or TalkBack. |
+| 4.1.2 Name, Role, Value | Partially Supports | Known defect in 26.12.0 to 26.12.2: the image zoom viewer takes focus but has no role or name, and menu, Previous and Next links are read out as both a button and a link. The fix is for the next release ([webcomponents#1934](https://github.com/haxtheweb/webcomponents/pull/1934)). Otherwise all blocks pass axe in light and dark, blocking. Roles, names and states reviewed in the browser's accessibility tree. Not yet tested with NVDA, JAWS, VoiceOver or TalkBack. |
 
 ### Published output: WCAG 2.x Level AA
 

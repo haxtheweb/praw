@@ -24,6 +24,8 @@ import json
 import os
 import sys
 
+from hax_settings import align
+
 
 # --- loanword keys for flat mode -------------------------------------------
 
@@ -224,6 +226,7 @@ def validate_hax(element_dir, namespace, files):
         except Exception as e:
             parse_errors.append((code, str(e)))
             continue
+        d = align(base, d)
         g_left = []
         b_left = []
         for dotted, en_val in paths:

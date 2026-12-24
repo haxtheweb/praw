@@ -31,11 +31,14 @@ Example:
   python3 extract_and_stub.py elements/wikipedia-query
 """
 import argparse
+import copy
 import glob
 import json
 import os
 import re
 import sys
+
+from hax_settings import add_names, align
 
 
 # --- shared helpers ---------------------------------------------------------
@@ -350,11 +353,11 @@ def run_hax(element_dir, namespace, base_path, languages):
             except Exception as e:
                 print(f"error: {path} is not valid JSON ({e}); left untouched", file=sys.stderr)
                 continue
-            merged = deep_merge_fill(skeleton, existing)
-            write_json(path, merged)
+            merged = deep_merge_fill(skeleton, align(base, existing))
+            write_json(path, add_names(base, merged))
             filled += 1
         else:
-            write_json(path, skeleton)
+            write_json(path, add_names(base, copy.deepcopy(skeleton)))
             created += 1
     print(f"[hax] created {created}, merge-filled {filled} (total {created + filled})")
     return namespace

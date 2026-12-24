@@ -16,6 +16,8 @@ Supports two i18n patterns (auto-detected by namespace):
   flat paths into a sparse nested object, then deep-merges over the existing
   locale file and the English skeleton (from lib/<tag>.haxProperties.json):
   map values win, then existing translated values, then English placeholder.
+  Indices are positions in the schema; existing entries are matched to it by
+  property, attribute or slot.
 
 This lets the orchestrator produce all ~100 translations in a single response
 and apply them with one script run -- no child agents.
@@ -30,6 +32,8 @@ import glob
 import json
 import os
 import sys
+
+from hax_settings import add_names, align
 
 
 # --- path helpers (dotted notation with array indices) ---------------------
@@ -324,9 +328,12 @@ def apply_hax(element_dir, locales_dir, namespace, translations):
                 print(f"error: {path} is not valid JSON ({e}); left untouched", file=sys.stderr)
                 skipped += 1
                 continue
+        # settings can sit in another order than the schema's; map indices are
+        # the schema's, so put them in that order first
+        existing = align(base, existing)
         # priority: map > existing > skeleton(English)
         merged = deep_merge_override(deep_merge_override(skeleton, existing), materialize(vals))
-        write_json(path, merged)
+        write_json(path, add_names(base, merged))
         written += 1
         gaps = [p for p, _ in paths if p not in vals and p not in _existing_paths(existing)]
         if gaps:

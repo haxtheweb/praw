@@ -283,7 +283,7 @@ Level AAA criteria were not evaluated (Not Evaluated).
 | 3.3.2 Labels or Instructions | Supports | Quiz fields are labelled; the matching-question select was fixed (#3376). |
 | 3.3.7 Redundant Entry | Not Applicable | Published sites have no multi-step process asking for the same information. |
 | 4.1.1 Parsing | Supports | Obsolete in WCAG 2.2 and treated as supported, per the VPAT 2.5 guidance. |
-| 4.1.2 Name, Role, Value | Supports | All blocks pass axe in light and dark, blocking. Roles, names and states reviewed in the browser's accessibility tree. Not yet tested with NVDA, JAWS, VoiceOver or TalkBack. |
+| 4.1.2 Name, Role, Value | Partially Supports | Known defect in 26.12.0 to 26.12.2: the image zoom viewer takes focus but has no role or name, and menu, Previous and Next links are read out as both a button and a link. The fix is for the next release ([webcomponents#1934](https://github.com/haxtheweb/webcomponents/pull/1934)). Otherwise all blocks pass axe in light and dark, blocking. Roles, names and states reviewed in the browser's accessibility tree. Not yet tested with NVDA, JAWS, VoiceOver or TalkBack. |
 
 ### Published output, Table 2: WCAG 2.x Level AA
 
@@ -320,7 +320,7 @@ Level AAA criteria were not evaluated (Not Evaluated).
 
 | Criteria | Conformance Level | Remarks and explanations |
 | --- | --- | --- |
-| 302.1 Without Vision | Partially Supports | Everything but copying a link to a heading (2.1.1: Partially Supports) is reachable by keyboard, and named for assistive technology (1.1.1, 1.3.1, 4.1.2: Supports). Orca with Chrome has been used on five tasks; NVDA, JAWS, VoiceOver and TalkBack have not been used yet. Beyond those tasks the WCAG rows rest on automated checks (axe, scripted criteria checks), keyboard walks and accessibility tree reviews, so use without vision is not yet verified. |
+| 302.1 Without Vision | Partially Supports | Everything but copying a link to a heading (2.1.1: Partially Supports) is reachable by keyboard, and everything but the image zoom viewer (4.1.2: Partially Supports) is named for assistive technology (1.1.1, 1.3.1: Supports). Orca with Chrome has been used on five tasks; NVDA, JAWS, VoiceOver and TalkBack have not been used yet. Beyond those tasks the WCAG rows rest on automated checks (axe, scripted criteria checks), keyboard walks and accessibility tree reviews, so use without vision is not yet verified. |
 | 302.2 With Limited Vision | Partially Supports | Some pages can scroll sideways at 320px in 26.12.0 to 26.12.2 (1.4.10: Partially Supports). Otherwise text resizes to 200% and reflows at 320px without loss; contrast meets 4.5:1 and 3:1 in light and dark; forced colors (Windows High Contrast) are checked on every pull request (1.4.3, 1.4.4, 1.4.10, 1.4.11). |
 | 302.3 Without Perception of Color | Supports | Color is never the only way information is shown; correct and incorrect use label, icon and pattern as well as color (1.4.1). |
 | 302.4 Without Hearing | Supports | video-player and audio-player take caption tracks (WebVTT) and transcripts; authors supply them, and the Accessibility report flags media without them. |
@@ -359,7 +359,7 @@ Not Applicable. HAX is software delivered as web content; it includes no hardwar
 
 | Criteria | Conformance Level | Remarks and explanations |
 | --- | --- | --- |
-| 4.2.1 Usage without vision | Partially Supports | Everything but copying a link to a heading (2.1.1: Partially Supports) is reachable by keyboard, and named for assistive technology (1.1.1, 1.3.1, 4.1.2: Supports). Orca with Chrome has been used on five tasks; NVDA, JAWS, VoiceOver and TalkBack have not been used yet. Beyond those tasks the WCAG rows rest on automated checks (axe, scripted criteria checks), keyboard walks and accessibility tree reviews, so use without vision is not yet verified. |
+| 4.2.1 Usage without vision | Partially Supports | Everything but copying a link to a heading (2.1.1: Partially Supports) is reachable by keyboard, and everything but the image zoom viewer (4.1.2: Partially Supports) is named for assistive technology (1.1.1, 1.3.1: Supports). Orca with Chrome has been used on five tasks; NVDA, JAWS, VoiceOver and TalkBack have not been used yet. Beyond those tasks the WCAG rows rest on automated checks (axe, scripted criteria checks), keyboard walks and accessibility tree reviews, so use without vision is not yet verified. |
 | 4.2.2 Usage with limited vision | Partially Supports | Some pages can scroll sideways at 320px in 26.12.0 to 26.12.2 (1.4.10: Partially Supports). Otherwise text resizes to 200% and reflows at 320px without loss; contrast meets 4.5:1 and 3:1 in light and dark; forced colors (Windows High Contrast) are checked on every pull request (1.4.3, 1.4.4, 1.4.10, 1.4.11). |
 | 4.2.3 Usage without perception of colour | Supports | Color is never the only way information is shown; correct and incorrect use label, icon and pattern as well as color (1.4.1). |
 | 4.2.4 Usage without hearing | Supports | video-player and audio-player take caption tracks (WebVTT) and transcripts; authors supply them, and the Accessibility report flags media without them. |

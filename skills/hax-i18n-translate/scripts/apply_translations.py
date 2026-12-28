@@ -12,7 +12,8 @@ Supports two i18n patterns (auto-detected by namespace):
 - haxProperties: namespace ends with ".haxProperties". Map is
   { "<lang>": { "<dotted.path>": "<translation>" } } using dotted notation
   with array indices, e.g. "gizmo.title", "settings.configure[0].title",
-  "settings.configure[2].options.en". The applier materializes each code's
+  "settings.configure[2].options.en", or for a repeating item's own fields
+  "settings.configure[3].properties[0].title". The applier materializes each code's
   flat paths into a sparse nested object, then deep-merges over the existing
   locale file and the English skeleton (from lib/<tag>.haxProperties.json):
   map values win, then existing translated values, then English placeholder.
@@ -28,12 +29,13 @@ Usage:
 Exit 0 if all map codes written, else 1.
 """
 import argparse
+import copy
 import glob
 import json
 import os
 import sys
 
-from hax_settings import add_names, align
+from hax_settings import add_names, align, build_skeleton, collect_paths
 
 
 # --- path helpers (dotted notation with array indices) ---------------------
@@ -100,7 +102,12 @@ def materialize(path_map):
 
 
 def deep_merge_override(target, source):
-    """source wins at leaves; merge source into target (returns new structure)."""
+    """source wins at leaves; merge source into target (returns new structure).
+
+    None in source is a list position the map has nothing for, so target stays.
+    """
+    if source is None:
+        return target
     if isinstance(target, dict) and isinstance(source, dict):
         result = dict(target)
         for k, sv in source.items():
@@ -115,70 +122,9 @@ def deep_merge_override(target, source):
             if i < len(result):
                 result[i] = deep_merge_override(result[i], sv)
             else:
-                result.append(sv)
+                result.append({} if sv is None else sv)
         return result
     return source
-
-
-# --- haxProperties skeleton -------------------------------------------------
-
-SETTINGS_GROUPS = ("configure", "advanced", "developer")
-GIZMO_FIELDS = ("title", "description")
-
-
-def build_skeleton(base):
-    result = {}
-    gizmo = base.get("gizmo")
-    if isinstance(gizmo, dict):
-        g = {}
-        for f in GIZMO_FIELDS:
-            v = gizmo.get(f)
-            if isinstance(v, str):
-                g[f] = v
-        if g:
-            result["gizmo"] = g
-    settings = base.get("settings")
-    if isinstance(settings, dict):
-        s = {}
-        for group in SETTINGS_GROUPS:
-            arr = settings.get(group)
-            if isinstance(arr, list):
-                out = []
-                for entry in arr:
-                    e = {}
-                    if isinstance(entry, dict):
-                        for f in GIZMO_FIELDS:
-                            v = entry.get(f)
-                            if isinstance(v, str):
-                                e[f] = v
-                        opts = entry.get("options")
-                        if isinstance(opts, dict):
-                            o = {}
-                            for k, v in opts.items():
-                                if isinstance(v, str):
-                                    o[k] = v
-                            if o:
-                                e["options"] = o
-                    out.append(e)
-                while out and not out[-1]:
-                    out.pop()
-                if out:
-                    s[group] = out
-        if s:
-            result["settings"] = s
-    return result
-
-
-def collect_paths(obj, prefix=""):
-    if isinstance(obj, dict):
-        for k, v in obj.items():
-            p = f"{prefix}.{k}" if prefix else k
-            yield from collect_paths(v, p)
-    elif isinstance(obj, list):
-        for i, v in enumerate(obj):
-            yield from collect_paths(v, f"{prefix}[{i}]")
-    elif isinstance(obj, str):
-        yield prefix, obj
 
 
 def find_base_schema(element_dir, namespace):
@@ -332,7 +278,7 @@ def apply_hax(element_dir, locales_dir, namespace, translations):
         # the schema's, so put them in that order first
         existing = align(base, existing)
         # priority: map > existing > skeleton(English)
-        merged = deep_merge_override(deep_merge_override(skeleton, existing), materialize(vals))
+        merged = deep_merge_override(deep_merge_override(copy.deepcopy(skeleton), existing), materialize(vals))
         write_json(path, add_names(base, merged))
         written += 1
         gaps = [p for p, _ in paths if p not in vals and p not in _existing_paths(existing)]

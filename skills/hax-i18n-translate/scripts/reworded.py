@@ -60,6 +60,20 @@ def locale_files(namespace):
     return found
 
 
+def find_entry(schema, entries, name):
+    """(schema entry, locale entry) for a setting, or None."""
+    # the check calls the default slot (named "") "slot"
+    names = [
+        (name_of(entry)[1] or name_of(entry)[0]) if name_of(entry) else str(i)
+        for i, entry in enumerate(schema)
+    ]
+    if name not in names:
+        return None
+    at = names.index(name)
+    found = match(schema, entries)[at]
+    return None if found is None else (schema[at], entries[found])
+
+
 def holder(data, key, english_file):
     """(object, field) that holds a key's text, or None."""
     setting = re.match(r"^settings\.(\w+)\[(.*?)\]\.(.+)$", key)
@@ -70,17 +84,18 @@ def holder(data, key, english_file):
         group, name, rest = setting.groups()
         schema = read(english_file)["settings"][group]
         entries = (data.get("settings") or {}).get(group) or []
-        # the check calls the default slot (named "") "slot"
-        names = [
-            (name_of(entry)[1] or name_of(entry)[0]) if name_of(entry) else str(i)
-            for i, entry in enumerate(schema)
-        ]
-        if name not in names:
-            return None
-        at = match(schema, entries)[names.index(name)]
-        if at is None:
-            return None
-        node = entries[at]
+        while True:
+            pair = find_entry(schema, entries, name)
+            if pair is None:
+                return None
+            source, node = pair
+            # a field of a repeating item is a setting inside this one
+            item = re.match(r"^properties\[(.*?)\]\.(.+)$", rest)
+            if not item:
+                break
+            name, rest = item.groups()
+            schema = source.get("properties") or []
+            entries = node.get("properties") or []
         fields = rest.split(".")
     for field in fields[:-1]:
         node = node.get(field) if isinstance(node, dict) else None

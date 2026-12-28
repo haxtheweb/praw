@@ -8,12 +8,13 @@ Auto-detects i18n pattern per namespace:
   keys (crossoriginTitle, gizmoTitle, tagMedia, tagAudioVideo, sourceTitle).
 
 - haxProperties: namespace ends with ".haxProperties"; reference is the
-  translatable leaves walked from lib/<tag>.haxProperties.json. Reports paths
-  whose value still equals English. gizmo.title leftovers are routed to a
+  translatable leaves walked from lib/<tag>.haxProperties.json, repeating
+  items' own fields included. Reports paths the locale file does not have, and
+  paths whose value still equals English. gizmo.title leftovers are routed to a
   "review (may be brand)" bucket (a bare proper-noun title can legitimately
   stay); all other leftovers are genuine.
 
-Exit 0 if no parse errors and no genuine leftovers, else 1.
+Exit 0 if no parse errors, nothing missing and no genuine leftovers, else 1.
 
 Usage:
   python3 validate.py <element-dir> [--namespace <tag>]
@@ -24,7 +25,7 @@ import json
 import os
 import sys
 
-from hax_settings import align
+from hax_settings import align, build_skeleton, collect_paths
 
 
 # --- loanword keys for flat mode -------------------------------------------
@@ -80,67 +81,6 @@ def get_path(obj, parts):
             else:
                 return None
     return d
-
-
-# --- haxProperties skeleton ------------------------------------------------
-
-SETTINGS_GROUPS = ("configure", "advanced", "developer")
-GIZMO_FIELDS = ("title", "description")
-
-
-def build_skeleton(base):
-    result = {}
-    gizmo = base.get("gizmo")
-    if isinstance(gizmo, dict):
-        g = {}
-        for f in GIZMO_FIELDS:
-            v = gizmo.get(f)
-            if isinstance(v, str):
-                g[f] = v
-        if g:
-            result["gizmo"] = g
-    settings = base.get("settings")
-    if isinstance(settings, dict):
-        s = {}
-        for group in SETTINGS_GROUPS:
-            arr = settings.get(group)
-            if isinstance(arr, list):
-                out = []
-                for entry in arr:
-                    e = {}
-                    if isinstance(entry, dict):
-                        for f in GIZMO_FIELDS:
-                            v = entry.get(f)
-                            if isinstance(v, str):
-                                e[f] = v
-                        opts = entry.get("options")
-                        if isinstance(opts, dict):
-                            o = {}
-                            for k, v in opts.items():
-                                if isinstance(v, str):
-                                    o[k] = v
-                            if o:
-                                e["options"] = o
-                    out.append(e)
-                while out and not out[-1]:
-                    out.pop()
-                if out:
-                    s[group] = out
-        if s:
-            result["settings"] = s
-    return result
-
-
-def collect_paths(obj, prefix=""):
-    if isinstance(obj, dict):
-        for k, v in obj.items():
-            p = f"{prefix}.{k}" if prefix else k
-            yield from collect_paths(v, p)
-    elif isinstance(obj, list):
-        for i, v in enumerate(obj):
-            yield from collect_paths(v, f"{prefix}[{i}]")
-    elif isinstance(obj, str):
-        yield prefix, obj
 
 
 def find_base_schema(element_dir, namespace):
@@ -210,10 +150,12 @@ def validate_hax(element_dir, namespace, files):
     with open(base_path, encoding="utf-8") as f:
         base = json.load(f)
     skeleton = build_skeleton(base)
-    paths = list(collect_paths(skeleton))
+    # a blank label (an "unset" option) has nothing to translate
+    paths = [(p, v) for p, v in collect_paths(skeleton) if v.strip()]
 
     parse_errors = []
     genuine = []
+    missing = {}
     brand = []
     total = 0
     for code, path in sorted(files.items()):
@@ -231,7 +173,9 @@ def validate_hax(element_dir, namespace, files):
         b_left = []
         for dotted, en_val in paths:
             val = get_path(d, parse_path(dotted))
-            if val == en_val:
+            if val is None:
+                missing.setdefault(dotted, []).append(code)
+            elif val == en_val:
                 if dotted == "gizmo.title":
                     b_left.append(dotted)
                 else:
@@ -252,12 +196,17 @@ def validate_hax(element_dir, namespace, files):
             print(f"    {c}: {keys}")
     else:
         print("  no genuine untranslated leftovers")
+    if missing:
+        print("  MISSING (run extract_and_stub.py, then translate):")
+        for dotted, codes in missing.items():
+            print(f"    {dotted}: {'every language' if len(codes) == total else codes}")
     if brand:
         print("  REVIEW (may be brand -- gizmo.title kept as proper noun):")
         for c, keys in brand:
             print(f"    {c}: {keys}")
-    print(f"  parse errors={len(parse_errors)}  genuine leftovers={len(genuine)}  brand-review={len(brand)}  ok={total - len(parse_errors) - len(genuine)}/{total}")
-    return len(parse_errors), len(genuine)
+    incomplete = {c for c, _ in genuine}.union(*missing.values())
+    print(f"  parse errors={len(parse_errors)}  missing strings={len(missing)}  genuine leftovers={len(genuine)}  brand-review={len(brand)}  ok={total - len(parse_errors) - len(incomplete)}/{total}")
+    return len(parse_errors), len(incomplete)
 
 
 # --- main ------------------------------------------------------------------

@@ -22,7 +22,11 @@ Supports two HAX i18n patterns (auto-detected; an element may use both):
 
 Translatable leaves (haxProperties mode): gizmo.title, gizmo.description,
 and for each settings group (configure, advanced, developer) each entry's
-.title, .description, and (if present) the values of an .options map.
+.title, .description, and (if present) the values of an .options map, plus the
+same for each field of a repeating item (an entry's .properties list).
+
+A package can hold several blocks. The first one is detected; name another with
+--namespace <tag>.haxProperties, which does that block's settings only.
 
 Usage:
   python3 extract_and_stub.py <element-dir> [--js <path>] [--namespace <tag>]
@@ -38,7 +42,7 @@ import os
 import re
 import sys
 
-from hax_settings import add_names, align
+from hax_settings import add_names, align, build_skeleton, collect_paths
 
 
 # --- shared helpers ---------------------------------------------------------
@@ -183,8 +187,6 @@ def run_flat(element_dir, src, tag, languages, namespace_arg):
 
 # --- haxProperties mode -----------------------------------------------------
 
-SETTINGS_GROUPS = ("configure", "advanced", "developer")
-GIZMO_FIELDS = ("title", "description")
 QUOTE_CLASS = r'[`"\x27]'
 
 
@@ -244,69 +246,6 @@ def detect_hax_namespace(src, tag, element_dir, has_flat):
     return namespace, None
 
 
-def build_skeleton(base):
-    """Sparse nested object holding only translatable leaves (English values).
-
-    Structure mirrors the base schema so it deep-merges at runtime; array
-    entries are kept index-aligned (trailing empty entries trimmed).
-    """
-    result = {}
-
-    gizmo = base.get("gizmo")
-    if isinstance(gizmo, dict):
-        g = {}
-        for f in GIZMO_FIELDS:
-            v = gizmo.get(f)
-            if isinstance(v, str):
-                g[f] = v
-        if g:
-            result["gizmo"] = g
-
-    settings = base.get("settings")
-    if isinstance(settings, dict):
-        s = {}
-        for group in SETTINGS_GROUPS:
-            arr = settings.get(group)
-            if isinstance(arr, list):
-                out = []
-                for entry in arr:
-                    e = {}
-                    if isinstance(entry, dict):
-                        for f in GIZMO_FIELDS:
-                            v = entry.get(f)
-                            if isinstance(v, str):
-                                e[f] = v
-                        opts = entry.get("options")
-                        if isinstance(opts, dict):
-                            o = {}
-                            for k, v in opts.items():
-                                if isinstance(v, str):
-                                    o[k] = v
-                            if o:
-                                e["options"] = o
-                    out.append(e)
-                while out and not out[-1]:
-                    out.pop()
-                if out:
-                    s[group] = out
-        if s:
-            result["settings"] = s
-    return result
-
-
-def collect_paths(obj, prefix=""):
-    """Yield (dotted_path, english_value) for each translatable leaf."""
-    if isinstance(obj, dict):
-        for k, v in obj.items():
-            p = f"{prefix}.{k}" if prefix else k
-            yield from collect_paths(v, p)
-    elif isinstance(obj, list):
-        for i, v in enumerate(obj):
-            yield from collect_paths(v, f"{prefix}[{i}]")
-    elif isinstance(obj, str):
-        yield prefix, obj
-
-
 def deep_merge_fill(fill, existing):
     """existing wins; fill provides defaults for paths missing from existing."""
     if isinstance(fill, dict) and isinstance(existing, dict):
@@ -353,7 +292,7 @@ def run_hax(element_dir, namespace, base_path, languages):
             except Exception as e:
                 print(f"error: {path} is not valid JSON ({e}); left untouched", file=sys.stderr)
                 continue
-            merged = deep_merge_fill(skeleton, align(base, existing))
+            merged = deep_merge_fill(copy.deepcopy(skeleton), align(base, existing))
             write_json(path, add_names(base, merged))
             filled += 1
         else:
@@ -395,10 +334,20 @@ def main():
     has_flat = bool(parse_pairs(extract_t_block(src)))
     did_work = False
 
+    # one block's settings, named by the caller: only its own schema will do
+    if args.namespace and args.namespace.endswith(".haxProperties"):
+        base_path = os.path.join(element_dir, "lib", f"{args.namespace}.json")
+        if not os.path.isfile(base_path):
+            print(f"error: no schema at {base_path}", file=sys.stderr)
+            return 1
+        run_hax(element_dir, args.namespace, base_path, languages)
+        print("next: node scripts/generate-translation-manifest.js  (from webcomponents root)")
+        return 0
+
     # haxProperties mode
     hax_ns, base_path = detect_hax_namespace(src, tag, element_dir, has_flat)
     if hax_ns and base_path:
-        run_hax(element_dir, args.namespace or hax_ns, base_path, languages)
+        run_hax(element_dir, hax_ns, base_path, languages)
         did_work = True
     elif hax_ns and not base_path:
         print(

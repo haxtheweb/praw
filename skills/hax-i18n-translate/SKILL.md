@@ -1,7 +1,7 @@
 ---
 name: hax-i18n-translate
 description: "Scaffold and translate HAX web component i18n locale files: extract this.t strings or haxProperties text, stub ~100 languages, translate, retranslate reworded strings, validate. Use for \"translate <element>\", \"update outdated translations\", \"i18n my component\" or work on an element's locales/ folder."
-version: 1.4.0
+version: 1.5.0
 license: Apache-2.0
 metadata:
   author: haxtheweb
@@ -135,7 +135,9 @@ never the full schema.
 
 Translatable leaves (haxProperties mode): `gizmo.title`, `gizmo.description`, and for
 each settings group (`configure`, `advanced`, `developer`) each entry's `title`,
-`description`, and the values of an `options` map (e.g. language-name selects). Not
+`description`, and the values of an `options` map (e.g. language-name selects). A setting
+for a repeating item (the answers of a question) lists that item's own fields in
+`properties`; their `title`, `description` and `options` are translatable too. Not
 translated: tags, icons, colors, handles, meta, property names, inputMethod, demoSchema.
 
 Two consequences for this pattern:
@@ -144,6 +146,12 @@ Two consequences for this pattern:
 - Adding a language = adding a sparse `locales/<tag>.haxProperties.<lang>.json`, then
   regenerating the manifest. The manifest scanner already handles `.haxProperties`
   namespaces (it splits `<namespace>.<lang>.json` on dots).
+
+Item fields need an editor that merges them
+([haxtheweb/webcomponents#1966](https://github.com/haxtheweb/webcomponents/pull/1966)).
+Before that change the editor replaced the whole field list and the form lost its inputs, so
+do not add them to a webcomponents checkout whose `elements/hax-body/lib/hax-store.js` has no
+`_translateSettings`.
 
 ## Phase 1 — Extract and stub (always)
 
@@ -164,6 +172,11 @@ placeholders). Existing locale files are never clobbered; on re-run they are mer
 (existing translations kept, missing leaves added). Then run the manifest scanner so the
 new languages are registered (a scanner, not a build and not the ubiquity script — safe
 to run from the webcomponents root).
+
+One element folder can hold several blocks (`multiple-choice` also has
+`short-answer-question`). The extractor finds one; run it again for each other
+`lib/<tag>.haxProperties.json` with `--namespace <tag>.haxProperties`, and pass the same
+`--namespace` to `apply_translations.py`.
 
 Note the extracted string count. If it is wrong (fewer keys than `this.t` shows), the
 object has concatenation or template literals the parser can't handle — fix the source
@@ -203,7 +216,8 @@ elements the map uses dotted paths with array indices instead of flat keys, e.g.
 `{"af": {"gizmo.title": "...", "settings.configure[0].title": "...",
 "settings.configure[2].options.en": "Engels"}}`; the applier materializes each code's
 paths into a sparse nested object and deep-merges over the existing file and the English
-skeleton. Indices are positions in `lib/<tag>.haxProperties.json`; the script matches them
+skeleton. A repeating item's fields are one level down:
+`settings.configure[3].properties[0].title`. Indices are positions in `lib/<tag>.haxProperties.json`; the script matches them
 to existing entries by `property`, `attribute` or `slot`, so a reordered schema is safe.
 
 To keep the map compact and the response cheap:
@@ -264,7 +278,9 @@ Reports JSON parse errors and any keys whose value still equals the English sour
 excluding `englishLabel` and known loanword keys (`crossoriginTitle`, `gizmoTitle`,
 `tagMedia`, `tagAudioVideo`, `sourceTitle`). For haxProperties namespaces the reference
 is the base schema; `gizmo.title` leftovers go to a "review (may be brand)" bucket (a
-proper-noun title can legitimately stay) and all other leftovers are genuine. Genuine
+proper-noun title can legitimately stay) and all other leftovers are genuine. Text the
+schema has and a locale file does not is listed as missing: run Phase 1 on that block, then
+translate it. Genuine
 leftovers mean re-do those codes (Path A: fix the map entries; Path B: re-dispatch those
 languages). Then summarize: files written, validation result, and the low-confidence
 codes for native review (expect this for e.g. gn, qu, sn, xh, zu, wuu, yi).

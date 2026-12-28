@@ -28,6 +28,13 @@
       "expected_output": "Uses the listed ids, which name the property, attribute or slot, and applies with reworded.py so each translation lands on its own setting whatever the order. If the check says it cannot check a nameless entry, confirms which setting the text belongs to before naming it.",
       "baseline_behavior": "Matches locale entries to settings by array position, so labels after the inserted setting shift onto the wrong field (hax-stat shipped that way).",
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "In the French editor, the fields for each answer in multiple-choice (Answer, Correct, Image) are still in English. Translate them.",
+      "expected_output": "Checks that hax-store.js has _translateSettings before adding item fields. Runs extract_and_stub.py with --namespace multiple-choice.haxProperties, translates the settings.configure[N].properties[M] paths in every language, applies them with a map that holds only those paths, and validates that nothing is missing. Other translations in the files are unchanged.",
+      "baseline_behavior": "Reports the block as fully translated because only top-level settings are read, or writes a properties list by hand against an editor that replaces the whole list, which leaves each answer's form without its inputs.",
+      "files": []
     }
   ]
 }

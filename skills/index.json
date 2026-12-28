@@ -156,11 +156,11 @@
       "type": "skill-md",
       "description": "Scaffold and translate HAX web component i18n locale files: extract this.t strings or haxProperties text, stub ~100 languages, translate, retranslate reworded strings, validate. Use for \"translate <element>\", \"update outdated translations\", \"i18n my component\" or work on an element's locales/ folder.",
       "url": "hax-i18n-translate/SKILL.md",
-      "digest": "sha256:93d082de37ed85d6840557dd9b65d31af4c2afa77ff8cd7a19f19db94ad6689f",
+      "digest": "sha256:fe59ad24ddf677668e5967ef8bc01b2cdb547b50372b786a705b62c3e30d0ea0",
       "files": [
         {
           "path": "evals/evals.json",
-          "digest": "sha256:922b5c893840f4d12c8c34255f35dc049148aa1344819dd2b5a315b228fa9af5"
+          "digest": "sha256:e2b5fb2107013b4756edf13632fd632bba759d1582eef952b124ed818ac5a267"
         },
         {
           "path": "references/languages.json",

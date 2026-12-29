@@ -33,8 +33,10 @@ in the served file).
 
 ## How to run a pass
 
-1. Name test data so it can't be mistaken for real work: sites `e2eclaude<MMDD>` (add a letter for a
-   second run the same day), pages "Rerun page", files `rerun-*.png`.
+1. Name test data so it can't be mistaken for real work: sites `manualclaude<MMDD>` (add a letter for a
+   second run the same day), pages "Rerun page", files `rerun-*.png`. Never start a site's name with
+   `e2e`: that prefix belongs to the automated suite, and on an install the suite shares (haxcms-php)
+   every spec starts by deleting the sites that carry it.
 2. Before touching shared settings, note them (plugins on, Media values) and put them back afterwards.
    Never save a setting only to test its form; read the warning instead.
 3. Clean up by **archiving** test sites, never deleting. Archive every site you created, including
@@ -88,7 +90,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | B5 | Card menu: Run page check | Opens the site's Accessibility report; the card status updates | N P I | none | H |
 | B6 | Notification bell | Unread count; dismiss and snooze stick after reload; What's New and tips show | N P I | none | M |
 | B7 | Getting started tour | Five stops, shown once per person, reopenable from Merlin | N P I | none | M |
-| B8 | User menu: My Settings | Character, Privacy and Saved on this browser; each change ends in a toast; Clear works | N P I | none | M |
+| B8 | User menu: My Settings | Character, Language, Privacy and Saved on this browser; each change ends in an inline "Saved: …" line; Clear works | N P I | none | M |
 | B9 | Goggles / "Search and commands" (Merlin) | Opens a named dialog; commands run; Community: Report opens the goggles report form | N P I | none | M |
 
 ### C. Sites: create, copy, archive, download

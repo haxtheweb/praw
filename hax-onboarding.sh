@@ -129,10 +129,10 @@ check_prerequisites() {
     
     # Check Node.js version
     local node_version=$(node --version | sed 's/v//')
-    local required_node="18.0.0"
+    local required_node="22.0.0"
     
     if [[ $(echo "$node_version $required_node" | tr ' ' '\n' | sort -V | head -n1) != "$required_node" ]]; then
-        print_warning "Node.js version $node_version detected. HAX ecosystem works best with Node.js 18+."
+        print_warning "Node.js version $node_version detected. HAX ecosystem needs Node.js 22 or newer (26 is the latest LTS)."
     else
         print_success "Node.js version $node_version is compatible"
     fi

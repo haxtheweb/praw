@@ -73,7 +73,7 @@ fi
 
 # --- Need npm to install. ---------------------------------------------------
 if ! command -v npm >/dev/null 2>&1; then
-  echo "HAX CLI not found and npm is unavailable. Install Node.js (>=18.20.3), then run: ${MANUAL_INSTALL}"
+  echo "HAX CLI not found and npm is unavailable. Install Node.js (>=22), then run: ${MANUAL_INSTALL}"
   exit 0
 fi
 

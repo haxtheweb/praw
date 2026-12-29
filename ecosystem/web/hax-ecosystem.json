@@ -284,7 +284,7 @@
    "version": "26.12.2"
   },
   "cli": {
-   "desc": "hax: install with npm install --global @haxtheweb/create, then run hax start. Creates sites and components, audits DDD and publishes. Needs Node 20+.",
+   "desc": "hax: install with npm install --global @haxtheweb/create, then run hax start. Creates sites and components, audits DDD and publishes. Needs Node 22+.",
    "source": {
     "label": "haxtheweb.org",
     "url": "https://haxtheweb.org"

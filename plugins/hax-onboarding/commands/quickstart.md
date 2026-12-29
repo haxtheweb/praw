@@ -14,7 +14,7 @@ Run these steps in order:
 
 1. **Confirm the CLI is ready.** Run `hax --version`. If `hax` is missing, the
    plugin's SessionStart hook normally installs it automatically; if it still is
-   not available, tell the user to install Node.js `>=18.20.3` and run
+   not available, tell the user to install Node.js `>=22` and run
    `npm install --global @haxtheweb/create`, then stop here.
 
 2. **Pick a site name.** Use the name from the input if one was given; otherwise

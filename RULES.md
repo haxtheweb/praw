@@ -385,7 +385,7 @@ Every rule has one of four scopes:
 ### Node.js Version — Latest LTS
 - **Rule ID**: `92dfb3b2-1c32-42dc-89c3-0f4ae66f7227`
 - **Scope**: `global`
-- **Content**: User prefers to always use the latest Node.js LTS release across the ecosystem (currently Node 24). Apply this to `.nvmrc`/`engines` fields, CI workflow `node-version` matrices (e.g. `actions/setup-node`), Docker base images, and local tooling. When a newer LTS supersedes 24, update this rule and all ecosystem workflows/configs in step.
+- **Content**: User prefers to always use the latest Node.js LTS release across the ecosystem (currently Node 26). Apply this to `.nvmrc`/`engines` fields, CI workflow `node-version` matrices (e.g. `actions/setup-node`), Docker base images, and local tooling. When a newer LTS supersedes 24, update this rule and all ecosystem workflows/configs in step.
 
 ### Browser Support Policy — Baseline
 - **Rule ID**: `4e0800ef-32ff-42dc-83f0-bbb953d97554`

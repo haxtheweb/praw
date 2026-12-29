@@ -37,7 +37,7 @@ in with `HAX_PLUGIN_AUTOINSTALL=1`, installs the CLI. If `hax` isn't on PATH, ru
 the global install above (pin a version with `@haxtheweb/create@<version>` when
 reproducibility matters). Do not fall back to `npx @haxtheweb/create` — an
 unpinned `npx` run fetches and executes whatever is latest on the registry.
-Requires Node `>=18.20.3`.
+Requires Node `>=22`.
 
 If you have a local development checkout of
 [`create`](https://github.com/haxtheweb/create), set `HAX_DEV_PATH` to its path and

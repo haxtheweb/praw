@@ -136,9 +136,14 @@ less hax-onboarding.sh
 Prefer this two-step over piping `curl` into `bash`: you get to read what will run, and the
 script's prompts (install path, which repos to clone, whether to write Warp rules or shell
 aliases) work as intended. If you only want the one file, download it from a pinned commit
-rather than a moving branch, for example
-`curl -fsSLO https://raw.githubusercontent.com/haxtheweb/praw/e46918e2ccb2df0b4c48ce7b9ea1c8a7ac1c6f54/hax-onboarding.sh`,
-then review and run it the same way.
+rather than a moving branch: open the file's
+[history](https://github.com/haxtheweb/praw/commits/main/hax-onboarding.sh), copy the newest
+commit's full ID, and fetch
+`https://raw.githubusercontent.com/haxtheweb/praw/<commit ID>/hax-onboarding.sh` with
+`curl -fsSLO`. Then review and run it the same way.
+
+It needs git, Node.js 22 or newer (26, the latest LTS, if you will work on webcomponents) and
+npm, and runs on Linux, macOS and Windows under WSL.
 
 This script will:
 - ✅ Clone all necessary HAX ecosystem repositories

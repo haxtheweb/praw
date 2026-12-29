@@ -29,34 +29,51 @@ if [ -z "${HAX_CREATE_VERSION:-}" ] && [ -r "$HAX_ONBOARDING_DIR/.version" ]; th
 fi
 HAX_CREATE_VERSION="${HAX_CREATE_VERSION:-latest}"
 
-# Repository list based on the training data analysis
-declare -A REPOSITORIES=(
-    # Core HAX Repositories
-    ["webcomponents"]="The heart of HAX: 250+ LitElement-based web components, themes, and DDD design system"
-    ["create"]="HAX CLI tool (@haxtheweb/create) for scaffolding components, sites, and managing workflow"
-    ["haxcms-php"]="PHP backend implementation for content management and server-side rendering"
-    ["haxcms-nodejs"]="Node.js backend implementation offering same capabilities as PHP version"
-    ["desktop"]="Electron-based desktop application providing local development environment"
-    
-    # Supporting Repositories
-    ["hax11ty"]="Integration layer bridging HAX components with Eleventy static site generator"
-    ["json-outline-schema"]="JSON schema used by HAXcms for content structure and navigation"
-    ["hax-schema"]="HAX property schemas defining web component integration with authoring interface"
-    ["haxtheweb.org"]="The haxtheweb.org site, built as a HAXcms site"
-    ["learn"]="Learn HAX tutorials site (learn.hax.cloud), built as a HAXcms site"
-    ["issues"]="Unified issue tracking repository for entire HAX ecosystem"
-    
-    # Additional Development Tools
-    ["psucdn"]="CDN and asset management"
-    ["edtechjoker"]="Educational technology blog and resources"
-    
-    # AI and Training Data (Note: ai-site-training-data is private)
-    ["HAXiam"]="AI assistant integration"
-    
-    # Specialized Projects
-    ["rpg-me"]="Gamification elements and RPG-style interactions"
-    ["art"]="Art-focused educational components and themes"
+# Repositories this script offers to clone, in the order shown: "name|what it is".
+# A plain list (not an associative array) so the script also runs on the
+# bash 3.2 that macOS ships.
+REPOSITORY_LIST=(
+    # Core HAX repositories
+    "webcomponents|The heart of HAX: 250+ LitElement-based web components, themes, and DDD design system"
+    "create|HAX CLI tool (@haxtheweb/create) for scaffolding components, sites, and managing workflow"
+    "haxcms-nodejs|Node.js backend for HAXcms, and the engine inside the desktop app and Make"
+    "haxcms-php|PHP backend for HAXcms, offering the same capabilities as the Node.js version"
+    "issues|Unified issue tracking repository for the entire HAX ecosystem, plus the onboarding guide"
+
+    # Other ways to run HAX
+    "haxcms-browser|HAXcms running entirely in the browser (Make, browser.hax.cloud)"
+    "haxcms-desktop|Electron-based desktop application providing a local HAX environment"
+    "HAXiam|Multi-user HAXcms where people sign in with their institution's account and get their own space"
+    "haxcms-mcp|MCP server that lets AI agents operate a HAXcms instance"
+
+    # Supporting repositories
+    "hax11ty|Integration layer bridging HAX components with Eleventy static site generator"
+    "json-outline-schema|JSON schema used by HAXcms for content structure and navigation"
+    "hax-schema|HAX property schemas defining web component integration with authoring interface"
+
+    # Sites built with HAX
+    "haxtheweb.org|The haxtheweb.org site, built as a HAXcms site"
+    "learn|Learn HAX tutorials site (learn.hax.cloud), built as a HAXcms site"
+    "lab|HAX Lab site (lab.hax.cloud), built as a HAXcms site"
+    "art|HAX artwork, posters and brand assets"
+
+    # Additional projects
+    "psucdn|CDN and asset management"
+    "edtechjoker|IST 256 course materials (web development with web components)"
+    "rpg-me|Gamification elements and RPG-style interactions"
 )
+
+# What a repository in the list above is, or nothing if it is not listed.
+repo_description() {
+    local entry
+    for entry in "${REPOSITORY_LIST[@]}"; do
+        if [[ "${entry%%|*}" == "$1" ]]; then
+            echo "${entry#*|}"
+            return 0
+        fi
+    done
+    return 0
+}
 
 # Function to print colored output
 print_status() {
@@ -149,9 +166,14 @@ setup_directories() {
     
     BASE_DIR=${BASE_DIR:-$DEFAULT_BASE_DIR}
     
+    # a leading ~ typed at the prompt is not expanded by the shell
+    BASE_DIR="${BASE_DIR/#\~/$HOME}"
+
     print_status "Creating base directory: $BASE_DIR"
     mkdir -p "$BASE_DIR"
     cd "$BASE_DIR"
+    # later steps cd here again from other folders, so keep the full path
+    BASE_DIR="$(pwd)"
     
     print_success "Directory structure ready at: $BASE_DIR"
     
@@ -176,15 +198,17 @@ clone_repositories() {
     
     # Ask user which repos they want to clone
     echo "Which repositories would you like to clone?"
-    echo "Recommended for beginners: webcomponents, create, docs, issues"
+    echo "Recommended for beginners: webcomponents, create, haxcms-nodejs, issues"
     echo ""
     echo "Available repositories:"
     
     local counter=1
     local repo_list=()
     
-    for repo in "${!REPOSITORIES[@]}"; do
-        echo "  $counter) $repo - ${REPOSITORIES[$repo]}"
+    local entry repo
+    for entry in "${REPOSITORY_LIST[@]}"; do
+        repo="${entry%%|*}"
+        echo "  $counter) $repo - ${entry#*|}"
         repo_list+=("$repo")
         ((counter++))
     done
@@ -192,7 +216,7 @@ clone_repositories() {
     echo ""
     echo "Enter your selection:"
     echo "  'all' - Clone all repositories"
-    echo "  'core' - Clone core repositories (webcomponents, create, docs, issues)"
+    echo "  'core' - Clone core repositories (webcomponents, create, haxcms-nodejs, issues)"
     echo "  '1,2,3' - Clone specific repositories by number"
     echo "  'skip' - Skip repository cloning"
     
@@ -205,7 +229,7 @@ clone_repositories() {
             repos_to_clone=("${repo_list[@]}")
             ;;
         "core")
-            repos_to_clone=("webcomponents" "create" "docs" "issues")
+            repos_to_clone=("webcomponents" "create" "haxcms-nodejs" "issues")
             ;;
         "skip")
             print_status "Skipping repository cloning"
@@ -383,7 +407,7 @@ This repository is part of the HAX ecosystem. Follow HAX development guidelines:
 - Audit DDD compliance: \`hax audit\`
 
 ## Repository Purpose
-${REPOSITORIES[$repo_name]:-"Part of the HAX ecosystem"}
+$(d="$(repo_description "$repo_name")"; echo "${d:-Part of the HAX ecosystem}")
 
 ## Getting Help
 - Check issues at: https://github.com/haxtheweb/issues
@@ -409,11 +433,17 @@ setup_dev_environment() {
         cd webcomponents
         
         if [[ -f "package.json" ]]; then
+            # webcomponents installs with yarn (it tracks yarn.lock), and only on
+            # the Node.js line its package.json engines names (the latest LTS)
+            if ! command -v yarn &> /dev/null; then
+                print_status "Installing yarn..."
+                npm install -g yarn || print_warning "Could not install yarn (try: npm install -g yarn)"
+            fi
             print_status "Installing dependencies..."
-            if npm install; then
+            if command -v yarn &> /dev/null && yarn install; then
                 print_success "Dependencies installed for webcomponents"
             else
-                print_warning "Failed to install dependencies for webcomponents"
+                print_warning "Failed to install dependencies for webcomponents. It needs yarn and the Node.js version in its package.json engines (the latest LTS); see the error above."
             fi
         fi
         
@@ -430,9 +460,15 @@ setup_dev_environment() {
             if npm install; then
                 print_success "Dependencies installed for create"
                 
-                # Link for local development
-                print_status "Linking for local development..."
-                npm link
+                # Point the hax command at this checkout. It runs dist/create.js,
+                # which only exists after a build, so build first: linking
+                # without it would replace the installed CLI with a broken one.
+                print_status "Building and linking for local development..."
+                if npm run build && npm link; then
+                    print_success "hax now runs your create checkout (run npm run build after changes)"
+                else
+                    print_warning "Could not build and link create; hax still runs the installed release"
+                fi
             else
                 print_warning "Failed to install dependencies for create"
             fi

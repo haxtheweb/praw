@@ -26,7 +26,7 @@ npm install --global @haxtheweb/create
 If you have a local development checkout of
 [`haxtheweb/create`](https://github.com/haxtheweb/create),
 you can `npm link` it instead — the local copy is always the latest or even
-experimental. Requires Node.js `>=18.20.3`.
+experimental. Requires Node.js `>=22`.
 
 ### Step 2 — Scaffold a HAXsite
 

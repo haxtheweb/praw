@@ -67,7 +67,7 @@ into `~/.codex/prompts/hax-quickstart.md` and invoke it in Codex.
 
 ## Requirements
 
-- Node.js `>=18.20.3` and `npm` on your `PATH` (so the CLI can be installed).
+- Node.js `>=22` and `npm` on your `PATH` (so the CLI can be installed).
 
 ## Where this comes from
 

@@ -78,6 +78,8 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | A5 | Log out | Back to the login state; site URLs need sign-in again | N P | `logout` | H |
 | A6 | Default credentials still set | The block explains how to fix or bypass it | N P | none | M |
 | A7 | Visitor (not logged in) opens a site and an admin URL | Site reads; admin and writes refuse (the spec covers anonymous writes only) | N P | `access-control` | H |
+| A8 | My Settings, Sign-in: add a passkey, sign out, sign in with it; change the password | The passkey signs in without the password; changing how you sign in asks for a fresh sign-in first; the list asks the server once when it opens (#3596 W6) | N P | none | H |
+| A9 | Mail (System settings): send a test, confirm an address, ask for a sign-in link | The mail arrives; the link works once and is refused the second time | N P | none | H |
 
 ### B. Workbench (dashboard)
 
@@ -88,9 +90,9 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | B3 | Two sites with the same title | Cards show "Title (machine-name)" | N P I | none | M |
 | B4 | Card menu: open, then run an action or switch cards | Menu closes on the action and when the card changes (#3508) | N P I | none | M |
 | B5 | Card menu: Run page check | Opens the site's Accessibility report; the card status updates | N P I | none | H |
-| B6 | Notification bell | Unread count; dismiss and snooze stick after reload; What's New and tips show | N P I | none | M |
+| B6 | Notification bell | The heading and its count agree with the list under it; a dismissed notice stays gone after reload; What's New and tips show | N P I | none | M |
 | B7 | Getting started tour | Five stops, shown once per person, reopenable from Merlin | N P I | none | M |
-| B8 | User menu: My Settings | Character, Language, Privacy and Saved on this browser; each change ends in an inline "Saved: …" line; Clear works | N P I | none | M |
+| B8 | User menu: My Settings | Character, Language, Sign-in, Privacy and Saved on this browser; each change ends in an inline "Saved: …" line, Language included; Clear works | N P I | none | M |
 | B9 | Goggles / "Search and commands" (Merlin) | Opens a named dialog; commands run; Community: Report opens the goggles report form | N P I | none | M |
 
 ### C. Sites: create, copy, archive, download
@@ -107,6 +109,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | C8 | Restore an archived site | Back in Active, content intact | N P I | `restore-site` | C |
 | C9 | Download a site (job) | The job shows in the bell; the zip arrives when it finishes | N P I | none | H |
 | C10 | Remix lineage | A plain Copy records no lineage. Lineage comes from a site made from a Kit or imported from a site zip; listSites reports it. The attribution notice is opt-in: it shows only after it is turned on, and links only http(s) | N P | none | M |
+| C11 | Kit sweep: make a site from every shipped Kit | Each creates with no console errors; its pages fit a 390px wide screen without scrolling sideways; its images and links work signed out | N P | none | H |
 
 ### D. Editing a page
 
@@ -119,6 +122,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | D5 | Press Save while offline / the API drops | The unsaved copy is kept; reconnect message; saving later works | N P | `page-drafts` | C |
 | D6 | Page break and page details | Content with several page breaks saves as separate pages (spec); title kept on a title-less page break; Page details form groups status controls | N P | `page-break-split` (split only) | H |
 | D7 | Drop a file on the page | An image goes straight in as an image, no question (the everyday case). Any other file that more than one block fits asks "What should this file become?" right where it landed; "Always do this" is remembered per file type (My Settings) | N P I | none | H |
+| D7b | Drop a zip, a CSV and two files at once | A zip becomes a link of its own that shows the file's name; a CSV offers a table; every file of a multiple drop uploads (#3596 T1, M3) | N P | none | H |
 | D8 | Drop images on an image | Two images dropped on an image offer "Add them below" or "Make a gallery"; there is no replace | N P | none | M |
 | D9 | Files in the tray; Templates tab | Files tab uploads go to the library and the list refreshes; Templates tab has an empty state | N P | `files-phase2` | M |
 | D10 | Save as template; use it | The template carries its files; refuses the "user" scope on HAXiam | N P I | `save-template` | H |
@@ -142,6 +146,8 @@ the screen.
 | E7 | Untouched pages keep their slugs and file paths across a save | Unchanged | N P | `outline-ops` | C |
 | E8 | Import structure (HTML page, docx) | Pages created; a docx's images saved to the page | N P | `outline-import`, `import-html-page` | C |
 | E9 | Page management from the editor (new, duplicate, delete) | Page appears / goes; menu updates | N P | `page-management` | C |
+| E11 | Duplicate an unpublished or hidden page (page menu and outline) | The copy is unpublished or hidden too (#3596 T2) | N P I | none | C |
+| E12 | Rename a page whose address people use, then open the old address; repeat, move and delete it | The old address answers 301 to the newest one; the save question says old addresses keep working; an address set by hand refuses `javascript:` and the address of a live page | N P S | none | H |
 | E10 | Activity log after an outline save | Counts only pages that changed, e.g. "pages 1 created"; "none changed" when nothing did (#3508) | N P | none | H |
 
 ### F. Page history (revisions)
@@ -163,6 +169,7 @@ the screen.
 | G3 | Crop, scale, rotate, rename, duplicate, delete | Each works on the file and updates references | N P | `files-ops` (API: list, filter, rename, delete) | C |
 | G4 | Upload larger than the server allows | A clear error; Media settings and Status warn when the Media limit exceeds the server's (#3508) | N P I | none | H |
 | G5 | Accepted formats | Files outside the list are refused with a message that says which setting turned it off | N P | none | M |
+| G6 | Folders in Files: make, rename, move files in, delete | Pages that use a file keep working after it moves; spaces in a folder name turn into dashes, as they do for files | N P | none | H |
 
 ### H. Site settings (site admin dialog)
 
@@ -177,6 +184,12 @@ the screen.
 | H7 | Export (HTML, zip, pdf, docx, epub) | Exports download; whole-site pdf, docx and epub run as jobs | N P | `export-site`, `export-formats-auth` | H |
 | H8 | Navigation in the site, prev/next, preload on intent | Pages load without a full reload | N P | `site-navigation`, `site-reads` | M |
 | H9 | Plugins (Advanced): turn on remix-button and pick where it goes, use it, turn it off; open one plugin's Configure and save a setting | The list has only plugins this site can turn on (no importers, nothing blocked or not offered); one the system runs shows "On for every site" and can't be changed; the button appears in the footer spot picked and goes on turning it off; page content and other plugins' states are unchanged; secrets are never shown back | N P I | none (`plugins-extend` covers the system screen) | H |
+| H10 | Every site plugin: turn it on, open its screen, look at a page signed out | No console errors, the screen passes axe, icons draw, nothing is on the page twice; on a site with no Domain nothing it writes has a made-up address (#3596 F1) | N P | none | H |
+| H11 | Forms and Quiz: make one, place it, answer it signed out, read the answers | The answer is saved and private; a quiz is graded on the server and its answers are nowhere in the page; the CSV opens safely | N P | none | C |
+| H12 | Views and Events: list pages, an event with a repeat, subscribe to the calendar | The lists follow the content; calendar links go to the site's own address | N P S | none | H |
+| H13 | Custom CSS and JS: break the page with it, then open the site with `?custom-code=off` | The recovery link in the warning opens this site without the code | N P | none | C |
+| H14 | Glossary: add a term on its screen, look at a page that uses it, change it, delete it | The first use on the page is explained, signed in and out; a name in use is refused and what was typed stays | N P | none | M |
+| H15 | Edit the footer region in place | The hint sits under it, typing goes into the block just added, visitors see it | N P I | none | H |
 
 ### I. System settings (not on I)
 
@@ -202,6 +215,8 @@ the screen.
 | J4 | Custom 404 (Future Traveler lost page) | A missing page shows it, with the goggles report | N P S | none | M |
 | J5 | A mistyped site URL under a folder | Shows the 404, never an endless "Loading…" | N | none | M |
 | J6 | Skip link, one tab title, site title in the theme | Present | N P S | none | H |
+| J7 | Theme sweep: every theme, **signed out**, wide and as a dark phone | Styled (DDD tokens are there: an editor's own page loads them, so signing out matters), one h1, axe clean, links are 24px targets (#3596 M5) | N P | none | H |
+| J8 | Open `x/displays/search` and `x/displays/tags` by address | They answer 200; `x/nope` answers 404 (#3596 M2) | N P | none | M |
 
 ### K. Static and published sites
 
@@ -210,6 +225,7 @@ the screen.
 | K1 | `site:build-static`, serve from a sub-folder | Pages, assets and the 404 work from any folder | S | none | H |
 | K2 | Server-drawn themes | First paint is the theme, no layout shift, readable without JS | S | none | H |
 | K3 | WebMCP tools on a static site; take over in the editor | Tools listed; the editor takes over cleanly | S N | none | M |
+| K4 | Build a site with a Quiz or a Form, then with `--local-assets` | The build names the pages; visitors read a notice where the block was; no icon is missing with local assets (#3596 T7, M8) | S | none | H |
 
 ### L. The fun layer
 
@@ -271,3 +287,5 @@ install is shared by the run.
 - 2026-12-16: haxcms-php runs the Node specs; new specs `outline-depth` (E3), `page-lock` (E6 in the
   editor) and `importers` (I9 beyond Astro) (#3520).
 - 2026-12-22: Row H9, plugins for one site (haxtheweb/issues#3506; called D27 there).
+- 2026-12-30: Rows from the pass in haxtheweb/issues#3596: A8, A9, C11, D7b, E11, E12, G6, H10 to
+  H15, J7, J8, K4. B6 and B8 say what is on the screen now.

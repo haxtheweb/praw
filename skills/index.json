@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Publish a transcribed audio/video program as a searchable HAXcms library site with transcript pages, distilled notes, inline playback and a quotes page. Use for \"publish this program to my HAX library\" or \"curate quotes\". Consumes the audio-program-transcribe staging tree.",
       "url": "audio-program-hax/SKILL.md",
-      "digest": "sha256:f153dd58a0aebdb32f20afcb26cd453ddb44217f6a63ea7030b59ec697f9e9ef"
+      "digest": "sha256:7126f829595fddf97042f7dbe2f2e642e28c4386d1b3e4a396235a964f3f06f4"
     },
     {
       "name": "audio-program-transcribe",
@@ -65,7 +65,7 @@
       "type": "skill-md",
       "description": "Author HAX page HTML with valid HAX-capable web components and DDD attributes. Use when writing or editing pages/, choosing input, icon, button or media components, or creating pages via the hax CLI. Keeps content portable and editable in the HAX editor.",
       "url": "hax-content-authoring/SKILL.md",
-      "digest": "sha256:55094fdcc2abddf99e19c7aea31fafc169e4f51c279cb10a642d7f100cef886a"
+      "digest": "sha256:ab1be026c82ccb855d55ba234524e8c3db5ccb2efbdeec78a01bf186bd82f097"
     },
     {
       "name": "hax-content-chunking-audit",
@@ -207,7 +207,7 @@
       "type": "skill-md",
       "description": "Research a GitHub issue in the HAX ecosystem, propose a plan, and post it as a \"Plan Created\" comment. Use when given an issue URL to \"research\", \"scope\" or \"write a plan for\"; presents the plan for confirmation before posting.",
       "url": "hax-issue-research/SKILL.md",
-      "digest": "sha256:03b48897fef2dc25a77cc316a6867ccae2529021fbc487dddc5876b20bf5c6e9"
+      "digest": "sha256:4f2b2c00fdce7bd23f65c1db491658c18f9fd4d094baba5831a88f954c4663b2"
     },
     {
       "name": "hax-managed-files",
@@ -352,7 +352,7 @@
       "type": "skill-md",
       "description": "Read and navigate an existing HAXcms site from its portable files: site.json, pages/, files/, theme, basePath, wc-registry.json. Load FIRST when an agent lands on any HAXsite or deployment.",
       "url": "hax-site-structure/SKILL.md",
-      "digest": "sha256:60de8c1c930d28558d2463ef4a77386414ff3489f52712b89ead5f48b95dee89"
+      "digest": "sha256:82ed5d2e8223becccf0cd59b739cbfe5d0f352987b364d7a98fb8ee0c1ac66e3"
     },
     {
       "name": "hax-testing",
@@ -363,7 +363,7 @@
       "files": [
         {
           "path": "references/e2e-runbook.md",
-          "digest": "sha256:0e48393c60a63204677b8378826b5bd0f30f3076b0f573e95b00ca324cbaf384"
+          "digest": "sha256:cfd8fb2af0fbf18958e22a0977b41eb1ec71a06a2f23c14c3dd161569907d7ff"
         }
       ]
     },

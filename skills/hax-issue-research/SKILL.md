@@ -189,7 +189,7 @@ low quality:
   built output; the user runs the ubiquity build (the agent must never run ubiquity).
 - **No top-level monorepo build** — do not run a build at the top of the webcomponents monorepo.
 - **`globalThis` over `window`** for global-scope JS references.
-- **Reserved routes** — the `x/` prefix is reserved for HAXcms internal paths (`x/search`, `x/tags`).
+- **Reserved routes** — the `x/` prefix is reserved for HAXcms internal paths (`x/displays/search`, `x/displays/tags`).
 - **site.json** — `metadata.site.name` must align with the site folder name; don't change it otherwise.
 - **OER Schema** — for educational elements, apply OER Schema metadata.
 

@@ -188,7 +188,7 @@ the screen.
 | H11 | Forms and Quiz: make one, place it, answer it signed out, read the answers | The answer is saved and private; a quiz is graded on the server and its answers are nowhere in the page; the CSV opens safely | N P | none | C |
 | H12 | Views and Events: list pages, an event with a repeat, subscribe to the calendar | The lists follow the content; calendar links go to the site's own address | N P S | none | H |
 | H13 | Custom CSS and JS: break the page with it, then open the site with `?custom-code=off` | The recovery link in the warning opens this site without the code | N P | none | C |
-| H14 | Glossary: add a term on its screen, look at a page that uses it, change it, delete it | The first use on the page is explained, signed in and out; a name in use is refused and what was typed stays | N P | none | M |
+| H14 | Glossary: add a term on its screen, look at a page that uses it, change it, delete it | Signed out, the first use on the page is explained (someone signed in sees the stored page); a name in use is refused and what was typed stays | N P | none | M |
 | H15 | Edit the footer region in place | The hint sits under it, typing goes into the block just added, visitors see it | N P I | none | H |
 
 ### I. System settings (not on I)

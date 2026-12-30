@@ -47,6 +47,7 @@ W = {k: anchor(v) for k, v in {
     "asked": "You asked, it reads aloud (2022–2026)",
     "reporters": "Peter, Brendan and Deb: shaping HAX without a commit",
     "nikki": "Nikki Massaro: the code under every form",
+    "customcode": "Brandon and Chris: a HAX Lab prototype becomes core (2026)",
     "waypoints": "Dave Fusco: from funder to builder (2026)",
 }.items()}
 
@@ -210,6 +211,9 @@ REPORTED = ISS[:-1] + "?q=is%3Aissue+author%3A"
 person("peter", "contributor", "Works on HAX by using it and saying what's wrong: 61 issues filed from January 2023 to December 2026, all closed, half of them within five days. The week read aloud landed, Peter caught it starting over when the speed changed, and the fix merged three days later.", src=L("WINS.md: Peter, Brendan and Deb", W["reporters"]), link=REPORTED + "Peter12G", github="Peter12G", year=2023, yearNote="Peter files his first HAX issue")
 person("brendan", "contributor", "Works on HAX by asking for what a page needs: 8 issues from 2019 to 2026, all closed, from tracing where information comes from to the wide, narrow, wide column layout that merged in November 2026.", src=L("WINS.md: Peter, Brendan and Deb", W["reporters"]), link=REPORTED + "beb5040", github="beb5040", year=2019, yearNote="Brendan files his first HAX issue")
 person("deb", "contributor", "Works on HAX by bringing it what courses need: 11 issues from 2020 to 2025, all closed, including image maps for Art History faculty and a template for poems.", src=L("WINS.md: Peter, Brendan and Deb", W["reporters"]), link=REPORTED + "deb-g", github="deb-g", year=2020, yearNote="Deb files a first HAX issue")
+CC = L("WINS.md: Brandon and Chris", W["customcode"])
+person("bpark", "contributor", "Built the JS/CSS dashboard with Chris as a HAX Lab project: write a site's CSS and JavaScript in HAX, try it in a sandbox, and prove it is you before it saves. It landed in December 2026 as the custom-code plugin, and its sign-in check is now in HAXcms core, where it also guards passwords and passkeys.", src=CC, link="https://github.com/bpark5", github="bpark5", year=2026, yearNote="Brandon and Chris' sign-in check and custom code land in HAXcms")
+person("chrish", "contributor", "Built the JS/CSS dashboard with Brandon Park as a HAX Lab project. The editor, its sandbox preview and the check that asks you to confirm it's you all landed in December 2026.", src=CC, link="https://github.com/cjh6976-prog", github="cjh6976-prog", year=2026)
 GH_PEOPLE = [("cgldevel", "Chuck Lavera", "webcomponents and haxcms-php"), ("JAlbert2", "Jonah Albert", "webcomponents"), ("SanikaA3", "Sanika Ainchwar", "webcomponents, haxcms-php, haxcms-nodejs and create"), ("ChristianMurphy", "Christian Murphy", "webcomponents and haxcms-php"), ("aam198", "Allie Martz", "webcomponents"), ("firaol4", "Firaol Tulu", "webcomponents and haxcms-nodejs")]
 for _l, _name, _repos in GH_PEOPLE:
     person("gh_" + _l.lower().replace("-", "_"), "community", f"{_name} (@{_l}), a contributor to {_repos}.", link=f"https://github.com/{_l}", src=L("GitHub contributors", "https://github.com/haxtheweb/webcomponents/graphs/contributors"), github=_l)
@@ -341,6 +345,11 @@ ev("deb>components", "Issue #1492: image maps for Art History", ISS + "1492")
 ev("deb>issues", "Issues filed by deb-g", REPORTED + "deb-g")
 ev("nikkimk>components", "Issue #280: accessible footnotes", ISS + "280")
 ev("nikkimk>components", "webcomponents #1447: a11y-footnote", WCPR + "1447")
+for _p in ("bpark", "chrish"):
+    ev(_p + ">plugins", "webcomponents #1705: the JS/CSS dashboard prototype", WCPR + "1705")
+    ev(_p + ">plugins", "haxcms-plugins #111: the custom-code plugin", GH + "/haxcms-plugins/pull/111")
+    ev(_p + ">haxcms", "haxcms-nodejs #404: the prototype's sign-in check", GH + "/haxcms-nodejs/pull/404")
+    ev(_p + ">haxcms", "haxcms-nodejs #603: the check in core", GH + "/haxcms-nodejs/pull/603")
 ev("fusco>waypointspec", "waypoint-schema #7: a preview endpoint", GH + "/waypoint-schema/pull/7")
 ev("fusco>waypointspec", "waypoint-schema #8: conformance suite for live Waypoints", GH + "/waypoint-schema/pull/8")
 ev("fusco>browser", "haxcms-browser #58: a Preview button before launch", GH + "/haxcms-browser/pull/58")

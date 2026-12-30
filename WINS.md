@@ -79,6 +79,7 @@ Only list wins that have happened. Proposals and pilots in progress stay out unt
 - Who: **Brandon Park** and **Chris**, who built the JS/CSS dashboard as a HAX Lab project.
 - Before → after: a site owner who wanted a line of CSS needed the site's files. Their prototype let them write it in HAX, try it in a sandbox, and prove it was them before it saved. It landed in December 2026 as the `custom-code` plugin on both backends. The part that asks for proof went further than the prototype: it is in HAXcms core, any plugin can use it, and it now guards changing a password and adding a passkey.
 - Why it matters: a student idea about trust became something every HAXcms with its own sign-in relies on (pillars 6 and 8; Extensible, Open).
+- Permission: both agreed to be named here, through Bryan, in December 2026.
 - Source: the prototypes [haxcms-nodejs#404](https://github.com/haxtheweb/haxcms-nodejs/pull/404) and [webcomponents#1705](https://github.com/haxtheweb/webcomponents/pull/1705); what landed: [haxcms-nodejs#603](https://github.com/haxtheweb/haxcms-nodejs/pull/603), [haxcms-php#1109](https://github.com/haxtheweb/haxcms-php/pull/1109), [haxcms-plugins#111](https://github.com/haxtheweb/haxcms-plugins/pull/111), [haxcms-nodejs#608](https://github.com/haxtheweb/haxcms-nodejs/pull/608)
 
 ### Nikki Massaro: the code under every form

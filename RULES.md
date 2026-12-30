@@ -370,7 +370,7 @@ Every rule has one of four scopes:
 ### Command Automation
 - **Rule ID**: `PacOyoQW2aIyaTO3R6asNL`
 - **Scope**: `global`
-- **Content**: If you have been told to keep running commands without interuption, ensure that when running commands in hax ensure that the `--y` and `--no-i` and `--auto` commands are correctly used in order to ensure that there's no questions asked of the human or launching off into a new window / process. Otherwise a command to display the site when in a prompting exchange could lead for it to open in a new window and get stopped.
+- **Content**: If you have been told to keep running commands without interruption, ensure that when running commands in hax ensure that the `--y` and `--no-i` and `--auto` commands are correctly used in order to ensure that there's no questions asked of the human or launching off into a new window / process. Otherwise a command to display the site when in a prompting exchange could lead for it to open in a new window and get stopped.
 
 ### Version Control
 - **Rule ID**: `edaXma3ZIiHZ86GyX4MoSu`

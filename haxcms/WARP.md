@@ -5,7 +5,7 @@ Scoped rules for HAXcms sites and backends (`haxcms-nodejs`, `haxcms-php`, and a
 ## Scoped rules (triggers — full text in RULES.md)
 - **HAXcms Site Organization** (`ZVEm3yg7jTXBsXBOp3yPzy`) — docs in `docs/`, page order in `site.json` (JSON Outline Schema), files in `files/`, page HTML in `pages/`. Cover pillars, pedagogical ontology, AGENTS.md projects.
 - **HAXcms Site Metadata** (`rHQ7lLRZmZlnFveLrWslUN`) — `metadata.site.name` must align with the site folder name; do not change it otherwise (it establishes basePath).
-- **Reserved Routes** (`Q4D9hL9sFNORlMPt1z2ZEb`) — `x/` prefix is reserved (`x/search`, `x/tags`, `x/manifest`); do not create conflicting routes.
+- **Reserved Routes** (`Q4D9hL9sFNORlMPt1z2ZEb`) — `x/` prefix is reserved (`x/displays/search`, `x/displays/tags`, `x/manifest`); do not create conflicting routes.
 - **HAXcms Page Creation via CLI** (`tRwt1R0Bv54nuHgEfl8IWe`) — create pages via `hax site node:add` / `hax site site:items-import`, never by hand-editing `site.json` or creating page dirs manually. CLI owns page structure; agent owns page content.
 - **HAX Site Scaffolding** (`hax-site-scaffold`) — create HAXcms sites with `hax site`, not manually.
 - **HAXcms Theme Build** (`cfypZRDQLaJ6XsXtEaveWT`) — after theme changes to `HAXCMSLitElement` subclasses, run `yarn run build`; never hand-edit `custom-elements.json`.

@@ -41,7 +41,7 @@ Every rule has one of four scopes:
 ### Reserved Routes
 - **Rule ID**: `Q4D9hL9sFNORlMPt1z2ZEb`
 - **Scope**: `haxcms`
-- **Content**: The `x/` prefix for routes is reserved for internal HAXcms paths such as `x/search` and `x/tags`.
+- **Content**: The `x/` prefix for routes is reserved for internal HAXcms paths such as `x/displays/search` and `x/displays/tags`.
 
 ### Web Component Registry
 - **Rule ID**: `69qEidWQwmAfq9eWziwMLn`

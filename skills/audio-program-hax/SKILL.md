@@ -58,7 +58,7 @@ After creation, verify with `hax site site:items`. To mark a page draft/private 
 
 ## Architecture: one library site, many programs
 
-Default to a single HAXcms site (e.g. `audio-library`) that holds every ingested program. This gives cross-program search via HAXcms's built-in `x/search` and `x/tags` for free, which is the whole point of making dead audio searchable. Each new program is added as a new top-level section in `site.json`, not a new site.
+Default to a single HAXcms site (e.g. `audio-library`) that holds every ingested program. This gives cross-program search via HAXcms's built-in `x/displays/search` and `x/displays/tags` for free, which is the whole point of making dead audio searchable. Each new program is added as a new top-level section in `site.json`, not a new site.
 
 If the user explicitly wants one site per program, that works too, but they lose cross-program quote search.
 
@@ -88,7 +88,7 @@ audio-library/                  # one HAXcms site = your whole library
 Conventions this respects:
 
 - `metadata.site.name` stays aligned to the folder name (`audio-library`); never rename it.
-- Never create `x/search` or `x/tags` pages; those are built into HAXcms and are what make the library searchable.
+- Never create `x/displays/search` or `x/displays/tags` pages; those are built into HAXcms and are what make the library searchable.
 - Verbatim transcript pages are published (`metadata.published: true`) so the full transcript is readable on the site; each includes an `audio-player` with `track` (VTT) for interactive click-to-seek. Audio asset files stay local-only by default (copyright).
 - OER Schema metadata is applied to pages (author, publisher, learningResourceType, license) for semantic structure.
 
@@ -198,7 +198,7 @@ Mirror `staging/<Publisher>/<Program>/` as a JOS items array for `site:items-imp
 - Child items for overview, distilled notes, curated quotes, and each disc (indent 1, parent = program id).
 - Grandchild items for each disc's notes and tracks (indent 2, parent = disc id).
 
-Map staging frontmatter (author, publisher, disc, track, duration) into item `metadata` and OER Schema fields. Put short citable `tags` on each item so HAXcms `x/tags` groups them. Run the import once per program; verify with `hax site site:items`. See the `hax-site-building` skill for JOS structure rules.
+Map staging frontmatter (author, publisher, disc, track, duration) into item `metadata` and OER Schema fields. Put short citable `tags` on each item so HAXcms `x/displays/tags` groups them. Run the import once per program; verify with `hax site site:items`. See the `hax-site-building` skill for JOS structure rules.
 
 The verbatim transcript page should be published (`metadata.published: true`) so the full transcript is readable on the site. Include an `audio-player` on that page with the `track` wired to the VTT so the transcript is also interactive (click a cue to hear that moment). For content where the user does not hold rights and wants to keep transcripts off a public deploy, set `published: false` and rely on local `hax serve` only — but the default is published, because a readable transcript is the whole point of the library.
 
@@ -215,7 +215,7 @@ Propose the candidates to the user and let them keep/remove before the page goes
 
 ## Step 5: serve and publish
 
-- `hax serve` for local use. HAXcms's built-in `x/search` and `x/tags` now span every program ingested, so the whole library is searchable from one box.
+- `hax serve` for local use. HAXcms's built-in `x/displays/search` and `x/displays/tags` now span every program ingested, so the whole library is searchable from one box.
 - For public deployment, the transcript pages (with their interactive VTT player), distilled notes, and curated quotes are the public surface. Keep the `files/audio/` asset files private unless the user has the rights to distribute the original audio; the VTT files are the user's own transcription and may be published.
 
 ## Personal use and copyright

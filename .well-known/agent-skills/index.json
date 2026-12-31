@@ -58,7 +58,7 @@
       "type": "skill-md",
       "description": "Change the HAXcms backends in step: implement in haxcms-nodejs and haxcms-php, mirror site-spec and system-spec edits, use @site/ or @system/ MFR namespaces. Use for any API, route, operation, audit or security fix touching either backend.",
       "url": "hax-backend-dev/SKILL.md",
-      "digest": "sha256:3ea21a0be186ef67c9a421157f0b8126ba37fa8089564b672528c95ce71a94c9"
+      "digest": "sha256:5688f2f60de43b32e936d049a696b1859554b52a0eb8875e3baac0f805bc216a"
     },
     {
       "name": "hax-content-authoring",
@@ -363,7 +363,7 @@
       "files": [
         {
           "path": "references/e2e-runbook.md",
-          "digest": "sha256:3f342cc40313a9ae3b75bdf568131049376af132061197b4088ec9e6877b3dac"
+          "digest": "sha256:d480b82ad003fd3f962e34e89047dc25599d557d1691c92e64c5eea4a3a81958"
         }
       ]
     },

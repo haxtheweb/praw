@@ -78,7 +78,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | A5 | Log out | Back to the login state; site URLs need sign-in again | N P | `logout` | H |
 | A6 | Default credentials still set | The block explains how to fix or bypass it | N P | none | M |
 | A7 | Visitor (not logged in) opens a site and an admin URL | Site reads; admin and writes refuse (the spec covers anonymous writes only) | N P | `access-control` | H |
-| A8 | My Settings, Sign-in: add a passkey, sign out, sign in with it; change the password | The passkey signs in without the password; changing how you sign in asks for a fresh sign-in first; the list asks the server once when it opens (#3596 W6) | N P | none | H |
+| A8 | My Settings, Sign-in: add a passkey, then change something HAX asks about again (the password, a passkey) | HAX asks for the passkey instead of the password; signing in still takes the password or a one-time link (signing in with a passkey is a later phase of #3505); changing how you sign in asks for a fresh sign-in first; the list asks the server once when it opens (#3596 W6) | N P | none | H |
 | A9 | Mail (System settings): send a test, confirm an address, ask for a sign-in link | The mail arrives; the link works once and is refused the second time | N P | none | H |
 
 ### B. Workbench (dashboard)
@@ -168,6 +168,7 @@ the screen.
 | G2 | Upload one file | One "upload complete", one list refresh (#3508), one "file created" log line | N P I | `files-phase2` (API only) | H |
 | G3 | Crop, scale, rotate, rename, duplicate, delete | Each works on the file and updates references | N P | `files-ops` (API: list, filter, rename, delete) | C |
 | G3b | Compress an image that is already small | It says so, and the file is not changed (#3596) | N P | none | M |
+| G3c | Upload a portrait phone photo (EXIF orientation 6), then compress, scale, rotate and convert it | It is upright after the upload and after each step; Rotate turns it a quarter from there; an already small photo is not made larger (#3596) | N P | none | H |
 | G4 | Upload larger than the server allows | A clear error; Media settings and Status warn when the Media limit exceeds the server's (#3508) | N P I | none | H |
 | G5 | Accepted formats | Files outside the list are refused with a message that says which setting turned it off | N P | none | M |
 | G6 | Folders in Files: make, rename, move files in, delete | Pages that use a file keep working after it moves; spaces in a folder name turn into dashes, as they do for files | N P | none | H |
@@ -204,7 +205,7 @@ the screen.
 | I4 | After a plugin change | The dashboard shows what the plugin adds (e.g. "Import from Astro") without a reload (#3508) | N P | `plugins-extend` (contributions API) | H |
 | I5 | Plugin Configure, then click the active panel | Configure opens the plugin's settings form; clicking Plugins again leaves it (#3508) | N P | none | M |
 | I6 | Log plugin | Entries, filters, export, delete; trace mode records traces | N P | none | M |
-| I7 | Kits list, Blocks on/off for the install, Themes list | Changes apply on the dashboard and in the editor | N P | `admin-system` (themes and skeletons API only) | H |
+| I7 | Kits list, Blocks on/off for the install, Themes list; turn one block off, save, close and open the screen again, turn off a second | Changes apply on the dashboard and in the editor; the first block is still off (#3596) | N P | `admin-system` (themes and skeletons API only) | H |
 | I8 | Media settings | Values save; the upload size can't go past the server limit and says so | N P | `admin-system` (media API only) | H |
 | I9 | Importer plugins (Astro, Jekyll, Hugo, Grav, Common Cartridge, ELMS:LN) | Each one, when on, imports a sample into a new site; off, it's not offered | N P | `plugins-extend` (Astro), `importers` (Jekyll, Hugo, Grav, Cartridge; ELMS:LN imports from an address only, so its plugin spec cases cover it) | C |
 
@@ -228,7 +229,7 @@ the screen.
 | K1 | `site:build-static`, serve from a sub-folder | Pages, assets and the 404 work from any folder | S | none | H |
 | K2 | Server-drawn themes | First paint is the theme, no layout shift, readable without JS | S | none | H |
 | K3 | WebMCP tools on a static site; take over in the editor | Tools listed; the editor takes over cleanly | S N | none | M |
-| K4 | Build a site with a Quiz or a Form, then with `--local-assets` | The build names the pages; visitors read a notice where the block was; no icon is missing with local assets (#3596 T7, M8) | S | none | H |
+| K4 | Build a site with a Quiz or a Form, then with `--local-assets`, on a computer whose HAX serves several sites; open it with JavaScript on | The build names the pages; polls and events work; no "Search this site" box shows at the end of a page; visitors read a notice where the block was; no icon is missing with local assets (#3596 T7, M8) | S | none | H |
 
 ### L. The fun layer
 

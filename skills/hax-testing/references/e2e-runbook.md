@@ -76,7 +76,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | A3 | Reload the dashboard while logged in | One connection test, then list calls **with** a token: no 401s, no second refresh (#3508) | N P I | none | H |
 | A4 | Leave a tab idle past the token lifetime, then act | The action succeeds after a silent refresh; no login prompt | N P I | none | H |
 | A5 | Log out | Back to the login state; site URLs need sign-in again | N P | `logout` | H |
-| A6 | Default credentials still set | The block explains how to fix or bypass it | N P | none | M |
+| A6 | Default credentials still set (`admin` / `admin`) | HAXcms does not start, and says how to fix it or bypass it. The haxcms-php installer sets its own password, so P has no such block | N | none | M |
 | A7 | Visitor (not logged in) opens a site and an admin URL | Site reads; admin and writes refuse (the spec covers anonymous writes only) | N P | `access-control` | H |
 | A8 | My Settings, Sign-in: add a passkey, then change something HAX asks about again (the password, a passkey) | HAX asks for the passkey instead of the password; signing in still takes the password or a one-time link (signing in with a passkey is a later phase of #3505); changing how you sign in asks for a fresh sign-in first; the list asks the server once when it opens (#3596 W6) | N P | none | H |
 | A9 | Mail (System settings): send a test, confirm an address, ask for a sign-in link | The mail arrives; the link works once and is refused the second time | N P | none | H |
@@ -148,7 +148,7 @@ the screen.
 | E9 | Page management from the editor (new, duplicate, delete) | Page appears / goes; menu updates | N P | `page-management` | C |
 | E11 | Duplicate an unpublished or hidden page (page menu and outline) | The copy is unpublished or hidden too (#3596 T2) | N P I | none | C |
 | E12 | Rename a page whose address people use, then open the old address; repeat, move and delete it | The old address answers 301 to the newest one; the save question says old addresses keep working; an address set by hand refuses `javascript:` and the address of a live page | N P S | none | H |
-| E10 | Activity log after an outline save | Counts only pages that changed, e.g. "pages 1 created"; "none changed" when nothing did (#3508) | N P | none | H |
+| E10 | Turn on the Log plugin, set "Lowest level kept" to Info, save the outline | Counts only pages that changed, e.g. "Outline saved on site demo: 1 page created"; "no pages changed" when nothing did (#3508) | N P | none | H |
 
 ### F. Page history (revisions)
 

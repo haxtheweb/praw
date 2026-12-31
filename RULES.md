@@ -58,6 +58,11 @@ Every rule has one of four scopes:
 - **Scope**: `haxcms`
 - **Content**: Anytime an audit or security issue is raised for either `haxcms-nodejs` or `haxcms-php`, verify and resolve it in both backends to maintain feature parity and security consistency.
 
+### Plugins Work on Both Backends
+- **Rule ID**: `27308dab-6b83-4c78-a0e3-3749dff2609a`
+- **Scope**: `haxcms`
+- **Content**: A HAXcms plugin, and anything the plugin engine gains for one (a `ctx` helper, a hook, a contract, a settings field), is built for both `haxcms-nodejs` and `haxcms-php` in the same round, with the same behavior and the same cases. The only exception is a plugin that can work in one environment and nowhere else, such as one for HAXiam or for Make (`haxcms-browser`); its manifest says so (`runtimes`, `targets`) and its README says why. The work is finished when three pull requests exist and link to each other: `haxcms-plugins` (spec, reference engine, plugin and cases) and one in each backend with the engine code and the spec copy. Each backend's plugin run (`test/plugins/run-all.mjs`) fails when the spec has a case its adapter can't set up, so a backend that is behind is a red check and not a silent skip.
+
 ### MFR Call Namespacing (`@system/` and `@site/`)
 - **Rule ID**: `82dc87fd-6bc1-4d20-9d68-5b077bb88b89`
 - **Scope**: `haxcms`

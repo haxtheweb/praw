@@ -108,7 +108,7 @@ critical, H = high, M = normal). An API-only spec still leaves the UI to a pass.
 | C7 | Download an archived site without restoring | A zip downloads; the site stays archived | N P I | none | H |
 | C8 | Restore an archived site | Back in Active, content intact | N P I | `restore-site` | C |
 | C9 | Download a site (job) | The job shows in the bell; the zip arrives when it finishes | N P I | none | H |
-| C10 | Remix lineage | A plain Copy records no lineage. Lineage comes from a site made from a Kit or imported from a site zip; listSites reports it. The attribution notice is opt-in: it shows only after it is turned on, and links only http(s) | N P | none | M |
+| C10 | Remix lineage | Lineage records a remix: it comes with a remixed Kit file or a site zip that carries one. A plain Copy, and a site made from a Kit that ships with HAX, record none. The attribution notice is opt-in: it shows only after it is turned on, and links only http(s) | N P | none | M |
 | C11 | Kit sweep: make a site from every shipped Kit | Each creates with no console errors; its pages fit a 390px wide screen without scrolling sideways; its images and links work signed out | N P | none | H |
 
 ### D. Editing a page
@@ -167,6 +167,7 @@ the screen.
 | G1 | Open Files | The list loads once (#3508) | N P I | none | M |
 | G2 | Upload one file | One "upload complete", one list refresh (#3508), one "file created" log line | N P I | `files-phase2` (API only) | H |
 | G3 | Crop, scale, rotate, rename, duplicate, delete | Each works on the file and updates references | N P | `files-ops` (API: list, filter, rename, delete) | C |
+| G3b | Compress an image that is already small | It says so, and the file is not changed (#3596) | N P | none | M |
 | G4 | Upload larger than the server allows | A clear error; Media settings and Status warn when the Media limit exceeds the server's (#3508) | N P I | none | H |
 | G5 | Accepted formats | Files outside the list are refused with a message that says which setting turned it off | N P | none | M |
 | G6 | Folders in Files: make, rename, move files in, delete | Pages that use a file keep working after it moves; spaces in a folder name turn into dashes, as they do for files | N P | none | H |
@@ -187,6 +188,8 @@ the screen.
 | H10 | Every site plugin: turn it on, open its screen, look at a page signed out | No console errors, the screen passes axe, icons draw, nothing is on the page twice; on a site with no Domain nothing it writes has a made-up address (#3596 F1) | N P | none | H |
 | H11 | Forms and Quiz: make one, place it, answer it signed out, read the answers | The answer is saved and private; a quiz is graded on the server and its answers are nowhere in the page; the CSV opens safely | N P | none | C |
 | H12 | Views and Events: list pages, an event with a repeat, subscribe to the calendar | The lists follow the content; calendar links go to the site's own address | N P S | none | H |
+| H16 | Set a Domain that has a folder (`https://example.org/blog`), then open and edit the site at its address on this install, signed in and out | Everything loads and saves; the canonical link is `<Domain>/<page>`; the feeds and the sitemap use the Domain at once (#3596) | N P | none | H |
+| H17 | Maintenance mode: turn it on, look signed out | A short page with the message, status 503 with `Retry-After`; an admin still sees the site (#3596) | N P | none | H |
 | H13 | Custom CSS and JS: break the page with it, then open the site with `?custom-code=off` | The recovery link in the warning opens this site without the code | N P | none | C |
 | H14 | Glossary: add a term on its screen, look at a page that uses it, change it, delete it | Signed out, the first use on the page is explained (someone signed in sees the stored page); a name in use is refused and what was typed stays | N P | none | M |
 | H15 | Edit the footer region in place | The hint sits under it, typing goes into the block just added, visitors see it | N P I | none | H |
@@ -289,3 +292,4 @@ install is shared by the run.
 - 2026-12-22: Row H9, plugins for one site (haxtheweb/issues#3506; called D27 there).
 - 2026-12-30: Rows from the pass in haxtheweb/issues#3596: A8, A9, C11, D7b, E11, E12, G6, H10 to
   H15, J7, J8, K4. B6 and B8 say what is on the screen now.
+- 2026-12-31: Rows G3b, H16 and H17, and what C10 expects, from the haxcms-nodejs pass (#3596).
